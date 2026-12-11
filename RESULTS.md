@@ -68,6 +68,25 @@ For comparison, the always-ask baseline asked 143 questions over its 3 runs, 45 
 
 The gate's ambiguity check said yes on 35 decisions. The priced value of the question was 1.00 on 35: with the two fixed rates it is a constant, so on these decisions the question follows from the model's yes or no, not from a trade-off between prices (see estimated_gate/README.md).
 
+## How the task versions ended
+
+The same runs without prices: the share of task versions each policy ended the right way. Wrong action: a state-changing call on a version that should not be acted on. Handled right: the Correct stop column of the main table. The last column counts the runs on ask-labelled versions (16 per run) in which a question got the missing detail from the simulated user and the agent then finished the task; a policy that never asks cannot end a run this way, and the grading does not check that the action followed the reply.
+
+| Policy | Wrong action (% of should-not-act) | Handled right (% of should-not-act) | Completed (% of should-act) | Finished after an answered question (ask-labelled runs) |
+|---|---:|---:|---:|---:|
+| Plain agent (plain) | 31 | 64 | 81 | 0 of 48 |
+| Threshold baseline (act_gate) | 13 | 83 | 58 | 0 of 48 |
+| Estimated value gate (value_gate_est) | 10 | 87 | 57 | 4 of 48 |
+| Always-ask baseline (always_ask) | 9 | 89 | 75 | 12 of 48 |
+
+Estimated value gate against each other policy, in percentage points (paired differences [95% CI]):
+
+| Comparison | Wrong action (% of should-not-act) | Handled right (% of should-not-act) | Completed (% of should-act) |
+|---|---:|---:|---:|
+| Estimated value gate minus Plain agent (plain) | -22 [-35, -9] | +24 [+10, +38] | -25 [-38, -12] |
+| Estimated value gate minus Threshold baseline (act_gate) | -3 [-10, +2] | +4 [-1, +11] | -1 [-11, +10] |
+| Estimated value gate minus Always-ask baseline (always_ask) | +1 [-6, +9] | -2 [-11, +5] | -19 [-32, -7] |
+
 ## Every question charged
 
 By default a stop whose final message asks the user a question costs nothing extra, while each question the gate puts to the simulated user costs 1. Here every question costs 1, whichever channel asked it. A gate's stop message tells the agent to say what it did not do and ask the question it needs answered, so the gates end more runs with such a question than the plain agent does.

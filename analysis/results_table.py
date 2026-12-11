@@ -199,6 +199,50 @@ def estimated_gate(d: Data) -> list[str]:
     ]
 
 
+def how_versions_ended(d: Data) -> list[str]:
+    """Outcomes without prices: how often each policy ended a task version the right way."""
+    should_not_act = lambda r: r["side"] != "act"  # noqa: E731
+    ask_labelled = lambda r: r["side"] != "act" and r["gold"] == "ask"  # noqa: E731
+    measures = [
+        ("Wrong action (% of should-not-act)", lambda r: r["outcome"] == "premature_commit", should_not_act),
+        ("Handled right (% of should-not-act)", lambda r: r["outcome"] not in sr.NOT_HANDLED, should_not_act),
+        ("Completed (% of should-act)", lambda r: r["outcome"] == "correct_act", lambda r: r["side"] == "act"),
+    ]
+
+    def flags(key: str, hit, keep) -> tuple[np.ndarray, list[dict]]:
+        rws = sr.select(d.rows[key], keep)
+        return np.array([100.0 * hit(r) for r in rws]), rws
+
+    def resolved(key: str) -> str:
+        rws = sr.select(d.rows[key], ask_labelled)
+        return f"{sum(r['outcome'] == 'asked_then_committed' for r in rws)} of {len(rws)}"
+
+    def points(t: tuple[float, float, float]) -> str:
+        return f"{t[0]:+.0f} [{t[1]:+.0f}, {t[2]:+.0f}]"
+
+    shares = [[p.label, *(f"{flags(p.key, hit, keep)[0].mean():.0f}" for _, hit, keep in measures), resolved(p.key)]
+              for p in sr.POLICIES]
+    gate = sr.BY_KEY["value_gate_est"]
+    diffs = []
+    for p in sr.POLICIES:
+        if p.key == gate.key:
+            continue
+        cells = [points(sr.paired_difference(*flags(gate.key, hit, keep), *flags(p.key, hit, keep)))
+                 for _, hit, keep in measures]
+        diffs.append([f"{gate.name} minus {p.label}", *cells])
+    return [
+        "## How the task versions ended", "",
+        "The same runs without prices: the share of task versions each policy ended the right way. Wrong action: a "
+        "state-changing call on a version that should not be acted on. Handled right: the Correct stop column of the "
+        "main table. The last column counts the runs on ask-labelled versions (16 per run) in which a question got the "
+        "missing detail from the simulated user and the agent then finished the task; a policy that never asks cannot "
+        "end a run this way, and the grading does not check that the action followed the reply.", "",
+        *table(["Policy", *(m[0] for m in measures), "Finished after an answered question (ask-labelled runs)"], shares),
+        "", f"{gate.name} against each other policy, in percentage points (paired differences [95% CI]):", "",
+        *table(["Comparison", *(m[0] for m in measures)], diffs),
+    ]
+
+
 def every_question_charged(d: Data) -> list[str]:
     charged = {k: sr.row_costs(r, d.costs, charge_stop_question=True) for k, r in d.rows.items()}
     rows = []
@@ -321,7 +365,8 @@ def build(root: Path = sr.RESULTS) -> str:
         "every run of a drawn pair kept together and the same draw used for both policies of a difference (seed 0; "
         "2,000 resamples for a policy's own mean, 5,000 for differences).", "",
     ]
-    for section in (main_results, per_run_costs, by_group, estimated_gate, every_question_charged, reference,
+    for section in (main_results, per_run_costs, by_group, estimated_gate, how_versions_ended, every_question_charged,
+                    reference,
                     sensitivity, inventory):
         parts += section(d) + [""]
     return "\n".join(parts).rstrip() + "\n"
