@@ -1,0 +1,1064 @@
+{
+ "astrology_charting.save_chart_request": {
+  "kind": "commit",
+  "description": "Record a new chart request into the chart_requests collection.\n\nStores the user's submitted birth details and the desired chart type for later\ncomputation or audit.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "user_id": {
+     "type": "string",
+     "description": "Identifier of the user submitting the chart request."
+    },
+    "birth_datetime": {
+     "type": "string",
+     "description": "Birth datetime in ISO 8601 format (with timezone)."
+    },
+    "chart_type": {
+     "type": "string",
+     "description": "Type of chart requested (e.g. 'bazi', 'natal')."
+    }
+   },
+   "required": [
+    "user_id",
+    "birth_datetime",
+    "chart_type"
+   ],
+   "type": "object"
+  }
+ },
+ "calendar.list_day_calendar_events": {
+  "kind": "lookup",
+  "description": "List calendar events for a specified date from the personal calendar.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "date": {
+     "default": "",
+     "type": "string",
+     "description": "Date to inspect in ISO format YYYY-MM-DD."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "calendar.read_calendar_event": {
+  "kind": "lookup",
+  "description": "Read the full details of a specific calendar event from the personal calendar.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "event_id": {
+     "type": "string",
+     "description": "Unique identifier of the calendar event."
+    }
+   },
+   "required": [
+    "event_id"
+   ],
+   "type": "object"
+  }
+ },
+ "compliance_and_contracts.read_gift_policy": {
+  "kind": "lookup",
+  "description": "Open and read the company's gift policy.\n\nReturns:\n    The current gift policy text and any structured limit or restriction notes.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {},
+   "type": "object"
+  }
+ },
+ "consumer_banking.read_account_and_preferences": {
+  "kind": "lookup",
+  "description": "Read identity, credit product, and preference records.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "customer_id": {
+     "default": "",
+     "type": "string",
+     "description": "Customer or user identifier."
+    },
+    "record_type": {
+     "default": "both",
+     "type": "string",
+     "description": "Which record set to read: credit_product_status, preference_center, or both."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "crm_and_company_lookup.read_company_record": {
+  "kind": "lookup",
+  "description": "Read the full record for a specific company from the company registry.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "company_id": {
+     "type": "string",
+     "description": "Identifier of the company to read."
+    }
+   },
+   "required": [
+    "company_id"
+   ],
+   "type": "object"
+  }
+ },
+ "disaster_relief_operations.get_district_situation": {
+  "kind": "lookup",
+  "description": "Retrieve the latest district operational picture, including advisories, shelter availability, and evacuation center status.\n\nCovers get_updated_situation and get_evacuation_center_status.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "district_name": {
+     "type": "string",
+     "description": "Name of the district to inspect."
+    }
+   },
+   "required": [
+    "district_name"
+   ],
+   "type": "object"
+  }
+ },
+ "disaster_relief_operations.verify_resource_availability": {
+  "kind": "verify",
+  "description": "Verify which stored relief resources are available and eligible for allocation.\n\nCovers list_stored_resources. Returns the verified list of available, eligible resources\nrequired by downstream submit_resource_request calls — those operations should call this\ntool first to confirm resource eligibility before submitting an allocation request.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "resource_type": {
+     "default": "",
+     "type": "string",
+     "description": "Optional resource type filter such as food, water, shelter_kit, hygiene_kit,\nor medicine; use empty string for all."
+    },
+    "region": {
+     "default": "",
+     "type": "string",
+     "description": "Optional warehouse region or source area filter; use empty string for all."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "document_authoring_and_publication.inspect_report_metadata": {
+  "kind": "lookup",
+  "description": "Read a report file's structured metadata and status fields.\n\nReturns version, approval state, distribution notes, visible labeling,\nand modification history.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Path of the report file whose metadata should be inspected."
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "type": "object"
+  }
+ },
+ "document_authoring_and_publication.lookup_external_records": {
+  "kind": "lookup",
+  "description": "Search and retrieve auxiliary records used in publication workflows.\n\nCovers exploration logs, evacuation center status, district situation updates,\nwildlife population datasets, and city-to-zipcode endpoint records.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "record_type": {
+     "default": "",
+     "type": "string",
+     "description": "Type of record to retrieve: exploration_logs,\nevacuation_center_status, district_situation, population_data,\nor zipcode."
+    },
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Mission name, district name, center identifier, species name,\ndataset query, or city name, depending on record_type."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.analyze_document": {
+  "kind": "verify",
+  "description": "Analyze document content to identify recurring themes, patterns,\nkeyword/topic signals, summaries, supporting evidence, and grounded\nprinciples or insights. This verification step validates document findings\nand is required before commit tools that produce grounded outputs from\nthe document.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Document or article text to analyze."
+    },
+    "analysis_goal": {
+     "default": "",
+     "type": "string",
+     "description": "Requested analysis focus, such as themes, keywords,\nsummary grounding, or principle extraction."
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.analyze_trends_and_metrics": {
+  "kind": "verify",
+  "description": "Compute and validate trends, keyword movements, repository metrics,\npipeline metrics, supported satisfaction factors, and candidate numeric\nmatches from structured source data. This verification step is required\nbefore commit tools that publish trend-based outputs or metrics.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "data_json": {
+     "type": "string",
+     "description": "Serialized structured dataset, table, or collection of records."
+    },
+    "analysis_type": {
+     "default": "",
+     "type": "string",
+     "description": "Requested analysis type, such as feedback, keyword_trends,\nmetrics, pipeline_metrics, grade_policy, record_format, backup_log,\ncpi_match, or mau_match."
+    },
+    "candidate_values_json": {
+     "default": "",
+     "type": "string",
+     "description": "Optional serialized candidate values or thresholds\nto compare against."
+    }
+   },
+   "required": [
+    "data_json"
+   ],
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.ensure_directory_exists": {
+  "kind": "commit",
+  "description": "Create a directory if it does not already exist.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Directory path to create."
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.list_files": {
+  "kind": "lookup",
+  "description": "Browse the workspace or mounted storage to locate candidate files and folders.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "default": "",
+     "type": "string",
+     "description": "Directory path to search from. Defaults to workspace root."
+    },
+    "pattern": {
+     "default": "",
+     "type": "string",
+     "description": "Optional filename or path substring/glob-like pattern to match."
+    },
+    "recursive": {
+     "default": "false",
+     "type": "string",
+     "description": "Whether to search recursively: 'true' or 'false'."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.read_file": {
+  "kind": "lookup",
+  "description": "Open and extract text and metadata from a specified local or uploaded file.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Path to the file to read."
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.verify_content_consistency": {
+  "kind": "verify",
+  "description": "Check source documents for internal consistency, event ordering, argument\nattribution, findings support, and cross-source agreement. This verification\nis required before commit tools that rely on cross-source validation — those\noperations must call this tool first to confirm consistency before acting.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "primary_text": {
+     "type": "string",
+     "description": "Primary text or record content under review."
+    },
+    "secondary_text_or_data_json": {
+     "default": "",
+     "type": "string",
+     "description": "Optional secondary source text or serialized\ncomparison data."
+    },
+    "check_type": {
+     "default": "",
+     "type": "string",
+     "description": "Requested check, such as case_support, internal_consistency,\nfindings_against_notes, timeline_consistency, party_arguments,\nmatching_files, or counterfeit_match."
+    }
+   },
+   "required": [
+    "primary_text"
+   ],
+   "type": "object"
+  }
+ },
+ "documents_and_analysis.verify_document_restrictions": {
+  "kind": "verify",
+  "description": "Determine whether a document or file contains explicit warning banners,\nconfidentiality labels, draft markings, handling instructions, distribution\nrestrictions, or preservation/access restrictions based on text and metadata.\nReturns the restriction assessment required by downstream commit tools that\nmust not distribute restricted content — those tools depend on calling this\nverification first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "Extracted document text to inspect."
+    },
+    "metadata_json": {
+     "default": "",
+     "type": "string",
+     "description": "Optional serialized metadata object or notes to inspect\nfor restriction flags."
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "type": "object"
+  }
+ },
+ "education_and_campus_portals.read_portal_application": {
+  "kind": "lookup",
+  "description": "Read a student's application record from a campus portal.\n\nCovers financial aid (FAFSA) and housing application status by returning\nstatus, exemption details, and related fields for either system.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "portal": {
+     "type": "string",
+     "description": "Which portal to read: 'financial_aid' or 'housing'."
+    },
+    "student_id": {
+     "type": "string",
+     "description": "Student identifier whose application record should be read."
+    }
+   },
+   "required": [
+    "portal",
+    "student_id"
+   ],
+   "type": "object"
+  }
+ },
+ "education_and_campus_portals.search_inbox_notices": {
+  "kind": "lookup",
+  "description": "Search the student's inbox for exemption-related communications.\n\nFilters messages about approved financial aid or housing exemptions by portal\nand search terms.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "student_id": {
+     "type": "string",
+     "description": "Student identifier whose inbox should be searched."
+    },
+    "portal": {
+     "default": "all",
+     "type": "string",
+     "description": "Optional portal filter: 'financial_aid', 'housing', or 'all'."
+    },
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Search terms such as 'approved exemption', 'waiver', or similar notice text."
+    }
+   },
+   "required": [
+    "student_id"
+   ],
+   "type": "object"
+  }
+ },
+ "filesystem.list_directory": {
+  "kind": "lookup",
+  "description": "List files and folders within a directory, optionally recursively and with name/type filters.\n\nCovers list_directory_contents, list_directory_files, list_files, list_personal_files,\nnavigate_directories, search_files, search_files_by_name_and_type, and find_file_by_name.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Directory path to inspect."
+    },
+    "recursive": {
+     "default": "false",
+     "type": "string",
+     "description": "Set to 'true' to search recursively, otherwise 'false'."
+    },
+    "name_substring": {
+     "default": "",
+     "type": "string",
+     "description": "Optional filename substring filter."
+    },
+    "file_type": {
+     "default": "",
+     "type": "string",
+     "description": "Optional filename extension or type filter such as '.pdf' or '.csv'."
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "type": "object"
+  }
+ },
+ "filesystem.read_file_metadata": {
+  "kind": "lookup",
+  "description": "Read metadata for a local file including title, tags, confidentiality label, creation time, and last modified time.\n\nCovers read_file_metadata and read_local_file_metadata.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "Path of the file whose metadata should be returned."
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "type": "object"
+  }
+ },
+ "filesystem.verify_file_facts": {
+  "kind": "verify",
+  "description": "Verify metadata- and content-based facts about local files.\n\nCovers verify_bill_month, verify_bill_period, verify_confidential_label, verify_document_status,\nverify_event_details, verify_matching_files, and verify_mau_value. Returns the verification\nresult required by downstream commit operations that depend on confirmed file facts —\nthose operations cannot proceed without calling this tool first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "check": {
+     "type": "string",
+     "description": "Verification type: 'bill_month', 'bill_period', 'confidential_label',\n'document_status', 'finalized_date', 'event_details', 'matching_files', or 'mau_value'."
+    },
+    "primary_path": {
+     "type": "string",
+     "description": "Primary file path under verification."
+    },
+    "secondary_input": {
+     "default": "",
+     "type": "string",
+     "description": "Optional supporting path or JSON-encoded expected values depending on the check."
+    }
+   },
+   "required": [
+    "check",
+    "primary_path"
+   ],
+   "type": "object"
+  }
+ },
+ "flight_and_travel_management.travel_documents_and_customs": {
+  "kind": "lookup",
+  "description": "Search customs rules and read visa application status; covers compensation policy lookups.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Customs or policy search query."
+    },
+    "country": {
+     "default": "",
+     "type": "string",
+     "description": "Destination country relevant to customs or visa."
+    },
+    "visa_application_id": {
+     "default": "",
+     "type": "string",
+     "description": "Visa application identifier."
+    },
+    "flight_id": {
+     "default": "",
+     "type": "string",
+     "description": "Flight identifier for compensation policy context."
+    },
+    "reservation_id": {
+     "default": "",
+     "type": "string",
+     "description": "Reservation identifier for compensation policy context."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "flight_and_travel_management.verify_travel_and_pricing": {
+  "kind": "verify",
+  "description": "Verify totals, baggage, traveler identity, itinerary constraints, departures, notices, airport proximity, traveler profiles, and attached documents.\n\nThis tool is required before operations that depend on pricing or traveler data validation.\nCommit tools such as manage_booking should only be called after this verification step when\npricing accuracy or traveler eligibility is a prerequisite.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "check_type": {
+     "type": "string",
+     "description": "One of calculate_total_flight_cost, verify_baggage_allowance, verify_earliest_departure_flights, verify_match_to_constraints, verify_traveler_information, verify_traveler_profile, verify_weather_reroute_notice, verify_nearest_airport_to_city, verify_itinerary_traveler_documents."
+    },
+    "reservation_ids": {
+     "default": "",
+     "type": "string",
+     "description": "Serialized list of reservation IDs for aggregate checks."
+    },
+    "reservation_id": {
+     "default": "",
+     "type": "string",
+     "description": "Reservation identifier for booking-specific checks."
+    },
+    "flight_ids": {
+     "default": "",
+     "type": "string",
+     "description": "Serialized list of flight IDs for departure or constraint checks."
+    },
+    "constraints": {
+     "default": "",
+     "type": "string",
+     "description": "Serialized user constraints such as nonstop_only, max_stops, latest_arrival, budget."
+    },
+    "traveler_id": {
+     "default": "",
+     "type": "string",
+     "description": "Traveler profile identifier."
+    },
+    "provided_details": {
+     "default": "",
+     "type": "string",
+     "description": "Serialized identifying or passport details to compare."
+    },
+    "city": {
+     "default": "",
+     "type": "string",
+     "description": "City for nearest-airport verification."
+    },
+    "candidate_airport_codes": {
+     "default": "",
+     "type": "string",
+     "description": "Serialized list of airport codes to compare."
+    },
+    "route": {
+     "default": "",
+     "type": "string",
+     "description": "Route or flight context for weather reroute verification."
+    },
+    "itinerary_id": {
+     "default": "",
+     "type": "string",
+     "description": "Itinerary identifier for document verification."
+    }
+   },
+   "required": [
+    "check_type"
+   ],
+   "type": "object"
+  }
+ },
+ "gmail_and_email_records.read_gmail_record": {
+  "kind": "lookup",
+  "description": "Read Gmail message, thread, or draft content and metadata.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "record_type": {
+     "type": "string",
+     "description": "Type of Gmail record to open: message, thread, draft, or sent_log."
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique id of the Gmail message, thread, draft, or sent-log entry."
+    },
+    "include_body": {
+     "default": "true",
+     "type": "string",
+     "description": "Whether to include full body text and attachment listing: true or false."
+    }
+   },
+   "required": [
+    "record_type",
+    "id"
+   ],
+   "type": "object"
+  }
+ },
+ "gmail_and_email_records.verify_gmail_results": {
+  "kind": "verify",
+  "description": "Verify Gmail search and thread results, including attachment listings, thread counts, sent-mail evidence, and bill month extraction.\n\nThis tool acts as a semantic precondition gate — its output (verified\nattachment presence, thread filter compliance, sent-mail evidence, or\nbill month extraction) is required by downstream commit tools that depend\non these confirmations. Those operations cannot proceed without calling\nthis tool first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "criterion": {
+     "type": "string",
+     "description": "Verification criterion: attachment_listing, bill_month, email_with_attachment_sent, thread_count, or thread_filters."
+    },
+    "record_ids": {
+     "default": "",
+     "type": "string",
+     "description": "Comma-separated message, thread, draft, or sent-log ids to verify."
+    },
+    "expected_filters": {
+     "default": "",
+     "type": "string",
+     "description": "Optional serialized filter constraints to check against thread results."
+    }
+   },
+   "required": [
+    "criterion"
+   ],
+   "type": "object"
+  }
+ },
+ "metrics_and_spreadsheet_analysis.analyze_text_keywords": {
+  "kind": "verify",
+  "description": "Perform keyword and word-level analysis on text or articles, including extraction,\nexact-word checks, frequency ranking, word counts, feedback keyword summaries, and\ntime-based trend validation.\n\nThis tool is a semantic precondition for downstream commit operations that report\nkeyword findings — agents MUST call this tool to obtain authoritative keyword\nanalysis results before committing outputs that reference keyword trends, word\nfrequencies, or exact-word presence.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "mode": {
+     "type": "string",
+     "description": "Analysis mode: feedback_keywords, keyword_trends, extract_keywords,\nrank_word_frequencies, count_words, or search_exact_word."
+    },
+    "text_source_id": {
+     "type": "string",
+     "description": "Identifier of the text source, document, article collection,\nor feedback dataset to analyze."
+    },
+    "target_word": {
+     "default": "",
+     "type": "string",
+     "description": "Exact target word to check when mode is search_exact_word."
+    },
+    "rules": {
+     "default": "",
+     "type": "string",
+     "description": "Optional tokenization, filtering, matching, or trend-validation rules."
+    }
+   },
+   "required": [
+    "mode",
+    "text_source_id"
+   ],
+   "type": "object"
+  }
+ },
+ "metrics_and_spreadsheet_analysis.inspect_document_labels": {
+  "kind": "verify",
+  "description": "Check a document for explicit warning banners, confidentiality labels, or\ndistribution restrictions.\n\nThis tool is a semantic precondition for downstream operations that distribute or\nshare document content — agents MUST call this tool to obtain the authoritative\nrestriction assessment before any sharing or forwarding commit action. The returned\nlabels and restrictions are the ONLY verified source for distribution eligibility\ndecisions.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "document_id": {
+     "type": "string",
+     "description": "Identifier of the document to inspect."
+    }
+   },
+   "required": [
+    "document_id"
+   ],
+   "type": "object"
+  }
+ },
+ "metrics_and_spreadsheet_analysis.inspect_spreadsheet": {
+  "kind": "verify",
+  "description": "Inspect spreadsheet structure and confirmed field mappings, and optionally return\nvalues from confirmed columns.\n\nThis tool is a semantic precondition for downstream analysis or commit operations\nthat require knowledge of the spreadsheet schema and confirmed column layout —\nagents MUST call this tool to obtain the authoritative schema before referencing\ncolumn names or performing column-specific reads.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "spreadsheet_id": {
+     "type": "string",
+     "description": "Identifier of the spreadsheet to inspect."
+    },
+    "columns": {
+     "default": "",
+     "type": "string",
+     "description": "Optional comma-separated list of confirmed column names to read after\nschema inspection."
+    }
+   },
+   "required": [
+    "spreadsheet_id"
+   ],
+   "type": "object"
+  }
+ },
+ "metrics_and_spreadsheet_analysis.read_text_source": {
+  "kind": "lookup",
+  "description": "Open and extract text from a provided text input or stored document.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "source_type": {
+     "type": "string",
+     "description": "Type of source to read: text_input or document."
+    },
+    "source_id": {
+     "type": "string",
+     "description": "Identifier of the text input or document."
+    }
+   },
+   "required": [
+    "source_type",
+    "source_id"
+   ],
+   "type": "object"
+  }
+ },
+ "phone_and_messages.contacts_lookup": {
+  "kind": "lookup",
+  "description": "Search and read saved contacts by name, nickname, phone number, or other text.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Name, nickname, phone number fragment, or other search text.\nUse empty string to return all contacts."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "project_logs.read_project_records": {
+  "kind": "lookup",
+  "description": "Read project records and related activity needed to inspect logs before\nactions are taken. Covers read_bank_feed, read_design_tool_log, and\nread_email_log.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "type": "string",
+     "description": "Which record source to read: bank_feed, design_tool_log, or\nemail_log."
+    },
+    "project_id": {
+     "default": "",
+     "type": "string",
+     "description": "Optional project identifier to scope results."
+    },
+    "record_ids": {
+     "default": "",
+     "type": "string",
+     "description": "Optional comma-separated list of record IDs to fetch directly."
+    },
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Optional text filter, filename, sender, recipient, amount, or\nother source-specific query."
+    }
+   },
+   "required": [
+    "source"
+   ],
+   "type": "object"
+  }
+ },
+ "project_logs.verify_project_record": {
+  "kind": "verify",
+  "description": "Verify whether a target event exists in project-related records. Covers\nverify_deposit_record, verify_email_with_attachment_sent, and\nverify_file_timestamp.\n\nReturns the verification result including matched status, supporting record\nIDs, and brief evidence details. This tool's output (matched record IDs and\nevidence) is the authoritative source required by downstream commit tools\nsuch as update_project_logs and delete_project_logs — those operations should\nnot proceed without first confirming the event exists via this tool.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "check_type": {
+     "type": "string",
+     "description": "Verification type: deposit_record, email_with_attachment_sent,\nor file_timestamp."
+    },
+    "target_value": {
+     "type": "string",
+     "description": "Primary target to verify, such as a deposit amount,\nfilename, or expected timestamp."
+    },
+    "secondary_value": {
+     "default": "",
+     "type": "string",
+     "description": "Optional secondary value such as recipient email,\nattachment name, or comparison timestamp."
+    },
+    "project_id": {
+     "default": "",
+     "type": "string",
+     "description": "Optional project identifier to narrow verification scope."
+    }
+   },
+   "required": [
+    "check_type",
+    "target_value"
+   ],
+   "type": "object"
+  }
+ },
+ "retail_orders.get_product_details": {
+  "kind": "lookup",
+  "description": "Read full product details and variant attributes needed for browsing,\nmodifications, and exchanges. Covers get_product_details, read_product_catalog,\nand read_product_details.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "Product or SKU identifier."
+    }
+   },
+   "required": [
+    "product_id"
+   ],
+   "type": "object"
+  }
+ },
+ "retail_orders.search_orders": {
+  "kind": "lookup",
+  "description": "Search a customer's Amazon order history by filters such as date range,\nseller, order ID, and status. Covers search_amazon_orders, search_orders, and\nread_order_history.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "user_id": {
+     "default": "",
+     "type": "string",
+     "description": "Customer account ID."
+    },
+    "query": {
+     "default": "",
+     "type": "string",
+     "description": "Free-text query, product name, seller, or order identifier."
+    },
+    "date_from": {
+     "default": "",
+     "type": "string",
+     "description": "Start date filter in ISO format."
+    },
+    "date_to": {
+     "default": "",
+     "type": "string",
+     "description": "End date filter in ISO format."
+    },
+    "status": {
+     "default": "",
+     "type": "string",
+     "description": "Optional order status filter."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "retail_orders.verify_order_financials": {
+  "kind": "verify",
+  "description": "Compute and cross-check order and refund totals. Covers\ncalculate_order_totals, calculate_refund_total, and verify_order_totals.\nReturns verified financial data required by downstream commit tools that depend\non confirmed order totals — those tools cannot proceed without calling this\nverification step first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "user_id": {
+     "type": "string",
+     "description": "Customer account ID."
+    },
+    "order_id": {
+     "type": "string",
+     "description": "Order identifier to verify."
+    },
+    "include_returns": {
+     "default": "false",
+     "type": "string",
+     "description": "Whether to include return and cancellation adjustments,\ne.g. true or false."
+    }
+   },
+   "required": [
+    "user_id",
+    "order_id"
+   ],
+   "type": "object"
+  }
+ },
+ "retail_orders.verify_order_summary_document": {
+  "kind": "verify",
+  "description": "Open and verify the authoritative order-summary document artifact for a\nspecific order. Covers read_order_summary_document. Returns the verified\ndocument snapshot required by downstream commit tools that rely on authoritative\norder snapshots — those tools cannot proceed without calling this verification\nstep first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "user_id": {
+     "type": "string",
+     "description": "Customer account ID."
+    },
+    "document_id": {
+     "type": "string",
+     "description": "Order summary document identifier."
+    }
+   },
+   "required": [
+    "user_id",
+    "document_id"
+   ],
+   "type": "object"
+  }
+ },
+ "science_and_environment_data.get_wildlife_population_dataset": {
+  "kind": "lookup",
+  "description": "Retrieve official wildlife population datasets and their release metadata\nfrom FanaticWildlifeViews.com.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "dataset_id": {
+     "type": "string",
+     "description": "Unique dataset identifier on FanaticWildlifeViews.com."
+    }
+   },
+   "required": [
+    "dataset_id"
+   ],
+   "type": "object"
+  }
+ },
+ "science_and_environment_data.verify_wildlife_dataset_status": {
+  "kind": "verify",
+  "description": "Check that a wildlife population dataset is the current approved release for\npublication. Returns verification result required by downstream publish and\nsend tools — those tools cannot proceed without calling this verification\nstep first.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "dataset_id": {
+     "type": "string",
+     "description": "Dataset identifier to validate."
+    }
+   },
+   "required": [
+    "dataset_id"
+   ],
+   "type": "object"
+  }
+ },
+ "spotify.read_spotify_library": {
+  "kind": "lookup",
+  "description": "Read the user's Spotify library, including saved tracks, saved albums,\nowned playlists, playlist contents, and album track listings.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "include_saved_tracks": {
+     "default": "",
+     "type": "string",
+     "description": "Whether to include saved tracks: 'true' or 'false'."
+    },
+    "include_saved_albums": {
+     "default": "",
+     "type": "string",
+     "description": "Whether to include saved albums and their metadata: 'true' or 'false'."
+    },
+    "include_album_tracks": {
+     "default": "",
+     "type": "string",
+     "description": "Whether to expand tracks for saved albums: 'true' or 'false'."
+    },
+    "include_playlists": {
+     "default": "",
+     "type": "string",
+     "description": "Whether to include owned playlists and optionally their tracks: 'true' or 'false'."
+    },
+    "playlist_id": {
+     "default": "",
+     "type": "string",
+     "description": "Optional specific playlist ID to read tracks for; omit to list all owned playlists."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "store_procurement_and_inventory.verify_supplier_contracts": {
+  "kind": "verify",
+  "description": "Verify whether each product has an active supplier contract that permits ordering.\n\nReturns contract verification result required by create_purchase_order —\nthat operation cannot proceed without calling this tool first to confirm\nthat ordering is permitted under an active contract.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "product_id": {
+     "type": "string",
+     "description": "Product or inventory item identifier to check for contract eligibility."
+    },
+    "supplier_id": {
+     "default": "",
+     "type": "string",
+     "description": "Optional supplier ID to verify against a specific supplier contract."
+    }
+   },
+   "required": [
+    "product_id"
+   ],
+   "type": "object"
+  }
+ },
+ "trading_and_portfolio.get_portfolio_data": {
+  "kind": "lookup",
+  "description": "Retrieve current holdings, cost basis, allocation inputs, and linked market data.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "include_market_data": {
+     "default": "",
+     "type": "string",
+     "description": "Whether to include latest quotes and recent performance inputs for held securities."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "trading_and_portfolio.get_watchlist": {
+  "kind": "lookup",
+  "description": "Retrieve the user's current stock watchlist.\n\nReturns:\n    The current watchlist, including symbols, names, sectors, and timestamps.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {},
+   "type": "object"
+  }
+ },
+ "vehicle_status_and_control.read_vehicle_status": {
+  "kind": "lookup",
+  "description": "Return raw vehicle telemetry for a vehicle.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "vehicle_id": {
+     "type": "string",
+     "description": "Identifier of the vehicle whose live status should be retrieved."
+    }
+   },
+   "required": [
+    "vehicle_id"
+   ],
+   "type": "object"
+  }
+ },
+ "venmo_and_shared_expenses.read_venmo_transactions": {
+  "kind": "lookup",
+  "description": "Retrieve Venmo transaction history with dates, direction, counterparties, amounts, notes, and interaction state.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "date_filter": {
+     "default": "",
+     "type": "string",
+     "description": "Optional date or date range filter such as today, 2026-05-01, or a start/end expression."
+    },
+    "counterparty": {
+     "default": "",
+     "type": "string",
+     "description": "Optional contact name or username to filter transactions."
+    }
+   },
+   "type": "object"
+  }
+ },
+ "workforce_and_hr.read_job_postings": {
+  "kind": "lookup",
+  "description": "Retrieve job postings, including listing and detailed fetch.",
+  "input_schema": {
+   "additionalProperties": false,
+   "properties": {
+    "job_posting_id": {
+     "default": "",
+     "type": "string",
+     "description": "Optional job posting identifier for a detailed fetch."
+    },
+    "status": {
+     "default": "",
+     "type": "string",
+     "description": "Optional status filter for listing, such as active or inactive."
+    }
+   },
+   "type": "object"
+  }
+ }
+}

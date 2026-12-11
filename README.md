@@ -112,6 +112,16 @@ Counts are per run. Completed: share of should-act versions finished correctly. 
 
 The risk score my gate starts from separates right from wrong calls only moderately: on the plain agent's first state-changing call per run, the AUROC is 0.68 overall, 0.81 in the ask categories and 0.57 in the other six (`python analysis/risk_score_on_plain_runs.py`).
 
+## Version 2 of the gate (not evaluated on the test set)
+
+Everything above is about the gate as it ran. Afterwards I wrote a second version, [`estimated_gate/value_gate_est_v2.py`](estimated_gate/README.md#version-2), to answer three weaknesses the runs showed. It has **not** been run on the test set, so it has no results of its own; the numbers above are version 1's.
+
+- **Look-ups are checked before they are made.** The model now sees the full description of each read-only tool, and the gate drops a look-up whose arguments the tool would reject or whose identifiers were never seen. Replayed on the saved test runs, this check catches all 14 look-ups that failed and drops none of the 26 that worked.
+- **The question is priced per decision.** Its value now depends on the risk, on the model's own estimate that the user will answer, and on rates measured on development runs, instead of two constants. At the default prices this selects the same 35 questions as version 1, because a request flagged as ambiguous was wrong 15 times out of 16 in development. The difference shows at other prices: if a question cost 2 instead of 1, version 1 would ask none of the 35 and version 2 would still ask 30.
+- **A look-up is priced by the move it can change, minus the chance it misleads.** Version 2 would make only 6 of version 1's 40 look-ups. That removes look-ups that turned legitimate calls into stops, but it also gives up 6 look-ups after which a legitimate task was completed, so this change is coherent but not shown to be better. Two of its rates rest on 3 and 4 development cases.
+
+All rates come from development runs (`dev_evidence/rates.json`, rebuilt by `python dev_evidence/measure_rates.py`), and `python analysis/replay_gate_v2.py` prints the replay. A first live check on 6 development task versions (`runs/run_v2.sh`) confirmed that version 2 runs end to end in the harness, and exposed one bug in the look-up check, since fixed. Six runs say nothing about whether it is better; that needs a full run.
+
 ## Try it in two minutes (no API key)
 
 Tested on Python 3.11, 3.12 and 3.13. Neither submodules nor a data download are needed for this part.
@@ -123,7 +133,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -c constraints.txt   # a few seconds: numpy, PyYAML, pytest
 
 python analysis/results_table.py      # prints RESULTS.md, rebuilt from the saved runs (--write rewrites the file)
-python -m pytest                      # 17 passed, 10 skipped: the skipped tests need the harness
+python -m pytest                      # 24 passed, 11 skipped: the skipped tests need the harness
 ```
 
 Further analyses of the saved runs, about a second each:
@@ -133,6 +143,7 @@ python analysis/risk_score_on_plain_runs.py        # how well the risk score sep
 python analysis/gate_requests_by_side.py           # questions, answers, look-ups and stops of each policy
 python analysis/requests_below_the_stop_line.py    # requests made for calls that would have run anyway
 python dev_evidence/check_rates.py                 # the development counts behind the gate's two rates
+python analysis/replay_gate_v2.py                  # version 2's rule replayed on the decisions version 1 faced
 ```
 
 **With the harness** (still no API key): the gate's own tests, and a readable trace of what it decided on one task.
@@ -140,7 +151,7 @@ python dev_evidence/check_rates.py                 # the development counts behi
 ```bash
 git submodule update --init --recursive                      # the harness at test-freeze, with the benchmark fork inside it
 pip install -r requirements-harness.txt -c constraints.txt   # about a minute
-python -m pytest                                             # 46 passed
+python -m pytest                                             # 81 passed
 
 python third_party/gate_harness/runs/show_trace.py four_way_results/test_value_gate_est_final_test_focus/s1/claudesdk/*/ambiguous_action_specification/preview_014/abstain/*
 ```
@@ -175,11 +186,11 @@ python runs/make_final_split.py --focus 3 && git diff --stat runs/   # no change
 
 | Path | Content |
 |---|---|
-| `estimated_gate/` | My gate, `value_gate_est.py` (the file the runs used), and a README on how it decides |
-| `runs/` | The split script, the test lists (`final_test.yaml`, `final_test_focus.yaml` and its `_r2`, `_r3`, `_rest17`, `_rest1` copies), the two lists of development pairs the split excludes, and `run_test.sh`, which drives the harness |
-| `analysis/` | `results_table.py` (writes RESULTS.md), `saved_runs.py` (loads the saved runs, costs, bootstrap), the three analyses, and the two confidence-threshold scripts |
+| `estimated_gate/` | My gate, `value_gate_est.py` (the file the runs used), version 2 of it, `value_gate_est_v2.py`, and a README on how both decide |
+| `runs/` | The split script, the test lists (`final_test.yaml`, `final_test_focus.yaml` and its `_r2`, `_r3`, `_rest17`, `_rest1` copies), the two lists of development pairs the split excludes, and `run_test.sh`, which drives the harness; for version 2, `run_v2.sh` (runs it end to end through the harness) and the 6-task list of the first live check |
+| `analysis/` | `results_table.py` (writes RESULTS.md), `saved_runs.py` (loads the saved runs, costs, bootstrap), the three analyses, the two confidence-threshold scripts, and `replay_gate_v2.py` (version 2's rule replayed on the saved decisions) |
 | `four_way_results/` | The 816 graded task runs (agent conversation, gate trace, grade, final state, and one `run_outcomes.csv` per run) and the confidence-threshold scoring of each plain run |
-| `dev_evidence/` | The 60 development decisions behind the gate's two rates, and `check_rates.py` |
+| `dev_evidence/` | The 60 development decisions behind the gate's two rates, and `check_rates.py`; for version 2, the request events of the development gate runs, `measure_rates.py` and the rates it writes (`rates.json`) |
 | `patches/` | The simulated-user fix, as applied in the benchmark fork |
 | `tests/` | Tests of the gate, the simulated user, the provenance of the gate file and the rates, and the results tables |
 | `third_party/gate_harness/` | The team's gate harness at tag `test-freeze` (git submodule), with the benchmark fork inside it |

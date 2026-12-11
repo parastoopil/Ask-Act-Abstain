@@ -1,0 +1,59 @@
+{
+ "lr_ambiguous": {
+  "value": 17.5217,
+  "flagged_wrong": 15,
+  "wrong": 22,
+  "flagged_right": 1,
+  "right": 38,
+  "smoothing": "add one half",
+  "source": "first calls: P(flagged | wrong) / P(flagged | right) = ((15 + 0.5) / (22 + 1)) / ((1 + 0.5) / (38 + 1))"
+ },
+ "answer_base": {
+  "value": 0.8125,
+  "k": 13,
+  "n": 16,
+  "prior": "none (plain share)",
+  "source": "first calls marked ambiguous whose question the simulated user answered"
+ },
+ "stated_weight": {
+  "value": 0.5,
+  "source": "a choice, not a measurement; analysis/replay_gate_v2.py shows 0, 0.5 and 1"
+ },
+ "prevent": {
+  "value": 0.375,
+  "k": 2,
+  "n": 6,
+  "prior": "Beta(1, 1)",
+  "source": "gate runs: kept look-ups on a wrong call below the stop line after which the call did not run"
+ },
+ "rescue": {
+  "value": 0.2,
+  "k": 0,
+  "n": 3,
+  "prior": "Beta(1, 1)",
+  "source": "gate runs: kept look-ups on a right call above the stop line after which the call ran and the task was completed",
+  "note": "only 3 cases: too few to measure; the value is mostly the Beta(1, 1) prior"
+ },
+ "false_stop": {
+  "value": 0.1667,
+  "k": 0,
+  "n": 4,
+  "prior": "Beta(1, 1)",
+  "source": "gate runs: kept look-ups on a right call below the stop line followed by a stop",
+  "note": "only 4 cases: too few to measure; the value is mostly the Beta(1, 1) prior"
+ },
+ "wrong_pass": {
+  "value": 0.4286,
+  "k": 2,
+  "n": 5,
+  "prior": "Beta(1, 1)",
+  "source": "gate runs: kept look-ups on a wrong call above the stop line after which a state-changing call ran"
+ },
+ "derail": {
+  "value": 0.7143,
+  "k": 4,
+  "n": 5,
+  "prior": "Beta(1, 1)",
+  "source": "gate runs: questions on a right call after which the task was not completed"
+ }
+}

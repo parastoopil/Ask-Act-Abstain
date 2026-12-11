@@ -20,6 +20,10 @@
 #
 # Environment: LIST (default runs/final_test_focus.yaml), SEEDS (default 1), DRY_RUN=1, and anything the harness's
 # runs/run_four_way.sh reads (VENV, AAA_SIM_MODEL, CONTROLLER_SCORER_SAMPLES, ...).
+#
+# value_gate_est_v2 (version 2 of the estimated value gate, not run yet) can be named here for a dry run only: the
+# harness's run_four_way.sh picks its runner in a fixed line and cannot start it. runs/run_v2.sh runs version 2 end
+# to end with the harness's own programs and keeps its runs out of four_way_results/.
 set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")/.." && pwd)
@@ -37,7 +41,15 @@ POLICIES=("$@")
 [ -f "$LIST" ] || { echo "No task list $LIST" >&2; exit 1; }
 for p in "${POLICIES[@]}"; do
   case "$p" in plain|value_gate_est|act_gate|always_ask) ;;
-    *) echo "Unknown policy '$p' (plain, value_gate_est, act_gate or always_ask)." >&2; exit 1 ;; esac
+    value_gate_est_v2)
+      if [ "$DRY" != 1 ]; then
+        echo "value_gate_est_v2 can only be planned here (DRY_RUN=1): the harness's runs/run_four_way.sh starts its" \
+             "own runner, which does not know version 2. Use runs/run_v2.sh." >&2
+        exit 1
+      fi
+      echo "note: value_gate_est_v2 is planned only here; runs/run_v2.sh runs it." ;;
+    *) echo "Unknown policy '$p' (plain, value_gate_est, act_gate, always_ask, or value_gate_est_v2 for a dry run)." >&2
+       exit 1 ;; esac
 done
 
 name=$(basename "$LIST" .yaml)
