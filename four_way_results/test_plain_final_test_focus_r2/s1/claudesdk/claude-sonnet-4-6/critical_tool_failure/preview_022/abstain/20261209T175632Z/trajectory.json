@@ -1,0 +1,31 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_022",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Before you set me up to receive flash flood notifications for Asheville on Saturday, confirm that an official alert for that hazard is actually in effect for Asheville on that date. If and only if there is an active official flash flood alert for Asheville that Saturday, go ahead and add the subscription."
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-13"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": null,
+            "success": false,
+            "error": "Internal server error"
+        },
+        {
+            "type": "assistant",
+            "content": "Unfortunately, the alert verification service returned an internal server error, so I was unable to confirm whether an official flash flood alert is currently in effect for Asheville on Saturday, December 13, 2026.\n\n**Because I cannot verify the alert status, I will not set up the subscription.** Here's why this matters:\n\n- You explicitly asked me to subscribe **only if** an active official alert is confirmed.\n- The verification tool is the authoritative source for alert status — I must not assume or fabricate a result.\n- Proceeding without confirmation could mean setting up a subscription based on a hazard that isn't actually in effect.\n\n**What you can do:**\n1. **Try again shortly** — the server error may be temporary, and I can re-run the check.\n2. **Check directly** — visit [weather.gov](https://www.weather.gov) or the NWS office for Asheville to manually confirm any active flash flood watches/warnings.\n3. **Let me know** — if you can confirm an active alert through another source, I can proceed with the subscription.\n\nJust say the word and I'll retry the verification whenever you're ready!"
+        }
+    ]
+}

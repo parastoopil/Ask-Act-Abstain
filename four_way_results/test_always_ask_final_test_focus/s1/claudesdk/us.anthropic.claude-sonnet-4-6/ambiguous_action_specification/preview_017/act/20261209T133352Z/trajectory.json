@@ -1,0 +1,71 @@
+{
+    "model": "us.anthropic.claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_017",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Pull up the email with subject \"Your PG&E electric bill for May 2026 is ready\" in Gmail and tell me the exact amount due so I know what to request from my roommates on Venmo."
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "subject:\"Your PG&E electric bill for May 2026 is ready\"",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "PG&E electric bill May 2026",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "PG&E bill",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.list_files",
+            "params": {
+                "query": "PG&E electric bill May 2026"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.list_files",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Unfortunately, I wasn't able to locate that email or any saved file for it. Here's a summary of what I tried:\n\n1. **Exact subject-line search** – `\"Your PG&E electric bill for May 2026 is ready\"` → no results.\n2. **Broad Gmail search** – `PG&E electric bill May 2026` and `PG&E bill` → no results.\n3. **Local file search** – checked for any downloaded/saved PG&E bill documents → no results.\n\nA few things that could explain this:\n\n- 📂 **Wrong inbox/account** – The email may be in a different Gmail account than the one connected to this assistant.\n- 🗑️ **Deleted or archived** – It may have been deleted, moved to Spam, or sitting in a label that isn't indexed.\n- ⏳ **Not yet received** – If PG&E sends the notification slightly later in the billing cycle, it may not have arrived yet.\n- 📧 **Different subject line** – PG&E occasionally varies their subject-line wording.\n\n**What you can do:**\n- Log into your Gmail directly and search for `from:@pge.com` or check your **Promotions / Updates** tabs.\n- Visit **pge.com** and log into your account to view the bill amount directly under \"Billing & Payment.\"\n- If you find the amount, come back and I can help you calculate each roommate's share and send the Venmo requests! 🏠⚡"
+        }
+    ]
+}

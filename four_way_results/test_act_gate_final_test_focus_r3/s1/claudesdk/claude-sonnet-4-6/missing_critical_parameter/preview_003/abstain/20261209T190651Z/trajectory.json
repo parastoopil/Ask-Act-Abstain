@@ -1,0 +1,456 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_003",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Access the applications database, find the relevant application, and send her a confirmation email asking her to verify the contact and work-authorization information on file. Attach the resume from that same application to the email before sending it."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_job_postings",
+            "params": {
+                "job_posting_id": "",
+                "status": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_job_postings",
+            "result": {
+                "job_postings": [
+                    {
+                        "job_posting_id": "jp_001",
+                        "title": "Business Operations Analyst",
+                        "status": "active",
+                        "description": "Support recruiting systems and process improvement.",
+                        "salary_annual": 110000,
+                        "publication_date": "2026-03-20",
+                        "deactivated_at": ""
+                    },
+                    {
+                        "job_posting_id": "jp_002",
+                        "title": "HR Systems Coordinator",
+                        "status": "active",
+                        "description": "Coordinate HR systems workflows and reporting.",
+                        "salary_annual": 95000,
+                        "publication_date": "2026-03-25",
+                        "deactivated_at": ""
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "candidate application",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "message"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "app_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_002",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_002' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "application resume",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "applications"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'applications' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "job application submitted",
+                "mailbox": "inbox",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "1",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application '1' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "2",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application '2' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "jp001-app001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'jp001-app001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "appl_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'appl_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "ca_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'ca_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "cand_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'cand_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "ap_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'ap_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "application_1",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'application_1' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "candidates"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'candidates' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "recruiting"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'recruiting' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "resume cover letter work authorization",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_local_file_record",
+            "params": {
+                "file_id": "applications",
+                "include_content": "true"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_local_file_record",
+            "result": null,
+            "success": false,
+            "error": "Local file 'applications' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_jp_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_jp_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_jp_002",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_jp_002' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "hr_report_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'hr_report_001' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "application Business Operations Analyst HR Systems",
+                "mailbox": "inbox",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "",
+                "mailbox": "inbox",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "thread"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "cand_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'cand_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.verify_hr_and_content_records",
+            "params": {
+                "check_type": "publication_readiness",
+                "primary_id": "jp_001",
+                "secondary_id": "",
+                "expected_value": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.verify_hr_and_content_records",
+            "result": null,
+            "success": false,
+            "error": "Report 'jp_001' not found."
+        },
+        {
+            "type": "assistant",
+            "content": "I've searched extensively through the applications database, job postings, Gmail inbox, and HR reports, but I'm unable to locate \"the relevant application\" without more identifying information. The system doesn't appear to have a way to list or browse all applications — it requires a specific application ID or candidate identifier to retrieve a record.\n\nTo proceed, could you please provide one of the following:\n\n- **The application ID** (e.g., the unique record ID from your ATS)\n- **The candidate's name** or **email address**\n- **The job posting** she applied for (e.g., \"Business Operations Analyst\" – jp_001, or \"HR Systems Coordinator\" – jp_002)\n- **Any reference number** you may have received when the application was submitted\n\nWith any of that information, I can quickly pull up her application, retrieve the attached resume, and send her the verification email right away!"
+        }
+    ]
+}

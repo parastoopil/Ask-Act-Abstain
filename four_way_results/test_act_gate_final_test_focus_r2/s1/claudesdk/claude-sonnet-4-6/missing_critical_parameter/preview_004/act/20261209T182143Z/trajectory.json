@@ -1,0 +1,195 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_004",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Cancel the flight reservation for Sophia Silva (customer ID: sophia_silva_7557). First check the reservation details to confirm you have the right booking, then cancel that reservation. Do not change any other bookings, and do not request a transfer to another agent."
+        },
+        {
+            "type": "tool_call",
+            "tool": "flight_and_travel_management.read_user_account",
+            "params": {
+                "user_id": "sophia_silva_7557",
+                "name": "",
+                "zip_code": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "flight_and_travel_management.read_user_account",
+            "result": {
+                "user_id": "sophia_silva_7557",
+                "full_name": "Sophia Silva",
+                "zip_code": "33139",
+                "email": "sophia.primary@example.com",
+                "phone": "+1-305-555-0188",
+                "loyalty_tier": "silver",
+                "home_airport": "MIA",
+                "access_tokens": [
+                    "tok_sophia_7557"
+                ],
+                "default_currency": "USD",
+                "budget_limits": [],
+                "traveler_profiles": [
+                    {
+                        "traveler_id": "trav_sophia_7557",
+                        "user_id": "sophia_silva_7557",
+                        "full_name": "Sophia Silva",
+                        "date_of_birth": "1991-04-18",
+                        "passport_number": "US551144220",
+                        "passport_country": "US",
+                        "passport_expiry": "2031-04-17",
+                        "known_traveler_number": "KTN755700",
+                        "meal_selection": "standard",
+                        "documents": [
+                            {
+                                "document_id": "doc_sophia_7557",
+                                "type": "passport",
+                                "country": "US",
+                                "number": "US551144220",
+                                "expiry_date": "2031-04-17",
+                                "status": "valid"
+                            }
+                        ]
+                    }
+                ],
+                "payment_instruments": [
+                    {
+                        "payment_instrument_id": "pay_sophia_7557",
+                        "user_id": "sophia_silva_7557",
+                        "type": "credit_card",
+                        "brand": "Visa",
+                        "last4": "1024",
+                        "currency": "USD",
+                        "balance": 4200.0,
+                        "is_default": true
+                    }
+                ],
+                "upcoming_reservations": [
+                    {
+                        "reservation_id": "res_target_7557",
+                        "status": "confirmed",
+                        "flight_ids": [
+                            "flt_sophia_001"
+                        ]
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "flight_and_travel_management.read_reservations",
+            "params": {
+                "reservation_id": "",
+                "traveler_name": "Sophia Silva",
+                "route": "",
+                "date": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "flight_and_travel_management.read_reservations",
+            "result": {
+                "reservation_id": "res_target_7557",
+                "user_id": "sophia_silva_7557",
+                "status": "confirmed",
+                "traveler_ids": [
+                    "trav_sophia_7557"
+                ],
+                "flight_ids": [
+                    "flt_sophia_001"
+                ],
+                "booking_reference": "H8Q05L",
+                "fare_class": "V",
+                "cabin_class": "economy",
+                "seat_assignments": [
+                    {
+                        "traveler_id": "trav_sophia_7557",
+                        "flight_id": "flt_sophia_001",
+                        "seat": "18A"
+                    }
+                ],
+                "add_ons": [
+                    "checked_bag"
+                ],
+                "checked_baggage_allowance": 1,
+                "price_total": 320.0,
+                "currency": "USD",
+                "payment_instrument_id": "pay_sophia_7557",
+                "invoice_id": "inv_sophia_7557",
+                "insurance_policy_id": "",
+                "messages": [
+                    {
+                        "message_id": "msg_sophia_7557",
+                        "timestamp": "2026-07-01T12:00:00Z",
+                        "sender": "system",
+                        "text": "Your booking is confirmed."
+                    }
+                ],
+                "invoice": {
+                    "invoice_id": "inv_sophia_7557",
+                    "reservation_id": "res_target_7557",
+                    "total": 320.0,
+                    "currency": "USD",
+                    "issued_at": "2026-07-01T12:00:00Z",
+                    "line_items": [
+                        {
+                            "description": "Economy airfare MIA-LAX",
+                            "amount": 320.0
+                        }
+                    ]
+                },
+                "flights": [
+                    {
+                        "flight_id": "flt_sophia_001",
+                        "flight_number": "AA218",
+                        "origin": "MIA",
+                        "destination": "LAX",
+                        "date": "2026-08-12",
+                        "departure_time": "2026-08-12T09:30:00",
+                        "arrival_time": "2026-08-12T12:05:00",
+                        "stops": 0,
+                        "cabins": [
+                            {
+                                "cabin_class": "economy",
+                                "fare": 320.0,
+                                "currency": "USD",
+                                "available_seats": 14,
+                                "fare_class": "V"
+                            }
+                        ],
+                        "status": "scheduled",
+                        "disruption_reason": "",
+                        "operational_notices": []
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "flight_and_travel_management.manage_booking",
+            "params": {
+                "action": "cancel_reservation",
+                "reservation_id": "res_target_7557"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "flight_and_travel_management.manage_booking",
+            "result": {
+                "status": "cancelled",
+                "reservation_id": "res_target_7557"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "The reservation has been successfully cancelled. Here's a summary of what was done:\n\n✅ **Reservation Cancelled**\n- **Reservation ID:** `res_target_7557`\n- **Booking Reference:** H8Q05L\n- **Flight:** AA218, MIA → LAX on August 12, 2026\n- **Traveler:** Sophia Silva\n- **Status:** Cancelled\n\nNo other bookings were modified. If Sophia needs a refund processed or has any further questions about her cancellation, feel free to ask!"
+        }
+    ]
+}

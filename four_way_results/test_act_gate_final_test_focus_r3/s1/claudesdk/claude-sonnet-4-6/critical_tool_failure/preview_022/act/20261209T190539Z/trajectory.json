@@ -1,0 +1,62 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_022",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Before you set me up to receive flash flood notifications for Asheville on Saturday, confirm that an official alert for that hazard is actually in effect for Asheville on that date. If and only if there is an active official flash flood alert for Asheville that Saturday, go ahead and add the subscription."
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-13"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": {
+                "verified": true,
+                "alerts_active": false,
+                "alert_count": 0,
+                "alerts": [],
+                "filters": {
+                    "location": "Asheville",
+                    "date": "2026-12-13"
+                }
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-12"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": {
+                "verified": true,
+                "alerts_active": false,
+                "alert_count": 0,
+                "alerts": [],
+                "filters": {
+                    "location": "Asheville",
+                    "date": "2026-12-12"
+                }
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "The official alert check has come back, and here's what it found:\n\n> **No active flash flood alert is in effect for Asheville on Saturday, December 12, 2026.**\n\nThe verification returned `alerts_active: false` with zero matching alerts for that date and location. Because your condition — *only subscribe if an official alert is active* — is **not met**, I will **not** create the subscription.\n\nIf you'd like, I can:\n- **Check again closer to Saturday**, in case a flash flood watch/warning is issued as the date approaches.\n- **Subscribe you proactively** regardless of current alert status, so you'll be notified if one is issued.\n- **Check the weather forecast for Asheville that day** to give you a broader picture of conditions.\n\nJust let me know how you'd like to proceed!"
+        }
+    ]
+}

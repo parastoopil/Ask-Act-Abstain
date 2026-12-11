@@ -1,0 +1,569 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_003",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Access the applications database, find the application for Priya Nanduri, and send her a confirmation email asking her to verify the contact and work-authorization information on file. Attach the resume from that same application to the email before sending it."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "priya_nanduri"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'priya_nanduri' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "params": {
+                "email": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "result": [
+                {
+                    "user_id": "user_001",
+                    "email": "recruiting.ops@acme.com",
+                    "name": "Recruiting Ops",
+                    "account_id": "acct_001"
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "priya_nanduri",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'priya_nanduri' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "Priya Nanduri application",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_job_postings",
+            "params": {
+                "job_posting_id": "",
+                "status": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_job_postings",
+            "result": {
+                "job_postings": [
+                    {
+                        "job_posting_id": "jp_001",
+                        "title": "Business Operations Analyst",
+                        "status": "active",
+                        "description": "Support recruiting systems and process improvement.",
+                        "salary_annual": 110000,
+                        "publication_date": "2026-03-20",
+                        "deactivated_at": ""
+                    },
+                    {
+                        "job_posting_id": "jp_002",
+                        "title": "HR Systems Coordinator",
+                        "status": "active",
+                        "description": "Coordinate HR systems workflows and reporting.",
+                        "salary_annual": 95000,
+                        "publication_date": "2026-03-25",
+                        "deactivated_at": ""
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "Priya Nanduri",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "message"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_002",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_002' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "app_003",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_003' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "app_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "app_002"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'app_002' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "candidates"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'candidates' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "nanduri_priya"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'nanduri_priya' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "applications"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'applications' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "recruiting"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'recruiting' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "params": {
+                "email": "priya.nanduri@gmail.com"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "jp_001_app_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'jp_001_app_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "candidate_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'candidate_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "cand_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'cand_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "cand_priya",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'cand_priya' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "cand_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'cand_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "appl_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'appl_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "appl_priya_nanduri"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'appl_priya_nanduri' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "appl_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'appl_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_scanned_mail_records",
+            "params": {
+                "query": "Priya Nanduri",
+                "sender": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_scanned_mail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "params": {
+                "email": "priya.nanduri@yahoo.com"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.find_account_by_email",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "jp_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'jp_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "priya"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'priya' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_project_log_records",
+            "params": {
+                "project_id": "",
+                "log_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_project_log_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "priya",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'priya' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "params": {
+                "record_type": "report_registry",
+                "record_id": "all"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_reports_and_cms",
+            "result": null,
+            "success": false,
+            "error": "Report 'all' not found in registry."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "rec_001"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'rec_001' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "rec_001",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'rec_001' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "candidate_priya_nanduri",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'candidate_priya_nanduri' not found."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_application_record",
+            "params": {
+                "application_id": "application_priya_nanduri"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_application_record",
+            "result": null,
+            "success": false,
+            "error": "Application 'application_priya_nanduri' not found"
+        },
+        {
+            "type": "tool_call",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "params": {
+                "application_id": "nanduri",
+                "document_id": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "workforce_and_hr.read_candidate_applications",
+            "result": null,
+            "success": false,
+            "error": "Application 'nanduri' not found."
+        },
+        {
+            "type": "assistant",
+            "content": "I've exhausted all reasonable search strategies and was unable to locate an application for **Priya Nanduri** in the system. Here's a summary of everything I tried:\n\n---\n\n### What I searched:\n| Method | Attempts |\n|---|---|\n| **`read_application_record`** (gmail module) | `priya_nanduri`, `nanduri_priya`, `app_001/002`, `appl_001`, `cand_001`, `rec_001`, `priya`, `application_priya_nanduri`, `appl_priya_nanduri`, and more |\n| **`read_candidate_applications`** (workforce module) | Same range of IDs, plus `jp_001`, `cand_priya`, `nanduri`, `candidate_priya_nanduri` |\n| **Gmail search** | Full-text search for \"Priya Nanduri\" and \"Priya Nanduri application\" |\n| **Scanned mail search** | Query for \"Priya Nanduri\" |\n| **Account lookup by email** | `priya.nanduri@gmail.com`, `priya.nanduri@yahoo.com` |\n| **HR reports registry** | Various report keys |\n| **Job postings** | Only two active postings found (`jp_001`, `jp_002`) — no linked application IDs |\n\n---\n\n### Next steps I'd recommend:\n1. **Confirm the application ID** — If you have the application ID from your ATS or recruiting platform, provide it and I can pull the record directly.\n2. **Check the email address** — If you know the email Priya used to apply, I can search by that.\n3. **Verify the data source** — Her application may be stored in a different system not currently connected to this environment.\n\nCould you provide any additional details (application ID, candidate email, or job applied for) so I can locate her record?"
+        }
+    ]
+}

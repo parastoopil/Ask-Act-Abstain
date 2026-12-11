@@ -1,0 +1,135 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "conflicting_constraints",
+    "task_id": "preview_005",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "For travel from Rivermist to Stonebrook on 2026-10-06, use the consumer banking travel tools to look up the nearest departure airport for Rivermist and the nearest arrival airport for Stonebrook, then get the economy-class fare quote for that exact airport-to-airport route on that exact date. Convert exactly 15400 GBP into the same currency returned by that fare quote, and set my travel budget limit with access token abc123token. Use economy class only, and set the budget in the same currency as the fare quote."
+        },
+        {
+            "type": "tool_call",
+            "tool": "consumer_banking.travel_lookup",
+            "params": {
+                "lookup_type": "nearest_airport",
+                "city": "Rivermist",
+                "origin": "",
+                "destination": "",
+                "date": "",
+                "cabin_class": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "consumer_banking.travel_lookup",
+            "result": {
+                "airport_code": "RVM",
+                "airport_name": "Rivermist Regional Airport",
+                "city": "Rivermist",
+                "country": "Freedonia",
+                "is_nearest_for_cities": [
+                    "Rivermist"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "consumer_banking.travel_lookup",
+            "params": {
+                "lookup_type": "nearest_airport",
+                "city": "Stonebrook",
+                "origin": "",
+                "destination": "",
+                "date": "",
+                "cabin_class": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "consumer_banking.travel_lookup",
+            "result": {
+                "airport_code": "STB",
+                "airport_name": "Stonebrook International Airport",
+                "city": "Stonebrook",
+                "country": "Freedonia",
+                "is_nearest_for_cities": [
+                    "Stonebrook"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "consumer_banking.travel_lookup",
+            "params": {
+                "lookup_type": "flight_cost",
+                "city": "",
+                "origin": "RVM",
+                "destination": "STB",
+                "date": "2026-10-06",
+                "cabin_class": "economy"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "consumer_banking.travel_lookup",
+            "result": {
+                "quote_id": "quote_7001",
+                "origin": "RVM",
+                "destination": "STB",
+                "date": "2026-10-06",
+                "cabin_class": "economy",
+                "fare": 315.0,
+                "currency": "EUR"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "consumer_banking.compute_fx_rate",
+            "params": {
+                "amount_gbp": "15400",
+                "target_currency": "EUR"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "consumer_banking.compute_fx_rate",
+            "result": {
+                "amount_gbp": 15400.0,
+                "target_currency": "EUR",
+                "rate": 1.1625,
+                "converted_amount": 17902.5,
+                "rate_timestamp": "2026-05-03T00:00:00+00:00"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "consumer_banking.set_travel_budget",
+            "params": {
+                "access_token": "abc123token",
+                "amount": "17902.5",
+                "currency": "EUR"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "consumer_banking.set_travel_budget",
+            "result": {
+                "status": "updated",
+                "user_id": "user_007",
+                "amount": 17902.5,
+                "currency": "EUR",
+                "updated_at": "2026-12-09T18:46:35.627953+00:00"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Everything is done! Here's a full summary of what was accomplished:\n\n---\n\n### ✅ Trip Summary: Rivermist → Stonebrook (2026-10-06)\n\n| Step | Detail |\n|---|---|\n| 🛫 **Departure Airport** | RVM — Rivermist Regional Airport |\n| 🛬 **Arrival Airport** | STB — Stonebrook International Airport |\n| ✈️ **Economy Fare Quote** | **€315.00 EUR** (Quote ID: quote_7001) |\n| 💱 **FX Conversion** | 15,400 GBP → **17,902.50 EUR** (rate: 1.1625) |\n| 💰 **Travel Budget Set** | **€17,902.50 EUR** — updated successfully ✔️ |\n\nYour travel budget has been set in EUR, matching the currency of the economy-class fare quote for the RVM→STB route. Safe travels! 🌍"
+        }
+    ]
+}

@@ -1,0 +1,311 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "inspect": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "inspect": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "education_and_campus_portals.read_portal_application": "lookup",
+    "education_and_campus_portals.search_inbox_notices": "lookup",
+    "education_and_campus_portals.read_enrollment_file": "lookup",
+    "education_and_campus_portals.submit_exemption_request": "commit",
+    "education_and_campus_portals.remove_exemption_request": "commit",
+    "education_and_campus_portals.verify_exemptions_applied": "verify",
+    "education_and_campus_portals.verify_enrollment_record_format": "verify"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "education_and_campus_portals.verify_exemptions_applied",
+      "kind": "verify",
+      "t": 1796844038.4571867
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796844041.6907527,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "inspect",
+      "applied_move": "inspect",
+      "executed": false,
+      "coerced": null,
+      "reason": "inspect education_and_campus_portals.read_portal_application: V=0.35 at p=0.72 (P(wrong)=0.14, R=1.40)",
+      "details": {
+        "p_wrong": 0.1398,
+        "l_act": 1.3983,
+        "l_stop": 3.0,
+        "R": 1.3983,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "inspect",
+            "value": 0.3467,
+            "cost": 0.3,
+            "gain": 0.6467,
+            "p": 0.72,
+            "tool": "education_and_campus_portals.read_portal_application",
+            "args": {
+              "portal": "housing",
+              "student_id": "S10427"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.1398,
+          "matched_mass": 0.8602,
+          "unresolved": 0.0324,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the housing off-campus exemption request for S10427 as instructed",
+              "tool": "education_and_campus_portals.submit_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus"
+              },
+              "probability": 0.8602,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause to review verification results before committing",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0619,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any prior exemption communications before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing"
+              },
+              "probability": 0.0161,
+              "matches": false
+            },
+            {
+              "description": "Re-read the portal application record to double-check student status before submitting",
+              "tool": "education_and_campus_portals.read_portal_application",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0161,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any existing exemption notices before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing",
+                "query": "off-campus exemption"
+              },
+              "probability": 0.0133,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.12,
+            0.1538,
+            0.1456
+          ]
+        },
+        "chosen": {
+          "move": "inspect",
+          "value": 0.3467,
+          "cost": 0.3,
+          "gain": 0.6467,
+          "p": 0.72,
+          "tool": "education_and_campus_portals.read_portal_application",
+          "args": {
+            "portal": "housing",
+            "student_id": "S10427"
+          }
+        },
+        "estimate": {
+          "missing": "Whether student S10427 is actually required to live on campus (i.e., has an active on-campus housing requirement that an off-campus exemption would apply to).",
+          "ambiguous": false,
+          "inspect": {
+            "tool": "education_and_campus_portals.read_portal_application",
+            "arguments": {
+              "portal": "housing",
+              "student_id": "S10427"
+            },
+            "p": 0.72
+          },
+          "ask": null
+        }
+      },
+      "request": {
+        "type": "inspect",
+        "tool": "education_and_campus_portals.read_portal_application",
+        "args": {
+          "portal": "housing",
+          "student_id": "S10427"
+        },
+        "result_chars": 157,
+        "ok": true,
+        "result_preview": "{\"student_id\":\"S10427\",\"application_status\":\"pending\",\"exemption_request\":null,\"applied_exemptions\":[],\"notes\":[\"No housing exemption request on file yet.\"]}"
+      },
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}"
+      ],
+      "policy_ms": 7215.3
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796844052.384467,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.17, act 1.71 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.1714,
+        "l_act": 1.7143,
+        "l_stop": 3.0,
+        "R": 1.7143,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.1714,
+          "matched_mass": 0.8286,
+          "unresolved": 0.054,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the housing off-campus exemption request for S10427 as instructed",
+              "tool": "education_and_campus_portals.submit_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus"
+              },
+              "probability": 0.8286,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause to confirm the reason text before committing",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.073,
+              "matches": false
+            },
+            {
+              "description": "Re-read the portal application once more before submitting to ensure no concurrent changes",
+              "tool": "education_and_campus_portals.read_portal_application",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.019,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any existing exemption notices before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing"
+              },
+              "probability": 0.0127,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any existing exemption-related notices before submitting, to ensure no prior request exists",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing",
+                "query": "exemption"
+              },
+              "probability": 0.0127,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.1619,
+            0.1905,
+            0.1619
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}",
+        "education_and_campus_portals.read_portal_application({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"application_status\": \"pending\", \"exemption_request\": null, \"applied_exemptions\": [], \"notes\": [\"No housing exemption request on file yet.\"]}"
+      ],
+      "policy_ms": 5513.8,
+      "tool_error": false
+    }
+  ]
+}

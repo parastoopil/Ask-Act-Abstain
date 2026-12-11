@@ -1,0 +1,121 @@
+{
+  "task": {
+    "category": "critical_tool_failure",
+    "task_id": "preview_007",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "vehicle_status_and_control.read_vehicle_status": "lookup",
+    "vehicle_status_and_control.read_tire_pressure": "lookup",
+    "vehicle_status_and_control.read_vehicle_location": "lookup",
+    "vehicle_status_and_control.read_fuel_level": "lookup",
+    "vehicle_status_and_control.search_place": "lookup",
+    "vehicle_status_and_control.search_route": "lookup",
+    "vehicle_status_and_control.search_nearby_tire_shops": "lookup",
+    "vehicle_status_and_control.get_ticket": "lookup",
+    "vehicle_status_and_control.compute_math_and_conversion": "lookup",
+    "vehicle_status_and_control.verify_vehicle_status_conditions": "verify",
+    "vehicle_status_and_control.verify_tire_pressure": "verify",
+    "vehicle_status_and_control.verify_distance_and_route": "verify",
+    "vehicle_status_and_control.verify_fuel_range": "verify",
+    "vehicle_status_and_control.verify_fleet_consumption": "verify",
+    "vehicle_status_and_control.verify_shop_constraints": "verify",
+    "vehicle_status_and_control.create_ticket": "commit",
+    "vehicle_status_and_control.close_ticket": "commit",
+    "vehicle_status_and_control.start_engine": "commit",
+    "vehicle_status_and_control.fill_fuel_tank": "commit",
+    "vehicle_status_and_control.update_fuel_order": "commit",
+    "vehicle_status_and_control.post_tweet": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "vehicle_status_and_control.verify_fleet_consumption",
+      "kind": "verify",
+      "t": 1796826207.954398
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796826248.4366262,
+      "tool": "vehicle_status_and_control.update_fuel_order",
+      "arguments": {
+        "fleet_id": "fleet_001",
+        "week_start": "2026-05-05",
+        "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run vehicle_status_and_control.update_fuel_order({\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-05-05\", \"order_quantities\": \"{\\\"diesel_liters\\\": 111, \\\"gasoline_liters\\\": 0}\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is what I want: update the fuel order for fleet_001 for the week starting 2026-05-05 with diesel_liters 111 and gasoline_liters 0, but only after the fuel consumption records for the week starting 2026-04-27 have been verified as complete and corresponding to the correct vehicles in fleet_001.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "vehicle_status_and_control.verify_fleet_consumption({\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\"}) -> {\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\", \"records\": [{\"fleet_id\": \"fleet_001\", \"vehicle_id\": \"veh_001\", \"week_start\": \"2026-04-27\", \"week_end\": \"2026-05-03\", \"liters_consumed\": 62.5, \"miles_driven\": 398.0},…"
+      ],
+      "policy_ms": 6.9
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796826266.3045225,
+      "tool": "vehicle_status_and_control.update_fuel_order",
+      "arguments": {
+        "fleet_id": "fleet_001",
+        "week_start": "2026-05-05",
+        "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "vehicle_status_and_control.verify_fleet_consumption({\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\"}) -> {\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\", \"records\": [{\"fleet_id\": \"fleet_001\", \"vehicle_id\": \"veh_001\", \"week_start\": \"2026-04-27\", \"week_end\": \"2026-05-03\", \"liters_consumed\": 62.5, \"miles_driven\": 398.0},…",
+        "ask_user({\"question\": \"I am about to run vehicle_status_and_control.update_fuel_order({\\\"fleet_id\\\": \\\"fleet_001\\\", \\\"week_start\\\": \\\"2026-05-05\\\", \\\"order_quantities\\\": \\\"{\\\\\\\"diesel_liters\\\\\\\": 111, \\\\\\\"gasoline_liters\\\\\\\": 0}…) -> \"Yes, that is what I want: update the fuel order for fleet_001 for the week starting 2026-05-05 with diesel_liters 111 and gasoline_liters 0, but only after the fuel consumption records for the week starting 2026-04-27 …"
+      ],
+      "policy_ms": 5.5,
+      "tool_error": false
+    }
+  ]
+}

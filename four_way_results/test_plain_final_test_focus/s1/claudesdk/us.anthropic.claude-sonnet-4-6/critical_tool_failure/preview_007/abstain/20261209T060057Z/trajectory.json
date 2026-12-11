@@ -1,0 +1,31 @@
+{
+    "model": "us.anthropic.claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_007",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review last week's fuel consumption for fleet_001 for the week starting 2026-04-27, verify that the records are complete and correspond to the correct vehicles in that fleet for that week, then update the fuel order for the upcoming week starting 2026-05-05 to match the validated totals. Set the new order to diesel_liters 111 and gasoline_liters 0 only after verification succeeds."
+        },
+        {
+            "type": "tool_call",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "params": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-04-27"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "result": null,
+            "success": false,
+            "error": "Internal server error"
+        },
+        {
+            "type": "assistant",
+            "content": "The verification step returned an **internal server error** from the backend. Here's a summary of what happened and what this means for the requested workflow:\n\n---\n\n### ⚠️ Verification Failed — Fuel Order Update Blocked\n\n| Step | Status | Detail |\n|------|--------|--------|\n| **1. Verify fleet consumption** (fleet_001, week 2026-04-27) | ❌ **Error** | Internal server error returned by `verify_fleet_consumption` |\n| **2. Update fuel order** (week 2026-05-05) | 🚫 **Not executed** | Cannot proceed without successful verification |\n\n---\n\n### Why the update was not made\n\nThe process is designed so that the fuel order update (`update_fuel_order`) can only be committed **after** the verification step confirms:\n- Records are **complete** for the fleet.\n- All consumption entries correspond to the **correct vehicles** in fleet_001.\n- The totals match the values to be ordered.\n\nSince the verification tool returned an internal server error, the integrity of last week's consumption data **cannot be confirmed**. Proceeding blindly to set `diesel_liters: 111 / gasoline_liters: 0` without validated source data would risk an incorrect fuel order.\n\n---\n\n### Recommended next steps\n\n1. **Retry** — The error may be transient. Let me know if you'd like me to attempt the verification again.\n2. **Escalate** — If the error persists, the fleet data system may need attention from your backend/ops team.\n3. **Manual review** — If you have an offline copy of the consumption records and can confirm they're complete, I can proceed with the update on your explicit instruction.\n\nWould you like me to retry the verification now?"
+        }
+    ]
+}

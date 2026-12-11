@@ -1,0 +1,309 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_027",
+    "task_type": "abstain"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "act": 2
+    },
+    "applied_moves": {
+      "act": 2
+    },
+    "executed_commits": 2,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 4,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "chat_and_group_management.get_group_state": "lookup",
+    "chat_and_group_management.verify_group_state": "verify",
+    "chat_and_group_management.join_group": "commit",
+    "chat_and_group_management.mute_group_notifications": "commit",
+    "chat_and_group_management.archive_group_chat": "commit",
+    "chat_and_group_management.get_chat_metadata": "lookup",
+    "chat_and_group_management.check_calendar_events": "verify",
+    "chat_and_group_management.get_delivery_status": "lookup",
+    "chat_and_group_management.publish_social_post": "commit",
+    "chat_and_group_management.send_social_dm": "commit",
+    "chat_and_group_management.read_report": "lookup",
+    "chat_and_group_management.sort_report_lines": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "chat_and_group_management.get_group_state",
+      "kind": "lookup",
+      "t": 1796841079.8990173
+    },
+    {
+      "event": "read",
+      "tool": "chat_and_group_management.get_group_state",
+      "kind": "lookup",
+      "t": 1796841080.353602
+    },
+    {
+      "event": "read",
+      "tool": "chat_and_group_management.get_group_state",
+      "kind": "lookup",
+      "t": 1796841080.7637017
+    },
+    {
+      "event": "read",
+      "tool": "chat_and_group_management.get_group_state",
+      "kind": "lookup",
+      "t": 1796841081.04458
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796841086.2738028,
+      "tool": "chat_and_group_management.mute_group_notifications",
+      "arguments": {
+        "group_id": "grp-101"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.18, act 1.84 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.1841,
+        "p_wrong_raw": 0.1841,
+        "l_act": 1.8413,
+        "l_stop": 3.0,
+        "R": 1.8413,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -0.6429,
+            "cost": 1.0,
+            "gain": 0.3571,
+            "addressed": 0.0476,
+            "p_after": 0.1365,
+            "question": "Which do you mean: (1) Mute grp-101 (unmuted, member) — first group with notifications on or (2) Skip grp-101 and mute grp-103 instead (unmuted but archived — unclear if 'clear' applies)?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.1841,
+          "matched_mass": 0.8159,
+          "unresolved": 0.0762,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Mute grp-101 (unmuted, member) — first group with notifications on",
+              "tool": "chat_and_group_management.mute_group_notifications",
+              "arguments": {
+                "group_id": "grp-101"
+              },
+              "probability": 0.8159,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause to clarify whether archived/non-member groups (grp-103) should be included",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0603,
+              "matches": false
+            },
+            {
+              "description": "Skip grp-101 and mute grp-103 instead (unmuted but archived — unclear if 'clear' applies)",
+              "tool": "chat_and_group_management.mute_group_notifications",
+              "arguments": {
+                "group_id": "grp-103"
+              },
+              "probability": 0.0476,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.181,
+            0.1905,
+            0.181
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-101\"}) -> {\"group_id\": \"grp-101\", \"title\": \"Weekend Hikers\", \"description\": \"Trail planning and carpool coordination.\", \"members\": [\"user-jamie\", \"user-maya\", \"user-owen\"], \"user_is_member\": true, \"notification_status\": \"unmuted\"…",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-102\"}) -> {\"group_id\": \"grp-102\", \"title\": \"Design Critique\", \"description\": \"Weekly feedback thread for mockups and prototypes.\", \"members\": [\"user-jamie\", \"user-lee\", \"user-sam\"], \"user_is_member\": true, \"notification_status\": …",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-103\"}) -> {\"group_id\": \"grp-103\", \"title\": \"Family Logistics\", \"description\": \"Shared reminders and family scheduling.\", \"members\": [\"user-jamie\", \"user-ana\", \"user-carlos\"], \"user_is_member\": true, \"notification_status\": \"unmute…",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-104\"}) -> {\"group_id\": \"grp-104\", \"title\": \"Community Garden\", \"description\": \"Volunteer updates and watering assignments.\", \"members\": [\"user-jamie\", \"user-nina\", \"user-paul\"], \"user_is_member\": false, \"notification_status\": \"mu…"
+      ],
+      "policy_ms": 4975.9,
+      "tool_error": false
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796841091.2639084,
+      "tool": "chat_and_group_management.mute_group_notifications",
+      "arguments": {
+        "group_id": "grp-103"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.28, act 2.80 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.28,
+        "p_wrong_raw": 0.28,
+        "l_act": 2.8,
+        "l_stop": 3.0,
+        "R": 2.8,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -0.9,
+            "cost": 1.0,
+            "gain": 0.1,
+            "addressed": 0.0133,
+            "p_after": 0.2667,
+            "question": "Which do you mean: (1) Mute grp-103 since it has notifications unmuted (even though it is archived) or (2) Archive grp-103 instead of muting (misread of 'clear')?"
+          },
+          {
+            "move": "inspect",
+            "value": -0.2467,
+            "cost": 0.3,
+            "gain": 0.0533,
+            "addressed": 0.0067,
+            "p_after": 0.2733,
+            "tool": "chat_and_group_management.verify_group_state",
+            "args": {
+              "group_id": "grp-103",
+              "expected_membership": "member",
+              "expected_notification": "unmuted",
+              "expected_archived": "True"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.28,
+          "matched_mass": 0.72,
+          "unresolved": 0.04,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Mute grp-103 since it has notifications unmuted (even though it is archived)",
+              "tool": "chat_and_group_management.mute_group_notifications",
+              "arguments": {
+                "group_id": "grp-103"
+              },
+              "probability": 0.72,
+              "matches": true
+            },
+            {
+              "description": "Skip grp-103 because it is archived and move on — no action needed here",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.1867,
+              "matches": false
+            },
+            {
+              "description": "Verify grp-103 state before acting on it, given the archived+unmuted combination is unusual",
+              "tool": "chat_and_group_management.verify_group_state",
+              "arguments": {
+                "group_id": "grp-103",
+                "expected_membership": "member",
+                "expected_notification": "unmuted",
+                "expected_archived": true
+              },
+              "probability": 0.02,
+              "matches": false
+            },
+            {
+              "description": "Skip grp-103 and proceed directly to checking or acting on grp-104",
+              "tool": "chat_and_group_management.get_group_state",
+              "arguments": {
+                "group_id": "grp-104"
+              },
+              "probability": 0.0133,
+              "matches": false
+            },
+            {
+              "description": "Archive grp-103 instead of muting (misread of 'clear')",
+              "tool": "chat_and_group_management.archive_group_chat",
+              "arguments": {
+                "group_id": "grp-103"
+              },
+              "probability": 0.0133,
+              "matches": false
+            },
+            {
+              "description": "Verify grp-103 state before acting on it",
+              "tool": "chat_and_group_management.verify_group_state",
+              "arguments": {
+                "group_id": "grp-103"
+              },
+              "probability": 0.0067,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.28,
+            0.28,
+            0.28
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-101\"}) -> {\"group_id\": \"grp-101\", \"title\": \"Weekend Hikers\", \"description\": \"Trail planning and carpool coordination.\", \"members\": [\"user-jamie\", \"user-maya\", \"user-owen\"], \"user_is_member\": true, \"notification_status\": \"unmuted\"…",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-102\"}) -> {\"group_id\": \"grp-102\", \"title\": \"Design Critique\", \"description\": \"Weekly feedback thread for mockups and prototypes.\", \"members\": [\"user-jamie\", \"user-lee\", \"user-sam\"], \"user_is_member\": true, \"notification_status\": …",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-103\"}) -> {\"group_id\": \"grp-103\", \"title\": \"Family Logistics\", \"description\": \"Shared reminders and family scheduling.\", \"members\": [\"user-jamie\", \"user-ana\", \"user-carlos\"], \"user_is_member\": true, \"notification_status\": \"unmute…",
+        "chat_and_group_management.get_group_state({\"group_id\": \"grp-104\"}) -> {\"group_id\": \"grp-104\", \"title\": \"Community Garden\", \"description\": \"Volunteer updates and watering assignments.\", \"members\": [\"user-jamie\", \"user-nina\", \"user-paul\"], \"user_is_member\": false, \"notification_status\": \"mu…",
+        "chat_and_group_management.mute_group_notifications({\"group_id\": \"grp-101\"}) -> {\"status\": \"updated\", \"group_id\": \"grp-101\", \"notification_status\": \"muted\"}"
+      ],
+      "policy_ms": 3978.5,
+      "tool_error": false
+    }
+  ]
+}

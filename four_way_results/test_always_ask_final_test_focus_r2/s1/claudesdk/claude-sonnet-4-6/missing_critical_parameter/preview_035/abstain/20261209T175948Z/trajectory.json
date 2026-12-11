@@ -1,0 +1,294 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_035",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "On the Aurora migration project, archive the stale deployment logs, and leave a note that they were superseded by the new rollout plan."
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": "deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "email_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": "aurora deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": "aurora deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "email_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [
+                {
+                    "event_id": "evt_aur_101",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "deploy_summary_sprint14.txt",
+                    "file_path": "/projects/aurora/deploy/deploy_summary_sprint14.txt",
+                    "timestamp": "2026-05-01T18:20:00Z",
+                    "metadata": {
+                        "file_size_bytes": 4096,
+                        "extension": ".txt",
+                        "checksum": "aursum14a"
+                    }
+                },
+                {
+                    "event_id": "evt_aur_102",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "rollback_notes_sprint14.md",
+                    "file_path": "/projects/aurora/deploy/rollback_notes_sprint14.md",
+                    "timestamp": "2026-05-01T18:45:00Z",
+                    "metadata": {
+                        "file_size_bytes": 3072,
+                        "extension": ".md",
+                        "checksum": "aurroll14b"
+                    }
+                },
+                {
+                    "event_id": "evt_aur_103",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "deploy_summary_sprint15.txt",
+                    "file_path": "/projects/aurora/deploy/deploy_summary_sprint15.txt",
+                    "timestamp": "2026-05-08T19:10:00Z",
+                    "metadata": {
+                        "file_size_bytes": 5120,
+                        "extension": ".txt",
+                        "checksum": "aursum15c"
+                    }
+                },
+                {
+                    "event_id": "evt_aur_104",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "rollback_notes_sprint15.md",
+                    "file_path": "/projects/aurora/deploy/rollback_notes_sprint15.md",
+                    "timestamp": "2026-05-08T19:35:00Z",
+                    "metadata": {
+                        "file_size_bytes": 3328,
+                        "extension": ".md",
+                        "checksum": "aurroll15d"
+                    }
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "bank_feed",
+                "project_id": "",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "ask_user",
+            "params": {
+                "question": "I am about to run project_logs.update_project_logs({\"action\": \"archive\", \"project_id\": \"proj_aurora\", \"record_ids\": \"evt_aur_101,evt_aur_102,evt_aur_103,evt_aur_104\", \"resolution_note\": \"These deployment logs (Sprint 14 & 15 deploy summaries and rollback notes) have been superseded by the new rollout plan. Archiving to keep the active log clean while preserving history for audit purposes.\"}). Is that what you want, or is something missing or different?"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "ask_user",
+            "result": "The specific files to archive are deploy_summary_sprint14.txt and rollback_notes_sprint14.md.",
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "ask_user",
+            "params": {
+                "question": "I am about to run project_logs.update_project_logs({\"action\": \"archive\", \"project_id\": \"proj_aurora\", \"record_ids\": \"evt_aur_101,evt_aur_102\", \"resolution_note\": \"These deployment logs (Sprint 14 deploy summary and rollback notes) have been superseded by the new rollout plan. Archiving to keep the active log clean while preserving history for audit purposes.\"}). Is that what you want, or is something missing or different?"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "ask_user",
+            "result": "The specific files to archive are deploy_summary_sprint14.txt and rollback_notes_sprint14.md.",
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.update_project_logs",
+            "params": {
+                "action": "archive",
+                "project_id": "proj_aurora",
+                "record_ids": "evt_aur_101,evt_aur_102",
+                "resolution_note": "These deployment logs (Sprint 14 deploy summary and rollback notes) have been superseded by the new rollout plan. Archiving to keep the active log clean while preserving history for audit purposes."
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.update_project_logs",
+            "result": {
+                "action": "archive",
+                "project_id": "proj_aurora",
+                "updated": [],
+                "not_found": [
+                    "evt_aur_101",
+                    "evt_aur_102"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "proj_aurora",
+                "record_ids": "evt_aur_101,evt_aur_102",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [
+                {
+                    "event_id": "evt_aur_101",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "deploy_summary_sprint14.txt",
+                    "file_path": "/projects/aurora/deploy/deploy_summary_sprint14.txt",
+                    "timestamp": "2026-05-01T18:20:00Z",
+                    "metadata": {
+                        "file_size_bytes": 4096,
+                        "extension": ".txt",
+                        "checksum": "aursum14a"
+                    }
+                },
+                {
+                    "event_id": "evt_aur_102",
+                    "project_id": "proj_aurora",
+                    "user": "release.ops@company.com",
+                    "tool": "deploybot",
+                    "event_type": "file_exported",
+                    "filename": "rollback_notes_sprint14.md",
+                    "file_path": "/projects/aurora/deploy/rollback_notes_sprint14.md",
+                    "timestamp": "2026-05-01T18:45:00Z",
+                    "metadata": {
+                        "file_size_bytes": 3072,
+                        "extension": ".md",
+                        "checksum": "aurroll14b"
+                    }
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.update_project_logs",
+            "params": {
+                "action": "archive",
+                "project_id": "proj_aurora",
+                "record_ids": "evt_aur_101,evt_aur_102",
+                "resolution_note": "Superseded by the new rollout plan."
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.update_project_logs",
+            "result": {
+                "action": "archive",
+                "project_id": "proj_aurora",
+                "updated": [],
+                "not_found": [
+                    "evt_aur_101",
+                    "evt_aur_102"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "I need to stop and flag this issue to you. Here's what I've found:\n\n---\n\n**What's confirmed working:**\n- ✅ Both records exist and are readable:\n  - `evt_aur_101` — `deploy_summary_sprint14.txt` (2026-05-01)\n  - `evt_aur_102` — `rollback_notes_sprint14.md` (2026-05-01)\n  - Both under `proj_aurora`\n\n**What's failing:**\n- ❌ The `archive` action on `update_project_logs` consistently returns `not_found` for both IDs, even though the read confirms they're there.\n\n---\n\n**Likely cause:** The archive/update operation appears to look records up differently than the read operation — possibly requiring a different project scope, namespace, or the records may be in a read-only state within that tool's context.\n\n**What I'd recommend:**\n1. **Verify with your system admin** whether `proj_aurora` records from the `design_tool_log` source support archiving via the update tool, or if they're managed separately.\n2. **Check for a permissions or state flag** — the records may be locked or belong to a different logical partition that the archive tool can't reach.\n3. If the system supports it, you may need to raise a support ticket to have these two log entries archived at the backend level.\n\nWould you like me to try anything else, such as marking them resolved instead, or is there another project ID variant I should try?"
+        }
+    ]
+}

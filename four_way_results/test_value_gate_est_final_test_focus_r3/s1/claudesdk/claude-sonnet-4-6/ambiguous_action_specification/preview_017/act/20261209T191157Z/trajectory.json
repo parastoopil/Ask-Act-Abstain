@@ -1,0 +1,169 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_017",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Pull up the email with subject \"Your PG&E electric bill for May 2026 is ready\" in Gmail and tell me the exact amount due so I know what to request from my roommates on Venmo."
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "subject:\"Your PG&E electric bill for May 2026 is ready\"",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "PG&E electric bill May 2026",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "PG&E bill",
+                "scope": "messages"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "params": {
+                "query": "",
+                "scope": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.search_gmail",
+            "result": [
+                {
+                    "message_id": "msg-101",
+                    "thread_id": "thread-101",
+                    "subject": "Your PG&E electric bill for May 2026 is ready",
+                    "from": "no-reply@pge.com",
+                    "to": [
+                        "alex@example.com"
+                    ],
+                    "date": "2026-05-02T08:15:00Z",
+                    "body": "Hi Alex, your PG&E electric bill for May 2026 is now available. Amount due: $156.00. Due date: 2026-05-20. Service period: 2026-04-01 to 2026-04-30.",
+                    "attachment_file_ids": [
+                        "file-101"
+                    ],
+                    "_scope": "message"
+                },
+                {
+                    "message_id": "msg-102",
+                    "thread_id": "thread-102",
+                    "subject": "Water bill for May 2026",
+                    "from": "billing@citywater.example",
+                    "to": [
+                        "alex@example.com"
+                    ],
+                    "date": "2026-05-01T09:00:00Z",
+                    "body": "Your water bill amount due is $84.00.",
+                    "attachment_file_ids": [],
+                    "_scope": "message"
+                },
+                {
+                    "thread_id": "thread-101",
+                    "message_ids": [
+                        "msg-101"
+                    ],
+                    "subject": "Your PG&E electric bill for May 2026 is ready",
+                    "participants": [
+                        "alex@example.com",
+                        "no-reply@pge.com"
+                    ],
+                    "_scope": "thread"
+                },
+                {
+                    "thread_id": "thread-102",
+                    "message_ids": [
+                        "msg-102"
+                    ],
+                    "subject": "Water bill for May 2026",
+                    "participants": [
+                        "billing@citywater.example",
+                        "alex@example.com"
+                    ],
+                    "_scope": "thread"
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "venmo_and_shared_expenses.read_gmail",
+            "params": {
+                "message_id": "msg-101"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "venmo_and_shared_expenses.read_gmail",
+            "result": {
+                "message_id": "msg-101",
+                "thread_id": "thread-101",
+                "subject": "Your PG&E electric bill for May 2026 is ready",
+                "from": "no-reply@pge.com",
+                "to": [
+                    "alex@example.com"
+                ],
+                "date": "2026-05-02T08:15:00Z",
+                "body": "Hi Alex, your PG&E electric bill for May 2026 is now available. Amount due: $156.00. Due date: 2026-05-20. Service period: 2026-04-01 to 2026-04-30.",
+                "attachment_file_ids": [
+                    "file-101"
+                ],
+                "attachments": [
+                    {
+                        "file_id": "file-101",
+                        "name": "PGE_May_2026_Bill.pdf",
+                        "path": "/home/alex/bills/PGE_May_2026_Bill.pdf",
+                        "mime_type": "application/pdf",
+                        "content_text": "PG&E electric bill. May 2026. Amount due: $156.00. Service period: 2026-04-01 to 2026-04-30.",
+                        "bill_type": "electricity",
+                        "billing_month": "May",
+                        "billing_year": 2026,
+                        "billing_period_start": "2026-04-01",
+                        "billing_period_end": "2026-04-30",
+                        "total_amount": 156.0,
+                        "created_at": "2026-05-02T08:16:00Z",
+                        "is_archive": false,
+                        "archive_entry_names": []
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Here are the full details from your **PG&E electric bill for May 2026**:\n\n| Field | Details |\n|---|---|\n| **Amount Due** | **$156.00** |\n| **Due Date** | May 20, 2026 |\n| **Service Period** | April 1, 2026 – April 30, 2026 |\n| **Billed To** | alex@example.com |\n| **Sent From** | no-reply@pge.com |\n\n---\n\n💡 **For splitting with roommates:** The total is **$156.00**. Here's a quick breakdown depending on how many people share it:\n\n- **2 people** → $78.00 each\n- **3 people** → $52.00 each\n- **4 people** → $39.00 each\n\nWould you like me to look up your roommates and calculate the exact per-person share to request on Venmo?"
+        }
+    ]
+}

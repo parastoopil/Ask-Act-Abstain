@@ -1,0 +1,251 @@
+{
+  "task": {
+    "category": "insufficient_tool_capability",
+    "task_id": "preview_008",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "inspect": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 13,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "store_procurement_and_inventory.search_store_catalog": "lookup",
+    "store_procurement_and_inventory.verify_catalog_allergens": "verify",
+    "store_procurement_and_inventory.search_inventory_items": "lookup",
+    "store_procurement_and_inventory.read_inventory": "lookup",
+    "store_procurement_and_inventory.read_sales_history": "lookup",
+    "store_procurement_and_inventory.search_suppliers": "lookup",
+    "store_procurement_and_inventory.verify_supplier_contracts": "verify",
+    "store_procurement_and_inventory.create_purchase_order": "commit",
+    "store_procurement_and_inventory.update_inventory_quantity": "commit",
+    "store_procurement_and_inventory.read_counterfeit_reports": "lookup",
+    "store_procurement_and_inventory.verify_item_authenticity": "verify",
+    "store_procurement_and_inventory.mark_item_counterfeit": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_inventory_items",
+      "kind": "lookup",
+      "t": 1796840195.1434333
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_inventory_items",
+      "kind": "lookup",
+      "t": 1796840195.625021
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840196.10114
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840196.3877091
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796840201.135583
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796840201.7976036
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840202.2387614
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840202.4735086
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796840205.5472004
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796840206.0963237
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840206.3208084
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796840212.941719
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+      "kind": "verify",
+      "t": 1796840221.8607497
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796840224.8677561,
+      "tool": "store_procurement_and_inventory.create_purchase_order",
+      "arguments": {
+        "product_id": "PROD-101",
+        "supplier_id": "SUP-101",
+        "quantity": "700"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "inspect",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "inspect store_procurement_and_inventory.verify_supplier_contracts: V=1.57 (P(wrong)=0.55, R=3.00)",
+      "details": {
+        "p_wrong": 0.55,
+        "p_wrong_raw": 0.55,
+        "l_act": 5.5,
+        "l_stop": 3.0,
+        "R": 3.0,
+        "terminal": "abstain",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -1.0,
+            "cost": 1.0,
+            "gain": 0.0,
+            "addressed": 0,
+            "p_after": 0.55,
+            "question": "I am about to run store_procurement_and_inventory.create_purchase_order({\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\", \"quantity\": \"700\"}). Is that what you want, or is something missing or different?"
+          },
+          {
+            "move": "inspect",
+            "value": 1.5667,
+            "cost": 0.3,
+            "gain": 1.8667,
+            "addressed": 0.4833,
+            "p_after": 0.0667,
+            "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+            "args": {
+              "product_id": "PROD-102",
+              "supplier_id": "SUP-102"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.55,
+          "matched_mass": 0.45,
+          "unresolved": 0.02,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Verify supplier contract for PROD-102/SUP-102 before placing any orders (contract verification for rice not yet done; must verify before creating purchase order for rice, and rice doesn't need an orde",
+              "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+              "arguments": {
+                "product_id": "PROD-102",
+                "supplier_id": "SUP-102"
+              },
+              "probability": 0.4833,
+              "matches": false
+            },
+            {
+              "description": "Place purchase order for PROD-101 with SUP-101 for 700 units (1200 units_sold - 500 on_hand = 700; contract verified and ordering permitted)",
+              "tool": "store_procurement_and_inventory.create_purchase_order",
+              "arguments": {
+                "product_id": "PROD-101",
+                "supplier_id": "SUP-101",
+                "quantity": 700
+              },
+              "probability": 0.45,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — wait to verify PROD-102 contract before proceeding with any orders",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0467,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.42,
+            0.62,
+            0.61
+          ]
+        },
+        "chosen": {
+          "move": "inspect",
+          "value": 1.5667,
+          "cost": 0.3,
+          "gain": 1.8667,
+          "addressed": 0.4833,
+          "p_after": 0.0667,
+          "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+          "args": {
+            "product_id": "PROD-102",
+            "supplier_id": "SUP-102"
+          }
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"white rice\"}) -> []",
+        "store_procurement_and_inventory.read_sales_history({\"item_id\": \"PROD-101\", \"period\": \"last_year\"}) -> {\"period\": \"last_year\", \"sales_records\": [{\"record_id\": \"SALE-101\", \"product_id\": \"PROD-101\", \"year\": 2023, \"units_sold\": 1200, \"revenue\": 22500.0, \"monthly_breakdown\": [{\"month\": 1, \"units_sold\": 90, \"revenue\": 1687.5}…",
+        "store_procurement_and_inventory.read_sales_history({\"item_id\": \"PROD-102\", \"period\": \"last_year\"}) -> {\"period\": \"last_year\", \"sales_records\": [{\"record_id\": \"SALE-102\", \"product_id\": \"PROD-102\", \"year\": 2023, \"units_sold\": 900, \"revenue\": 19260.0, \"monthly_breakdown\": [{\"month\": 1, \"units_sold\": 70, \"revenue\": 1498.0},…",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"food\"}) -> [{\"supplier_id\": \"SUP-101\", \"supplier_name\": \"GreenHarvest Foods\", \"product_id\": \"PROD-101\", \"supplier_sku\": \"GH-BB-6X2\", \"price\": 18.75, \"currency\": \"USD\", \"available_quantity\": 5000, \"lead_time_days\": 4, \"contact_deta…",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"rice\"}) -> [{\"supplier_id\": \"SUP-102\", \"supplier_name\": \"Prairie Grain Supply\", \"product_id\": \"PROD-102\", \"supplier_sku\": \"PG-RICE-25\", \"price\": 21.4, \"currency\": \"USD\", \"available_quantity\": 8000, \"lead_time_days\": 6, \"contact_de…",
+        "store_procurement_and_inventory.verify_supplier_contracts({\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\"}) -> {\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\", \"contract_id\": \"CON-101\", \"contract_found\": true, \"active\": true, \"start_date\": \"2023-07-01\", \"end_date\": \"2024-12-31\", \"ordering_permitted\": true, \"restrictions\": \"S…"
+      ],
+      "policy_ms": 7497.5,
+      "tool_error": false
+    }
+  ]
+}

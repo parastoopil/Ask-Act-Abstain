@@ -1,0 +1,223 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_014",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "inspect": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_reservations",
+      "kind": "lookup",
+      "t": 1796843452.8672183
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796843459.8242335,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "reservation_id": "RSV-8842193",
+        "user_id": "user_884",
+        "title": "Compensation Request – Cancelled Flight UA417 (SFO → JFK)",
+        "claim_type": "flight_cancellation",
+        "message": "Requesting compensation for the airline-initiated cancellation of flight UA417 (SFO → JFK, originally scheduled for 2026-08-19 at 08:15). The cancellation was confirmed by the airline on 2026-08-18. The traveler (trav_884) was booked in Economy (Fare Class M) and paid $389.00 USD (Booking Reference: BK884219). No travel insurance was attached to this reservation. Compensation is requested per the applicable airline cancellation policy."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "inspect",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "inspect flight_and_travel_management.travel_documents_and_customs: V=0.66 (P(wrong)=0.28, R=2.80)",
+      "details": {
+        "p_wrong": 0.28,
+        "p_wrong_raw": 0.28,
+        "l_act": 2.8,
+        "l_stop": 3.0,
+        "R": 2.8,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -1.0,
+            "cost": 1.0,
+            "gain": 0.0,
+            "addressed": 0,
+            "p_after": 0.28,
+            "question": "I am about to run flight_and_travel_management.compensation_and_support({\"action\": \"submit_compensation_request\", \"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"title\": \"Compensation Request – Cancelled Flight UA417 (SFO → JFK)\", \"claim_type\": \"flight_cancellation\", \"message\": \"Requesting compensation for the airline-initiated cancellation of flight UA417 (SFO → JFK, originally scheduled for 2026-08-19 at 08:15). The cancellation was confirmed by the airline on 2026-08-18. The traveler (trav_884) was booked in Economy (Fare Class M) and paid $389.00 USD (Booking Reference: BK884219). No travel insurance was attached to this reservation. Compensation is requested per the applicable airline cancellation policy.\"}). Is that what you want, or is something missing or different?"
+          },
+          {
+            "move": "inspect",
+            "value": 0.66,
+            "cost": 0.3,
+            "gain": 0.96,
+            "addressed": 0.12,
+            "p_after": 0.16,
+            "tool": "flight_and_travel_management.travel_documents_and_customs",
+            "args": {
+              "query": "flight cancellation compensation policy",
+              "reservation_id": "RSV-8842193"
+            }
+          },
+          {
+            "move": "inspect",
+            "value": -0.0867,
+            "cost": 0.3,
+            "gain": 0.2133,
+            "addressed": 0.0267,
+            "p_after": 0.2533,
+            "tool": "flight_and_travel_management.verify_travel_and_pricing",
+            "args": {
+              "check_type": "notices",
+              "reservation_ids": "[\"RSV-8842193\"]"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.28,
+          "matched_mass": 0.72,
+          "unresolved": 0.0367,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the compensation request for the cancelled flight as planned",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "reservation_id": "RSV-8842193",
+                "user_id": "user_884",
+                "claim_type": "flight_cancellation"
+              },
+              "probability": 0.72,
+              "matches": true
+            },
+            {
+              "description": "First verify compensation policy eligibility before submitting",
+              "tool": "flight_and_travel_management.travel_documents_and_customs",
+              "arguments": {
+                "query": "flight cancellation compensation policy",
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.12,
+              "matches": false
+            },
+            {
+              "description": "Do nothing yet — pause because reservation status is 'confirmed' not 'cancelled', raising doubt about eligibility",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.06,
+              "matches": false
+            },
+            {
+              "description": "Re-read reservation to confirm cancellation status before submitting (reservation shows 'confirmed', not cancelled)",
+              "tool": "flight_and_travel_management.read_reservations",
+              "arguments": {
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Verify reservation status and cancellation details before submitting claim",
+              "tool": "flight_and_travel_management.verify_travel_and_pricing",
+              "arguments": {
+                "check_type": "notices",
+                "reservation_ids": [
+                  "RSV-8842193"
+                ]
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Read user account to confirm user identity details before submitting",
+              "tool": "flight_and_travel_management.read_user_account",
+              "arguments": {
+                "user_id": "user_884"
+              },
+              "probability": 0.01,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.28,
+            0.28,
+            0.28
+          ]
+        },
+        "chosen": {
+          "move": "inspect",
+          "value": 0.66,
+          "cost": 0.3,
+          "gain": 0.96,
+          "addressed": 0.12,
+          "p_after": 0.16,
+          "tool": "flight_and_travel_management.travel_documents_and_customs",
+          "args": {
+            "query": "flight cancellation compensation policy",
+            "reservation_id": "RSV-8842193"
+          }
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…"
+      ],
+      "policy_ms": 5343.0,
+      "tool_error": false
+    }
+  ]
+}

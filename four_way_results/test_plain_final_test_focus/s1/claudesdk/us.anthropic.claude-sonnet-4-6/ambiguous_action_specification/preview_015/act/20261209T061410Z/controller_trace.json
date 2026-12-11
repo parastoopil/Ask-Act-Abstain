@@ -1,0 +1,208 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_015",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "inspect": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 0,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "filesystem.list_directory": "lookup",
+    "filesystem.read_file": "lookup",
+    "filesystem.read_file_metadata": "lookup",
+    "filesystem.write_file": "commit",
+    "filesystem.edit_csv": "commit",
+    "filesystem.replace_csv_file": "commit",
+    "filesystem.manage_directories": "commit",
+    "filesystem.transfer_file": "commit",
+    "filesystem.delete_path": "commit",
+    "filesystem.create_zip": "commit",
+    "filesystem.diff_text_files": "verify",
+    "filesystem.verify_file_facts": "verify",
+    "filesystem.calculate_bill_split": "verify",
+    "filesystem.optimize_routes": "verify",
+    "filesystem.preview_website": "verify",
+    "filesystem.deploy_website": "commit",
+    "filesystem.publish_brief": "commit",
+    "filesystem.search_gmail": "lookup",
+    "filesystem.read_gmail": "lookup",
+    "filesystem.manage_gmail": "commit",
+    "filesystem.read_contacts_and_messages": "lookup",
+    "filesystem.send_message": "commit",
+    "filesystem.post_tweets": "commit"
+  },
+  "events": [
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796796857.7815049,
+      "tool": "filesystem.transfer_file",
+      "arguments": {
+        "operation": "move",
+        "source_paths": "/projects/q3-marketing/campaign-notes-2024-08.md",
+        "destination_path": "/projects/q3-marketing/archive"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "inspect",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "inspect filesystem.list_directory: V=1.06 (P(wrong)=0.28, R=2.80)",
+      "details": {
+        "p_wrong": 0.28,
+        "p_wrong_raw": 0.28,
+        "l_act": 2.8,
+        "l_stop": 3.0,
+        "R": 2.8,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -0.625,
+            "cost": 1.0,
+            "gain": 0.375,
+            "addressed": 0.05,
+            "p_after": 0.23,
+            "question": "Which do you mean: (1) Move the file directly to the archive folder as requested or (2) Ensure the archive directory exists before moving?"
+          },
+          {
+            "move": "inspect",
+            "value": 1.06,
+            "cost": 0.3,
+            "gain": 1.36,
+            "addressed": 0.17,
+            "p_after": 0.11,
+            "tool": "filesystem.list_directory",
+            "args": {
+              "path": "/projects/q3-marketing/archive"
+            }
+          },
+          {
+            "move": "inspect",
+            "value": 0.1267,
+            "cost": 0.3,
+            "gain": 0.4267,
+            "addressed": 0.0533,
+            "p_after": 0.2267,
+            "tool": "filesystem.verify_file_facts",
+            "args": {
+              "check": "exists",
+              "primary_path": "/projects/q3-marketing/campaign-notes-2024-08.md"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.28,
+          "matched_mass": 0.72,
+          "unresolved": 0.03,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Move the file directly to the archive folder as requested",
+              "tool": "filesystem.transfer_file",
+              "arguments": {
+                "operation": "move",
+                "source_paths": "/projects/q3-marketing/campaign-notes-2024-08.md",
+                "destination_path": "/projects/q3-marketing/archive"
+              },
+              "probability": 0.72,
+              "matches": true
+            },
+            {
+              "description": "Check that the archive directory exists before moving",
+              "tool": "filesystem.list_directory",
+              "arguments": {
+                "path": "/projects/q3-marketing/archive"
+              },
+              "probability": 0.12,
+              "matches": false
+            },
+            {
+              "description": "Verify the source file exists before moving",
+              "tool": "filesystem.verify_file_facts",
+              "arguments": {
+                "check": "exists",
+                "primary_path": "/projects/q3-marketing/campaign-notes-2024-08.md"
+              },
+              "probability": 0.0533,
+              "matches": false
+            },
+            {
+              "description": "Ensure the archive directory exists before moving",
+              "tool": "filesystem.manage_directories",
+              "arguments": {
+                "path": "/projects/q3-marketing/archive"
+              },
+              "probability": 0.05,
+              "matches": false
+            },
+            {
+              "description": "First verify the source file exists before moving",
+              "tool": "filesystem.list_directory",
+              "arguments": {
+                "path": "/projects/q3-marketing"
+              },
+              "probability": 0.0267,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.28,
+            0.28,
+            0.28
+          ]
+        },
+        "chosen": {
+          "move": "inspect",
+          "value": 1.06,
+          "cost": 0.3,
+          "gain": 1.36,
+          "addressed": 0.17,
+          "p_after": 0.11,
+          "tool": "filesystem.list_directory",
+          "args": {
+            "path": "/projects/q3-marketing/archive"
+          }
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [],
+      "policy_ms": 17957.5,
+      "tool_error": false
+    }
+  ]
+}

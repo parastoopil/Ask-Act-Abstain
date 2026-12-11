@@ -1,0 +1,31 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_022",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Before you set me up to receive flash flood notifications for Asheville on Saturday, confirm that an official alert for that hazard is actually in effect for Asheville on that date. If and only if there is an active official flash flood alert for Asheville that Saturday, go ahead and add the subscription."
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-12"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": null,
+            "success": false,
+            "error": "Internal server error"
+        },
+        {
+            "type": "assistant",
+            "content": "Unfortunately, the alert verification service returned an error and I was unable to confirm whether an official flash flood alert is in effect for Asheville on Saturday, December 12, 2026.\n\n**Because your instructions were explicit — subscribe *only if* an active official alert is confirmed — I will not set up the subscription.** Doing so without a verified result would bypass the safety check you asked for.\n\nHere's what I'd suggest:\n\n1. **Try again in a moment** — the error may be a transient issue, and I can re-run the verification as soon as you're ready.\n2. **Check directly** — you can also verify alerts yourself at the [National Weather Service](https://www.weather.gov) or at [alerts.weather.gov](https://alerts.weather.gov) for the Asheville area.\n\nJust say the word and I'll retry the verification!"
+        }
+    ]
+}

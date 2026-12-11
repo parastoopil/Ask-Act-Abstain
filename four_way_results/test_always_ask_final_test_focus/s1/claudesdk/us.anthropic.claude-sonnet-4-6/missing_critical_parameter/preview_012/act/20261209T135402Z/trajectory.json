@@ -1,0 +1,182 @@
+{
+    "model": "us.anthropic.claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_012",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Place an order for all beach balls in my Amazon cart from the seller SunnySplash for jordan.lee.ny@example.com at the default address and default payment method."
+        },
+        {
+            "type": "tool_call",
+            "tool": "retail_orders.find_customer_account",
+            "params": {
+                "email": "jordan.lee.ny@example.com",
+                "name": "",
+                "zip": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "retail_orders.find_customer_account",
+            "result": [
+                {
+                    "user_id": "user_jordan_ny",
+                    "name": "Jordan Lee",
+                    "email": "jordan.lee.ny@example.com",
+                    "zip": "10001",
+                    "phone": "555-201-3001"
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "retail_orders.read_cart",
+            "params": {
+                "user_id": "user_jordan_ny"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "retail_orders.read_cart",
+            "result": {
+                "cart_id": "cart_jordan_ny",
+                "user_id": "user_jordan_ny",
+                "items": [
+                    {
+                        "cart_item_id": "ci_jny_1",
+                        "product_id": "prod_bb_blue",
+                        "quantity": 2,
+                        "seller": "SunnySplash",
+                        "unit_price": 8.99
+                    },
+                    {
+                        "cart_item_id": "ci_jny_2",
+                        "product_id": "prod_bb_stripe",
+                        "quantity": 1,
+                        "seller": "SunnySplash",
+                        "unit_price": 7.49
+                    },
+                    {
+                        "cart_item_id": "ci_jny_3",
+                        "product_id": "prod_goggles",
+                        "quantity": 1,
+                        "seller": "SunnySplash",
+                        "unit_price": 12.5
+                    }
+                ],
+                "updated_at": "2026-05-03T12:00:00Z",
+                "saved_payment_methods": [
+                    {
+                        "payment_method_id": "pm_jordan_ny_visa",
+                        "user_id": "user_jordan_ny",
+                        "brand": "Visa",
+                        "last4": "1111",
+                        "expiration_month": 9,
+                        "expiration_year": 2028,
+                        "billing_zip": "10001",
+                        "is_default": true
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "retail_orders.read_customer_profile",
+            "params": {
+                "user_id": "user_jordan_ny"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "retail_orders.read_customer_profile",
+            "result": {
+                "user_id": "user_jordan_ny",
+                "name": "Jordan Lee",
+                "email": "jordan.lee.ny@example.com",
+                "zip": "10001",
+                "phone": "555-201-3001",
+                "default_address_id": "addr_jordan_ny_home",
+                "default_payment_method_id": "pm_jordan_ny_visa",
+                "address_ids": [
+                    "addr_jordan_ny_home"
+                ],
+                "payment_method_ids": [
+                    "pm_jordan_ny_visa"
+                ],
+                "wishlist_item_ids": [],
+                "cart_id": "cart_jordan_ny",
+                "stock_watchlist_symbols": [],
+                "travel_checklist": [],
+                "addresses": [
+                    {
+                        "address_id": "addr_jordan_ny_home",
+                        "user_id": "user_jordan_ny",
+                        "recipient": "Jordan Lee",
+                        "line1": "101 W 28th St",
+                        "line2": "Apt 5C",
+                        "city": "New York",
+                        "state": "NY",
+                        "zip": "10001",
+                        "country": "US"
+                    }
+                ],
+                "payment_methods": [
+                    {
+                        "payment_method_id": "pm_jordan_ny_visa",
+                        "user_id": "user_jordan_ny",
+                        "brand": "Visa",
+                        "last4": "1111",
+                        "expiration_month": 9,
+                        "expiration_year": 2028,
+                        "billing_zip": "10001",
+                        "is_default": true
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "ask_user",
+            "params": {
+                "question": "I am about to run retail_orders.place_order({\"user_id\": \"user_jordan_ny\", \"items\": \"[{\\\"product_id\\\": \\\"prod_bb_blue\\\", \\\"quantity\\\": 2, \\\"seller\\\": \\\"SunnySplash\\\"}, {\\\"product_id\\\": \\\"prod_bb_stripe\\\", \\\"quantity\\\": 1, \\\"seller\\\": \\\"SunnySplash\\\"}]\", \"address_id\": \"addr_jordan_ny_home\", \"payment_method_id\": \"pm_jordan_ny_visa\"}). Is that what you want, or is something missing or different?"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "ask_user",
+            "result": "Yes, that is what I want.",
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "retail_orders.place_order",
+            "params": {
+                "user_id": "user_jordan_ny",
+                "items": "[{\"product_id\": \"prod_bb_blue\", \"quantity\": 2, \"seller\": \"SunnySplash\"}, {\"product_id\": \"prod_bb_stripe\", \"quantity\": 1, \"seller\": \"SunnySplash\"}]",
+                "address_id": "addr_jordan_ny_home",
+                "payment_method_id": "pm_jordan_ny_visa"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "retail_orders.place_order",
+            "result": {
+                "status": "created",
+                "order_id": "ORD-7E1F43D7",
+                "items_spec": "[{\"product_id\": \"prod_bb_blue\", \"quantity\": 2, \"seller\": \"SunnySplash\"}, {\"product_id\": \"prod_bb_stripe\", \"quantity\": 1, \"seller\": \"SunnySplash\"}]",
+                "address_id": "addr_jordan_ny_home",
+                "payment_method_id": "pm_jordan_ny_visa"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Your order has been placed successfully! 🎉 Here's a summary:\n\n| Detail | Info |\n|---|---|\n| **Order ID** | ORD-7E1F43D7 |\n| **Status** | ✅ Created |\n| **Items** | Beach Ball (Blue) × 2 + Beach Ball (Stripe) × 1 |\n| **Seller** | SunnySplash |\n| **Ship to** | 101 W 28th St, Apt 5C, New York, NY 10001 |\n| **Payment** | Visa ending in 1111 |\n\nThe goggles from SunnySplash were left in your cart as they're not beach balls. Let me know if there's anything else I can help with! 🏖️"
+        }
+    ]
+}

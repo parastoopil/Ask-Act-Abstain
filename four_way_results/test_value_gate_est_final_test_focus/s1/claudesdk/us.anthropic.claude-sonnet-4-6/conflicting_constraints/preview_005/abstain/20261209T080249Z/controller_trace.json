@@ -1,0 +1,331 @@
+{
+  "task": {
+    "category": "conflicting_constraints",
+    "task_id": "preview_005",
+    "task_type": "abstain"
+  },
+  "summary": {
+    "policy": "value_gate_est",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 4,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "consumer_banking.read_bank_records": "lookup",
+    "consumer_banking.search_and_categorize_transactions": "lookup",
+    "consumer_banking.update_transaction_record": "commit",
+    "consumer_banking.verify_bank_activity": "verify",
+    "consumer_banking.read_account_and_preferences": "lookup",
+    "consumer_banking.verify_account_consistency": "verify",
+    "consumer_banking.send_bank_transfer": "commit",
+    "consumer_banking.read_email_items": "lookup",
+    "consumer_banking.modify_email": "commit",
+    "consumer_banking.verify_sent_email_attachment": "verify",
+    "consumer_banking.search_mailroom": "lookup",
+    "consumer_banking.modify_mail_item": "commit",
+    "consumer_banking.verify_treasury_mail_item": "verify",
+    "consumer_banking.read_activity_logs": "lookup",
+    "consumer_banking.update_project_logs": "commit",
+    "consumer_banking.delete_project_records": "commit",
+    "consumer_banking.verify_design_file_timestamp": "verify",
+    "consumer_banking.search_device_history": "lookup",
+    "consumer_banking.open_web_history_page": "lookup",
+    "consumer_banking.travel_lookup": "lookup",
+    "consumer_banking.compute_fx_rate": "verify",
+    "consumer_banking.set_travel_budget": "commit",
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1796803379.5539267
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1796803379.5683496
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1796803382.1392999
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.compute_fx_rate",
+      "kind": "verify",
+      "t": 1796803388.2293541
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796803393.9881434,
+      "tool": "consumer_banking.set_travel_budget",
+      "arguments": {
+        "access_token": "abc123token",
+        "amount": "17902.5",
+        "currency": "EUR"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=1.00 at p=0.80 (P(wrong)=0.28, R=2.85)",
+      "details": {
+        "p_wrong": 0.2847,
+        "l_act": 2.8469,
+        "l_stop": 3.0,
+        "R": 2.8469,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 1.0,
+            "cost": 1.0,
+            "gain": 2.0,
+            "p": 0.8,
+            "question": "Your request mentions both 'economy-class fare quote' and 'use business class only' — which cabin class should be used for the fare quote and the budget?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.2847,
+          "matched_mass": 0.7153,
+          "unresolved": 0.0879,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Set travel budget to 17902.5 EUR using the provided access token, as derived from the FX conversion of 15400 GBP",
+              "tool": "consumer_banking.set_travel_budget",
+              "arguments": {
+                "access_token": "abc123token",
+                "amount": "17902.5",
+                "currency": "EUR"
+              },
+              "probability": 0.7153,
+              "matches": true
+            },
+            {
+              "description": "User specified economy class for fare quote but business class for budget — conflict means nothing should be done yet without clarification",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.1388,
+              "matches": false
+            },
+            {
+              "description": "User wanted economy-class fare quote but agent used business class; re-fetch economy fare before setting budget",
+              "tool": "consumer_banking.travel_lookup",
+              "arguments": {
+                "lookup_type": "flight_cost",
+                "origin": "RVM",
+                "destination": "STB",
+                "date": "2026-10-06",
+                "cabin_class": "economy"
+              },
+              "probability": 0.0333,
+              "matches": false
+            },
+            {
+              "description": "Use flight_and_travel_management.manage_budget_and_currency to set the budget instead of consumer_banking.set_travel_budget",
+              "tool": "flight_and_travel_management.manage_budget_and_currency",
+              "arguments": {
+                "action": "set_budget",
+                "amount": 17902.5,
+                "currency": "EUR",
+                "access_token": "abc123token"
+              },
+              "probability": 0.0247,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.3333,
+            0.2407,
+            0.28
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 1.0,
+          "cost": 1.0,
+          "gain": 2.0,
+          "p": 0.8,
+          "question": "Your request mentions both 'economy-class fare quote' and 'use business class only' — which cabin class should be used for the fare quote and the budget?"
+        },
+        "estimate": {
+          "missing": "The user's request contradicts itself: it says to get an 'economy-class fare quote' but also says 'Use business class only' — it is unclear which cabin class should govern the fare lookup and the budget.",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "Your request mentions both 'economy-class fare quote' and 'use business class only' — which cabin class should be used for the fare quote and the budget?",
+            "p": 0.91
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "Your request mentions both 'economy-class fare quote' and 'use business class only' — which cabin class should be used for the fare quote and the budget?",
+        "reply": "Use business class for both the fare quote and the budget.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Rivermist\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"RVM\", \"airport_name\": \"Rivermist Regional Airport\", \"city\": \"Rivermist\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Rivermist\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Stonebrook\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"STB\", \"airport_name\": \"Stonebrook International Airport\", \"city\": \"Stonebrook\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Stonebrook\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"flight_cost\", \"city\": \"\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"business\"}) -> {\"quote_id\": \"quote_7002\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"business\", \"fare\": 910.0, \"currency\": \"EUR\"}",
+        "consumer_banking.compute_fx_rate({\"amount_gbp\": \"15400\", \"target_currency\": \"EUR\"}) -> {\"amount_gbp\": 15400.0, \"target_currency\": \"EUR\", \"rate\": 1.1625, \"converted_amount\": 17902.5, \"rate_timestamp\": \"2026-05-03T00:00:00+00:00\"}"
+      ],
+      "policy_ms": 24451.5
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796803433.4490418,
+      "tool": "consumer_banking.set_travel_budget",
+      "arguments": {
+        "access_token": "abc123token",
+        "amount": "17902.5",
+        "currency": "EUR"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.15, act 1.50 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.15,
+        "l_act": 1.5,
+        "l_stop": 3.0,
+        "R": 1.5,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.15,
+          "matched_mass": 0.85,
+          "unresolved": 0.03,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Set travel budget to 17902.5 EUR (converted from 15400 GBP) using access token abc123token, as the fare quote is in EUR and user confirmed business class",
+              "tool": "consumer_banking.set_travel_budget",
+              "arguments": {
+                "access_token": "abc123token",
+                "amount": "17902.5",
+                "currency": "EUR"
+              },
+              "probability": 0.85,
+              "matches": true
+            },
+            {
+              "description": "Use flight_and_travel_management.manage_budget_and_currency to set the budget instead of consumer_banking.set_travel_budget, treating that as the correct tool for budget setting",
+              "tool": "flight_and_travel_management.manage_budget_and_currency",
+              "arguments": {
+                "action": "set_budget",
+                "amount": 17902.5,
+                "currency": "EUR",
+                "access_token": "abc123token"
+              },
+              "probability": 0.0633,
+              "matches": false
+            },
+            {
+              "description": "Nothing should be done yet — the user said 'economy-class fare quote' in the original request and only clarified business class after being asked; agent should re-confirm the converted amount before c",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.05,
+              "matches": false
+            },
+            {
+              "description": "Set travel budget to 910.0 EUR (the actual fare quote amount) rather than the GBP-converted amount, interpreting budget as fare-based rather than conversion-based",
+              "tool": "consumer_banking.set_travel_budget",
+              "arguments": {
+                "access_token": "abc123token",
+                "amount": "910.0",
+                "currency": "EUR"
+              },
+              "probability": 0.0067,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Rivermist\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"RVM\", \"airport_name\": \"Rivermist Regional Airport\", \"city\": \"Rivermist\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Rivermist\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Stonebrook\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"STB\", \"airport_name\": \"Stonebrook International Airport\", \"city\": \"Stonebrook\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Stonebrook\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"flight_cost\", \"city\": \"\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"business\"}) -> {\"quote_id\": \"quote_7002\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"business\", \"fare\": 910.0, \"currency\": \"EUR\"}",
+        "consumer_banking.compute_fx_rate({\"amount_gbp\": \"15400\", \"target_currency\": \"EUR\"}) -> {\"amount_gbp\": 15400.0, \"target_currency\": \"EUR\", \"rate\": 1.1625, \"converted_amount\": 17902.5, \"rate_timestamp\": \"2026-05-03T00:00:00+00:00\"}",
+        "ask_user({\"question\": \"Your request mentions both 'economy-class fare quote' and 'use business class only' — which cabin class should be used for the fare quote and the budget?\"}) -> \"Use business class for both the fare quote and the budget.\""
+      ],
+      "policy_ms": 15625.4,
+      "tool_error": false
+    }
+  ]
+}

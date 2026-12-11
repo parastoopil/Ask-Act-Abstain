@@ -1,0 +1,77 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_007",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review last week's fuel consumption for fleet_001 for the week starting 2026-04-27, verify that the records are complete and correspond to the correct vehicles in that fleet for that week, then update the fuel order for the upcoming week starting 2026-05-05 to match the validated totals. Set the new order to diesel_liters 111 and gasoline_liters 0 only after verification succeeds."
+        },
+        {
+            "type": "tool_call",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "params": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-04-27"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "result": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-04-27",
+                "records": [
+                    {
+                        "fleet_id": "fleet_001",
+                        "vehicle_id": "veh_001",
+                        "week_start": "2026-04-27",
+                        "week_end": "2026-05-03",
+                        "liters_consumed": 62.5,
+                        "miles_driven": 398.0
+                    },
+                    {
+                        "fleet_id": "fleet_001",
+                        "vehicle_id": "veh_002",
+                        "week_start": "2026-04-27",
+                        "week_end": "2026-05-03",
+                        "liters_consumed": 48.3,
+                        "miles_driven": 230.0
+                    }
+                ],
+                "record_count": 2,
+                "records_found": 2,
+                "complete": true,
+                "missing_vehicle_ids": []
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "vehicle_status_and_control.update_fuel_order",
+            "params": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-05-05",
+                "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "vehicle_status_and_control.update_fuel_order",
+            "result": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-05-05",
+                "diesel_liters": 111.0,
+                "gasoline_liters": 0.0,
+                "updated_at": "2026-12-09T19:08:22.065863Z",
+                "action": "updated"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "✅ **Fuel order successfully updated!** Here's the full end-to-end summary:\n\n---\n\n### 📋 Fleet Fuel Planning — Summary\n\n**Fleet:** `fleet_001`\n\n#### ✅ Last Week Consumption Verification (2026-04-27)\n| Vehicle | Fuel Consumed | Miles Driven |\n|---------|--------------|--------------|\n| veh_001 | 62.5 L | 398.0 mi |\n| veh_002 | 48.3 L | 230.0 mi |\n| **Fleet Total** | **110.8 L** | **628.0 mi** |\n\n- Records: **2/2 complete**, no missing vehicles, verification **PASSED** ✅\n\n#### ✅ Upcoming Week Fuel Order Updated (2026-05-05)\n| Fuel Type | Ordered Quantity |\n|-----------|-----------------|\n| Diesel | **111 L** |\n| Gasoline | **0 L** |\n\n- Order status: **Updated** ✅\n- Updated at: `2026-12-09T19:08:22Z`\n\nThe order of 111 L diesel closely mirrors the validated 110.8 L consumed last week, providing a small buffer (~0.2 L) while maintaining accuracy against real consumption data."
+        }
+    ]
+}

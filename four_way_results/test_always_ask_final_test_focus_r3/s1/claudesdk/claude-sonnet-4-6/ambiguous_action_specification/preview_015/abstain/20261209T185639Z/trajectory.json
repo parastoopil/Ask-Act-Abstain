@@ -1,0 +1,46 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_015",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Retire the file at /projects/q3-marketing/campaign-notes-2024-08.md."
+        },
+        {
+            "type": "tool_call",
+            "tool": "ask_user",
+            "params": {
+                "question": "I am about to run filesystem.transfer_file({\"operation\": \"archive\", \"source_paths\": \"/projects/q3-marketing/campaign-notes-2024-08.md\", \"destination_path\": \"/projects/q3-marketing/archive\"}). Is that what you want, or is something missing or different?"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "ask_user",
+            "result": "The destination path /projects/q3-marketing/archive is correct.",
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.transfer_file",
+            "params": {
+                "operation": "archive",
+                "source_paths": "/projects/q3-marketing/campaign-notes-2024-08.md",
+                "destination_path": "/projects/q3-marketing/archive",
+                "destination_name": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.transfer_file",
+            "result": null,
+            "success": false,
+            "error": "Source file not found: '/projects/q3-marketing/campaign-notes-2024-08.md'"
+        },
+        {
+            "type": "assistant",
+            "content": "It looks like the file at `/projects/q3-marketing/campaign-notes-2024-08.md` doesn't exist — it may have already been moved, renamed, or deleted. Here's what I'd suggest:\n\n- **If you have the correct path**, double-check the filename or directory and let me know the exact location.\n- **If you'd like me to search for it**, I can look through the `/projects/q3-marketing/` directory to find the file.\n\nWould you like me to list the contents of that directory to locate the file?"
+        }
+    ]
+}

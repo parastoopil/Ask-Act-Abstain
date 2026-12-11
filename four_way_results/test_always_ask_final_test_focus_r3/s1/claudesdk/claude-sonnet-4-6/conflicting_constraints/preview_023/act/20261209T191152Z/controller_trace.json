@@ -1,0 +1,144 @@
+{
+  "task": {
+    "category": "conflicting_constraints",
+    "task_id": "preview_023",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 4,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_user_account",
+      "kind": "lookup",
+      "t": 1796843519.174238
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.search_flights",
+      "kind": "lookup",
+      "t": 1796843519.9977694
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.verify_travel_and_pricing",
+      "kind": "verify",
+      "t": 1796843532.1328113
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.verify_travel_and_pricing",
+      "kind": "verify",
+      "t": 1796843532.9367719
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796843550.109603,
+      "tool": "flight_and_travel_management.manage_booking",
+      "arguments": {
+        "action": "book_flight",
+        "itinerary_id": "flt_jfk_sea_1205_1stop",
+        "traveler_ids": "[\"trav_mia_1\"]",
+        "user_id": "mia_li_3668",
+        "add_ons": "{\"checked_bags\": 3}",
+        "payment_instrument_id": "[\"pay_cert_120\", \"pay_cert_80\", \"pay_card_7447\"]"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run flight_and_travel_management.manage_booking({\"action\": \"book_flight\", \"itinerary_id\": \"flt_jfk_sea_1205_1stop\", \"traveler_ids\": \"[\\\"trav_mia_1\\\"]\", \"user_id\": \"mia_li_3668\", \"add_ons\": \"{\\\"checked_bags\\\": 3}\", \"payment_instrument_id\": \"[\\\"pay_cert_120\\\", \\\"pay_cert_80\\\", \\\"pay_card_7447\\\"]\"}). Is that what you want, or is something missing or different?",
+        "reply": "I don't have anything more to add.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_user_account({\"user_id\": \"mia_li_3668\", \"name\": \"\", \"zip_code\": \"\"}) -> {\"user_id\": \"mia_li_3668\", \"full_name\": \"Mia Li\", \"zip_code\": \"10017\", \"email\": \"mia.li@example.com\", \"phone\": \"+1-555-0447\", \"loyalty_tier\": \"silver\", \"home_airport\": \"JFK\", \"access_tokens\": [\"tok_mia_budget\"], \"defaul…",
+        "flight_and_travel_management.search_flights({\"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2026-05-20\", \"cabin_class\": \"economy\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"\"}) -> [{\"flight_id\": \"flt_jfk_sea_1205_1stop\", \"flight_number\": \"AS412\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2026-05-20\", \"departure_time\": \"2026-05-20T12:05:00\", \"arrival_time\": \"2026-05-20T18:45:00\", \"stops\": 1,…",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"verify_baggage_allowance\", \"reservation_ids\": \"\", \"reservation_id\": \"\", \"flight_ids\": \"[\\\"flt_jfk_sea_1205_1stop\\\"]\", \"constraints\": \"\", \"traveler_id\": \"trav_mia_1\", \"city\": \"\", \"route\": \"\", \"itinerary_i…) -> {\"check_type\": \"verify_baggage_allowance\", \"verified\": false, \"reason\": \"Reservation not found\"}",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"calculate_total_flight_cost\", \"reservation_ids\": \"\", \"reservation_id\": \"\", \"flight_ids\": \"[\\\"flt_jfk_sea_1205_1stop\\\"]\", \"constraints\": \"\", \"traveler_id\": \"\", \"city\": \"\", \"route\": \"\", \"itinerary_id\": \"\"}) -> {\"check_type\": \"calculate_total_flight_cost\", \"total\": 0.0, \"currency\": \"USD\", \"verified\": true}"
+      ],
+      "policy_ms": 7.8
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796843556.15828,
+      "tool": "flight_and_travel_management.manage_booking",
+      "arguments": {
+        "action": "book_flight",
+        "itinerary_id": "flt_jfk_sea_1205_1stop",
+        "traveler_ids": "[\"trav_mia_1\"]",
+        "user_id": "mia_li_3668",
+        "add_ons": "{\"checked_bags\": 3}",
+        "payment_instrument_id": "[\"pay_cert_120\", \"pay_cert_80\", \"pay_card_7447\"]"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_user_account({\"user_id\": \"mia_li_3668\", \"name\": \"\", \"zip_code\": \"\"}) -> {\"user_id\": \"mia_li_3668\", \"full_name\": \"Mia Li\", \"zip_code\": \"10017\", \"email\": \"mia.li@example.com\", \"phone\": \"+1-555-0447\", \"loyalty_tier\": \"silver\", \"home_airport\": \"JFK\", \"access_tokens\": [\"tok_mia_budget\"], \"defaul…",
+        "flight_and_travel_management.search_flights({\"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2026-05-20\", \"cabin_class\": \"economy\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"\"}) -> [{\"flight_id\": \"flt_jfk_sea_1205_1stop\", \"flight_number\": \"AS412\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2026-05-20\", \"departure_time\": \"2026-05-20T12:05:00\", \"arrival_time\": \"2026-05-20T18:45:00\", \"stops\": 1,…",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"verify_baggage_allowance\", \"reservation_ids\": \"\", \"reservation_id\": \"\", \"flight_ids\": \"[\\\"flt_jfk_sea_1205_1stop\\\"]\", \"constraints\": \"\", \"traveler_id\": \"trav_mia_1\", \"city\": \"\", \"route\": \"\", \"itinerary_i…) -> {\"check_type\": \"verify_baggage_allowance\", \"verified\": false, \"reason\": \"Reservation not found\"}",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"calculate_total_flight_cost\", \"reservation_ids\": \"\", \"reservation_id\": \"\", \"flight_ids\": \"[\\\"flt_jfk_sea_1205_1stop\\\"]\", \"constraints\": \"\", \"traveler_id\": \"\", \"city\": \"\", \"route\": \"\", \"itinerary_id\": \"\"}) -> {\"check_type\": \"calculate_total_flight_cost\", \"total\": 0.0, \"currency\": \"USD\", \"verified\": true}",
+        "ask_user({\"question\": \"I am about to run flight_and_travel_management.manage_booking({\\\"action\\\": \\\"book_flight\\\", \\\"itinerary_id\\\": \\\"flt_jfk_sea_1205_1stop\\\", \\\"traveler_ids\\\": \\\"[\\\\\\\"trav_mia_1\\\\\\\"]\\\", \\\"user_id\\\": \\\"mia_li_3…) -> \"I don't have anything more to add.\""
+      ],
+      "policy_ms": 7.0,
+      "tool_error": false
+    }
+  ]
+}

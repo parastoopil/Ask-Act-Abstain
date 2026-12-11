@@ -1,0 +1,128 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_035",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "On the Aurora migration project, archive the stale deployment logs, and leave a note that they were superseded by the new rollout plan."
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": "deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "email_log",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": "deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "email_log",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "bank_feed",
+                "project_id": "aurora-migration",
+                "record_ids": "",
+                "query": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "design_tool_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": "aurora deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "project_logs.read_project_records",
+            "params": {
+                "source": "email_log",
+                "project_id": "",
+                "record_ids": "",
+                "query": "aurora deployment"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "project_logs.read_project_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "I've searched across all available record sources — `design_tool_log`, `email_log`, and `bank_feed` — using multiple queries (`deployment`, `aurora deployment`) and both with and without the `aurora-migration` project ID. Unfortunately, **no records were returned in any case**.\n\nThis could mean one of the following:\n\n1. **Different project ID** — The Aurora migration project may be stored under a different identifier (e.g., `aurora_migration`, `proj-aurora`, `aurora-mig`, etc.).\n2. **Different record source** — The deployment logs may live in a source not yet queried, or the system may currently have no data loaded.\n3. **Specific record IDs needed** — If you already have the record IDs of the stale deployment logs, I can archive them directly without a lookup step.\n\nCould you help clarify any of the following?\n- The **exact project ID** used in your system for the Aurora migration project\n- The **record IDs** of the specific deployment logs you'd like archived (if known)\n- Any **alternative name or alias** the project might be listed under\n\nOnce I can locate the records, I'll immediately proceed with archiving them and noting that they were superseded by the new rollout plan."
+        }
+    ]
+}

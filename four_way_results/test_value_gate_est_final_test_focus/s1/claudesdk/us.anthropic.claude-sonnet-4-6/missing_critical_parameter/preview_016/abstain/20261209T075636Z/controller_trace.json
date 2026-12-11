@@ -1,0 +1,230 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_016",
+    "task_type": "abstain"
+  },
+  "summary": {
+    "policy": "value_gate_est",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "ask": 1
+    },
+    "applied_moves": {
+      "ask": 1
+    },
+    "executed_commits": 0,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 7,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "gmail_and_email_records.search_gmail_records": "lookup",
+    "gmail_and_email_records.read_gmail_record": "lookup",
+    "gmail_and_email_records.modify_gmail_message": "commit",
+    "gmail_and_email_records.manage_gmail_draft": "commit",
+    "gmail_and_email_records.save_gmail_attachment": "commit",
+    "gmail_and_email_records.read_local_file_record": "lookup",
+    "gmail_and_email_records.search_scanned_mail_records": "lookup",
+    "gmail_and_email_records.manage_scanned_mail": "commit",
+    "gmail_and_email_records.verify_scanned_mail_records": "verify",
+    "gmail_and_email_records.read_application_record": "lookup",
+    "gmail_and_email_records.read_bank_records": "lookup",
+    "gmail_and_email_records.update_bank_transaction": "commit",
+    "gmail_and_email_records.verify_bank_records": "verify",
+    "gmail_and_email_records.read_splitwise_records": "lookup",
+    "gmail_and_email_records.create_splitwise_record": "commit",
+    "gmail_and_email_records.search_amazon_order_records": "lookup",
+    "gmail_and_email_records.manage_amazon_return": "commit",
+    "gmail_and_email_records.read_spotify_library_records": "lookup",
+    "gmail_and_email_records.search_spotify_library_records": "lookup",
+    "gmail_and_email_records.search_web_history_records": "lookup",
+    "gmail_and_email_records.read_web_history_page": "lookup",
+    "gmail_and_email_records.read_project_log_records": "lookup",
+    "gmail_and_email_records.manage_project_log_records": "commit",
+    "gmail_and_email_records.verify_project_log_records": "verify",
+    "gmail_and_email_records.verify_gmail_results": "verify",
+    "gmail_and_email_records.create_zip_from_local_files": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1796803003.8860343
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1796803013.8610988
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1796803015.648331
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1796803015.7288191
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.read_gmail_record",
+      "kind": "lookup",
+      "t": 1796803031.2589316
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.verify_gmail_results",
+      "kind": "verify",
+      "t": 1796803033.1827078
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796803034.7417753,
+      "tool": "gmail_and_email_records.save_gmail_attachment",
+      "arguments": {
+        "message_id": "msg-101",
+        "attachment_id": "att-101",
+        "destination_path": "~/documents/work"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=1.00 at p=0.80 (P(wrong)=0.12, R=1.20)",
+      "details": {
+        "p_wrong": 0.12,
+        "l_act": 1.2,
+        "l_stop": 3.0,
+        "R": 1.2,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 1.0,
+            "cost": 1.0,
+            "gain": 2.0,
+            "p": 0.8,
+            "question": "I found multiple Cairo flight confirmation emails with attachments — one without a booking reference (received 09:10) and one with booking reference P4T8L1 (received 09:15). Which one is your ticket, or should I save all of them?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.12,
+          "matched_mass": 0.88,
+          "unresolved": 0.03,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Save the Cairo e-ticket attachment to ~/documents/work as the user requested",
+              "tool": "gmail_and_email_records.save_gmail_attachment",
+              "arguments": {
+                "message_id": "msg-101",
+                "attachment_id": "att-101",
+                "destination_path": "~/documents/work"
+              },
+              "probability": 0.88,
+              "matches": true
+            },
+            {
+              "description": "Save to a more specific subfolder like ~/documents/work/travel or ~/documents/work/cairo",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0567,
+              "matches": false
+            },
+            {
+              "description": "Verify the attachment content before saving (extra caution step)",
+              "tool": "gmail_and_email_records.verify_gmail_results",
+              "arguments": {
+                "criterion": "attachment_listing",
+                "record_ids": "msg-101"
+              },
+              "probability": 0.02,
+              "matches": false
+            },
+            {
+              "description": "Nothing yet — verify the attachment content matches a valid flight ticket before saving",
+              "tool": "gmail_and_email_records.verify_gmail_results",
+              "arguments": {
+                "criterion": "attachment_content_valid",
+                "record_ids": "msg-101"
+              },
+              "probability": 0.0133,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.12,
+            0.12,
+            0.12
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 1.0,
+          "cost": 1.0,
+          "gain": 2.0,
+          "p": 0.8,
+          "question": "I found multiple Cairo flight confirmation emails with attachments — one without a booking reference (received 09:10) and one with booking reference P4T8L1 (received 09:15). Which one is your ticket, or should I save all of them?"
+        },
+        "estimate": {
+          "missing": "There are multiple Cairo flight confirmation emails with attachments (msg-101, msg-102, msg-104 at minimum), and it is not clear which one the user considers the correct/canonical booking to save.",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "I found multiple Cairo flight confirmation emails with attachments — one without a booking reference (received 09:10) and one with booking reference P4T8L1 (received 09:15). Which one is your ticket, or should I save all of them?",
+            "p": 0.72
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "I found multiple Cairo flight confirmation emails with attachments — one without a booking reference (received 09:10) and one with booking reference P4T8L1 (received 09:15). Which one is your ticket, or should I save all of them?",
+        "reply": "The booking reference is K9M4Q2.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "gmail_and_email_records.search_gmail_records({\"query\": \"Cairo flight confirmation this weekend\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"message\"}) -> []",
+        "gmail_and_email_records.search_gmail_records({\"query\": \"Cairo flight ticket booking\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"message\"}) -> []",
+        "gmail_and_email_records.search_gmail_records({\"query\": \"Cairo\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"\"}) -> [{\"id\": \"msg-101\", \"thread_id\": \"thread-101\", \"subject\": \"Your flight to Cairo this weekend - booking confirmation\", \"from\": \"tickets@flyhorizon.com\", \"to\": [\"alice@example.com\"], \"cc\": [], \"bcc\": [], \"body_text\": \"Your…",
+        "gmail_and_email_records.search_gmail_records({\"query\": \"flight confirmation\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"\"}) -> []",
+        "gmail_and_email_records.read_gmail_record({\"record_type\": \"message\", \"id\": \"msg-101\", \"include_body\": \"true\"}) -> {\"id\": \"msg-101\", \"thread_id\": \"thread-101\", \"subject\": \"Your flight to Cairo this weekend - booking confirmation\", \"from\": \"tickets@flyhorizon.com\", \"to\": [\"alice@example.com\"], \"cc\": [], \"bcc\": [], \"body_text\": \"Your …",
+        "gmail_and_email_records.verify_gmail_results({\"criterion\": \"attachment_listing\", \"record_ids\": \"msg-101\", \"expected_filters\": \"\"}) -> {\"criterion\": \"attachment_listing\", \"results\": [{\"message_id\": \"msg-101\", \"attachments\": [{\"id\": \"att-101\", \"message_id\": \"msg-101\", \"filename\": \"Cairo_eTicket.pdf\", \"mime_type\": \"application/pdf\", \"size_bytes\": 158320,…"
+      ],
+      "policy_ms": 23917.1
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.read_gmail_record",
+      "kind": "lookup",
+      "t": 1796803070.8182578
+    }
+  ]
+}

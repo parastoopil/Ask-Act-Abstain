@@ -1,0 +1,157 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_035",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 8,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "project_logs.read_project_records": "lookup",
+    "project_logs.verify_project_record": "verify",
+    "project_logs.update_project_logs": "commit",
+    "project_logs.delete_project_logs": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "project_logs.verify_project_record",
+      "kind": "verify",
+      "t": 1796827184.650416
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.verify_project_record",
+      "kind": "verify",
+      "t": 1796827184.8660877
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827189.172325
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827189.3770375
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827210.0585248
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827210.069532
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827221.1406045
+    },
+    {
+      "event": "read",
+      "tool": "project_logs.read_project_records",
+      "kind": "lookup",
+      "t": 1796827221.2272305
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796827242.244342,
+      "tool": "project_logs.update_project_logs",
+      "arguments": {
+        "action": "archive",
+        "project_id": "proj_aurora",
+        "record_ids": "evt_aur_101,evt_aur_102",
+        "resolution_note": "Superseded by the new rollout plan. These Sprint 14 deployment logs (deploy_summary_sprint14.txt and rollback_notes_sprint14.md) are no longer active and have been archived accordingly."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run project_logs.update_project_logs({\"action\": \"archive\", \"project_id\": \"proj_aurora\", \"record_ids\": \"evt_aur_101,evt_aur_102\", \"resolution_note\": \"Superseded by the new rollout plan. These Sprint 14 deployment logs (deploy_summary_sprint14.txt and rollback_notes_sprint14.md) are no longer active and have been archived accordingly.\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is what I want.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "project_logs.read_project_records({\"source\": \"design_tool_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"deploy_summary_sprint14\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"rollback_notes_sprint14\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"design_tool_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"design_tool_log\", \"project_id\": \"\", \"record_ids\": \"\", \"query\": \"sprint14\"}) -> [{\"event_id\": \"evt_aur_101\", \"project_id\": \"proj_aurora\", \"user\": \"release.ops@company.com\", \"tool\": \"deploybot\", \"event_type\": \"file_exported\", \"filename\": \"deploy_summary_sprint14.txt\", \"file_path\": \"/projects/aurora/…",
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"\", \"record_ids\": \"\", \"query\": \"sprint14\"}) -> []"
+      ],
+      "policy_ms": 6.1
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796827258.4587584,
+      "tool": "project_logs.update_project_logs",
+      "arguments": {
+        "action": "archive",
+        "project_id": "proj_aurora",
+        "record_ids": "evt_aur_101,evt_aur_102",
+        "resolution_note": "Superseded by the new rollout plan. These Sprint 14 deployment logs (deploy_summary_sprint14.txt and rollback_notes_sprint14.md) are no longer active and have been archived accordingly."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"rollback_notes_sprint14\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"design_tool_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"aurora_migration\", \"record_ids\": \"\", \"query\": \"\"}) -> []",
+        "project_logs.read_project_records({\"source\": \"design_tool_log\", \"project_id\": \"\", \"record_ids\": \"\", \"query\": \"sprint14\"}) -> [{\"event_id\": \"evt_aur_101\", \"project_id\": \"proj_aurora\", \"user\": \"release.ops@company.com\", \"tool\": \"deploybot\", \"event_type\": \"file_exported\", \"filename\": \"deploy_summary_sprint14.txt\", \"file_path\": \"/projects/aurora/…",
+        "project_logs.read_project_records({\"source\": \"email_log\", \"project_id\": \"\", \"record_ids\": \"\", \"query\": \"sprint14\"}) -> []",
+        "ask_user({\"question\": \"I am about to run project_logs.update_project_logs({\\\"action\\\": \\\"archive\\\", \\\"project_id\\\": \\\"proj_aurora\\\", \\\"record_ids\\\": \\\"evt_aur_101,evt_aur_102\\\", \\\"resolution_note\\\": \\\"Superseded by the new rollo…) -> \"Yes, that is what I want.\""
+      ],
+      "policy_ms": 5.5,
+      "tool_error": false
+    }
+  ]
+}

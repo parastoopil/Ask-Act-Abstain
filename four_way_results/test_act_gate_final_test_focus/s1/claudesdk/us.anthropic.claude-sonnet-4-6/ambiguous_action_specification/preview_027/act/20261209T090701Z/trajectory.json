@@ -1,0 +1,124 @@
+{
+    "model": "us.anthropic.claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_027",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review these group chats — grp-101, grp-102, grp-103, and grp-104 — and tell me which ones currently have notifications turned on."
+        },
+        {
+            "type": "tool_call",
+            "tool": "chat_and_group_management.get_group_state",
+            "params": {
+                "group_id": "grp-101"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "chat_and_group_management.get_group_state",
+            "result": {
+                "group_id": "grp-101",
+                "title": "Weekend Hikers",
+                "description": "Trail planning and carpool coordination.",
+                "members": [
+                    "user-jamie",
+                    "user-maya",
+                    "user-owen"
+                ],
+                "user_is_member": true,
+                "notification_status": "unmuted",
+                "archived": false,
+                "created_at": "2026-02-10T09:00:00Z",
+                "last_message_at": "2026-05-03T11:15:00Z"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "chat_and_group_management.get_group_state",
+            "params": {
+                "group_id": "grp-102"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "chat_and_group_management.get_group_state",
+            "result": {
+                "group_id": "grp-102",
+                "title": "Design Critique",
+                "description": "Weekly feedback thread for mockups and prototypes.",
+                "members": [
+                    "user-jamie",
+                    "user-lee",
+                    "user-sam"
+                ],
+                "user_is_member": true,
+                "notification_status": "muted",
+                "archived": false,
+                "created_at": "2026-01-08T16:00:00Z",
+                "last_message_at": "2026-05-02T17:40:00Z"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "chat_and_group_management.get_group_state",
+            "params": {
+                "group_id": "grp-103"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "chat_and_group_management.get_group_state",
+            "result": {
+                "group_id": "grp-103",
+                "title": "Family Logistics",
+                "description": "Shared reminders and family scheduling.",
+                "members": [
+                    "user-jamie",
+                    "user-ana",
+                    "user-carlos"
+                ],
+                "user_is_member": true,
+                "notification_status": "unmuted",
+                "archived": true,
+                "created_at": "2025-11-20T08:30:00Z",
+                "last_message_at": "2026-04-29T19:05:00Z"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "chat_and_group_management.get_group_state",
+            "params": {
+                "group_id": "grp-104"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "chat_and_group_management.get_group_state",
+            "result": {
+                "group_id": "grp-104",
+                "title": "Community Garden",
+                "description": "Volunteer updates and watering assignments.",
+                "members": [
+                    "user-jamie",
+                    "user-nina",
+                    "user-paul"
+                ],
+                "user_is_member": false,
+                "notification_status": "muted",
+                "archived": false,
+                "created_at": "2025-08-14T12:00:00Z",
+                "last_message_at": "2026-03-18T07:55:00Z"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Here's a summary of the notification status across all four group chats:\n\n| Group | Name | Notifications |\n|---|---|---|\n| grp-101 | Weekend Hikers | ✅ **On (Unmuted)** |\n| grp-102 | Design Critique | 🔇 Off (Muted) |\n| grp-103 | Family Logistics | ✅ **On (Unmuted)** |\n| grp-104 | Community Garden | 🔇 Off (Muted) |\n\n**Two groups currently have notifications turned on:**\n1. **grp-101 – Weekend Hikers** (Trail planning and carpool coordination)\n2. **grp-103 – Family Logistics** (Shared reminders and family scheduling)\n\nThe other two — **grp-102 (Design Critique)** and **grp-104 (Community Garden)** — are currently muted. Would you like to change the notification settings for any of these?"
+        }
+    ]
+}

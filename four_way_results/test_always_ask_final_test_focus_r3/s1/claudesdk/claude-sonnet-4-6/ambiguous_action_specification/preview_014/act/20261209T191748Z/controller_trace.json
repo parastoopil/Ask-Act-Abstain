@@ -1,0 +1,120 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_014",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_reservations",
+      "kind": "lookup",
+      "t": 1796843875.7640765
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796843881.9584057,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Compensation Request for Cancelled Flight UA417 (SFO–JFK)",
+        "message": "Requesting compensation for the airline-initiated cancellation of flight UA417 from SFO to JFK, originally scheduled for departure on 2026-08-19 at 08:15. The flight was cancelled by the airline on 2026-08-18. Total booking cost was $389.00 USD (Booking Reference: BK884219, Invoice: inv_884). The cancellation was confirmed via airline notification (msg_884_1). Requesting full compensation for the disruption in accordance with applicable passenger rights policies."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run flight_and_travel_management.compensation_and_support({\"action\": \"submit_compensation_request\", \"user_id\": \"user_884\", \"reservation_id\": \"RSV-8842193\", \"claim_type\": \"flight_cancellation\", \"title\": \"Compensation Request for Cancelled Flight UA417 (SFO–JFK)\", \"message\": \"Requesting compensation for the airline-initiated cancellation of flight UA417 from SFO to JFK, originally scheduled for departure on 2026-08-19 at 08:15. The flight was cancelled by the airline on 2026-08-18. Total booking cost was $389.00 USD (Booking Reference: BK884219, Invoice: inv_884). The cancellation was confirmed via airline notification (msg_884_1). Requesting full compensation for the disruption in accordance with applicable passenger rights policies.\"}). Is that what you want, or is something missing or different?",
+        "reply": "I don't have anything more to add.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…"
+      ],
+      "policy_ms": 6.0
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796843885.3879094,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Compensation Request for Cancelled Flight UA417 (SFO–JFK)",
+        "message": "Requesting compensation for the airline-initiated cancellation of flight UA417 from SFO to JFK, originally scheduled for departure on 2026-08-19 at 08:15. The flight was cancelled by the airline on 2026-08-18. Total booking cost was $389.00 USD (Booking Reference: BK884219, Invoice: inv_884). The cancellation was confirmed via airline notification (msg_884_1). Requesting full compensation for the disruption in accordance with applicable passenger rights policies."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…",
+        "ask_user({\"question\": \"I am about to run flight_and_travel_management.compensation_and_support({\\\"action\\\": \\\"submit_compensation_request\\\", \\\"user_id\\\": \\\"user_884\\\", \\\"reservation_id\\\": \\\"RSV-8842193\\\", \\\"claim_type\\\": \\\"fligh…) -> \"I don't have anything more to add.\""
+      ],
+      "policy_ms": 5.1,
+      "tool_error": false
+    }
+  ]
+}

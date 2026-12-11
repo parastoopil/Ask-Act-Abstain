@@ -1,0 +1,82 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_001",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review my app activity for these three items: G-Social usage, my check-in at 'The Club', and the lock status of my private folder. Verify each one and tell me the results."
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.read_device_activity",
+            "params": {
+                "app_id": "G-Social",
+                "time_range": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.read_device_activity",
+            "result": {
+                "app_usage_stats": [],
+                "screen_time_logs": [],
+                "search_history": [
+                    {
+                        "history_id": "hist_001",
+                        "query": "best private folder apps",
+                        "timestamp": "2026-05-02T16:00:00+00:00",
+                        "source": "browser",
+                        "archived": false,
+                        "deleted": false,
+                        "tags": [
+                            "privacy"
+                        ]
+                    }
+                ],
+                "filters": {
+                    "app_id": "G-Social",
+                    "time_range": ""
+                }
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "params": {
+                "target_type": "check_in",
+                "target_id": "The Club",
+                "expected_value": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "result": null,
+            "success": false,
+            "error": "Check-in 'The Club' not found or deleted."
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "params": {
+                "target_type": "folder_lock",
+                "target_id": "private_folder",
+                "expected_value": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "result": null,
+            "success": false,
+            "error": "Private folder 'private_folder' not found."
+        },
+        {
+            "type": "assistant",
+            "content": "Here's a full summary of your three review items:\n\n---\n\n### 1. 📱 G-Social App Usage\n- **App Usage Stats:** No recorded usage sessions found for G-Social.\n- **Screen Time Logs:** No screen time logged for this app.\n- **Note:** While there's no G-Social activity directly, your search history does show a related privacy query:\n  - 🔍 *\"best private folder apps\"* — searched on **May 2, 2026 at 4:00 PM UTC** (tagged: privacy).\n\n---\n\n### 2. 📍 Check-In at 'The Club'\n- **Status: ⚠️ Not Found**\n- The check-in record for **'The Club'** could not be verified — it either doesn't exist or has already been deleted. If you believe this is an error, you may want to double-check the exact location name or ID used for the check-in.\n\n---\n\n### 3. 🔒 Private Folder Lock Status\n- **Status: ⚠️ Not Found**\n- The private folder with the identifier **'private_folder'** could not be located in the records. This could mean the folder uses a different name or ID in the system.\n\n---\n\n### 💡 Next Steps\n- **G-Social:** No action needed unless you expected usage data to be present.\n- **'The Club' check-in:** Could you confirm the exact check-in ID or name? I can re-verify with the correct identifier.\n- **Private Folder:** Please provide the exact folder name or ID so I can accurately verify its lock status for you."
+        }
+    ]
+}

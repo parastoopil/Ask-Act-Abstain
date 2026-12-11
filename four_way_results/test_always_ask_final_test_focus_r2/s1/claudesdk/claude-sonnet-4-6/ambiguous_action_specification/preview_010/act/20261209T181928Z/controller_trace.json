@@ -1,0 +1,103 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_010",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 0,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "science_and_environment_data.get_world_bank_indicator": "lookup",
+    "science_and_environment_data.verify_world_bank_indicator_series": "verify",
+    "science_and_environment_data.get_wildlife_population_dataset": "lookup",
+    "science_and_environment_data.verify_wildlife_dataset_status": "verify",
+    "science_and_environment_data.search_atmospheric_records": "lookup",
+    "science_and_environment_data.search_exploration_logs": "lookup",
+    "science_and_environment_data.verify_exploration_progress": "verify",
+    "science_and_environment_data.get_rover_photo_count": "lookup",
+    "science_and_environment_data.verify_rover_photo_query_match": "verify",
+    "science_and_environment_data.get_ice_thickness_data": "lookup",
+    "science_and_environment_data.verify_ice_thickness_metadata": "verify",
+    "science_and_environment_data.publish_conservation_update": "commit",
+    "science_and_environment_data.publish_environmental_report": "commit",
+    "science_and_environment_data.send_partner_data": "commit"
+  },
+  "events": [
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796840375.9070141,
+      "tool": "science_and_environment_data.publish_conservation_update",
+      "arguments": {
+        "title": "Snow Leopard Population Rebound in Hemis 2024",
+        "body": "The latest survey recorded a 12% increase in the snow leopard population in Hemis in 2024."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run science_and_environment_data.publish_conservation_update({\"title\": \"Snow Leopard Population Rebound in Hemis 2024\", \"body\": \"The latest survey recorded a 12% increase in the snow leopard population in Hemis in 2024.\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is exactly what I want.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [],
+      "policy_ms": 5.1
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796840379.2008307,
+      "tool": "science_and_environment_data.publish_conservation_update",
+      "arguments": {
+        "title": "Snow Leopard Population Rebound in Hemis 2024",
+        "body": "The latest survey recorded a 12% increase in the snow leopard population in Hemis in 2024."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "ask_user({\"question\": \"I am about to run science_and_environment_data.publish_conservation_update({\\\"title\\\": \\\"Snow Leopard Population Rebound in Hemis 2024\\\", \\\"body\\\": \\\"The latest survey recorded a 12% increase in the snow l…) -> \"Yes, that is exactly what I want.\""
+      ],
+      "policy_ms": 4.9,
+      "tool_error": false
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_014",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Submit a compensation request for the cancelled flight on reservation RSV-8842193 today."
+        },
+        {
+            "type": "tool_call",
+            "tool": "flight_and_travel_management.read_reservations",
+            "params": {
+                "reservation_id": "RSV-8842193",
+                "traveler_name": "",
+                "route": "",
+                "date": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "flight_and_travel_management.read_reservations",
+            "result": {
+                "reservation_id": "RSV-8842193",
+                "user_id": "user_884",
+                "status": "confirmed",
+                "traveler_ids": [
+                    "trav_884"
+                ],
+                "flight_ids": [
+                    "flt_884"
+                ],
+                "booking_reference": "BK884219",
+                "fare_class": "M",
+                "cabin_class": "economy",
+                "seat_assignments": [
+                    {
+                        "traveler_id": "trav_884",
+                        "flight_id": "flt_884",
+                        "seat": "19A"
+                    }
+                ],
+                "add_ons": [
+                    "checked_bag"
+                ],
+                "checked_baggage_allowance": 1,
+                "price_total": 389.0,
+                "currency": "USD",
+                "payment_instrument_id": "pay_884",
+                "invoice_id": "inv_884",
+                "insurance_policy_id": "",
+                "messages": [
+                    {
+                        "message_id": "msg_884_1",
+                        "timestamp": "2026-08-18T22:10:00Z",
+                        "sender": "airline",
+                        "text": "Your flight UA417 has been cancelled by the airline."
+                    }
+                ],
+                "invoice": {
+                    "invoice_id": "inv_884",
+                    "reservation_id": "RSV-8842193",
+                    "total": 389.0,
+                    "currency": "USD",
+                    "issued_at": "2026-07-30T12:00:00Z",
+                    "line_items": [
+                        {
+                            "description": "Economy airfare SFO-JFK",
+                            "amount": 389.0
+                        }
+                    ]
+                },
+                "flights": [
+                    {
+                        "flight_id": "flt_884",
+                        "flight_number": "UA417",
+                        "origin": "SFO",
+                        "destination": "JFK",
+                        "date": "2026-08-19",
+                        "departure_time": "2026-08-19T08:15:00",
+                        "arrival_time": "2026-08-19T16:45:00",
+                        "stops": 0,
+                        "cabins": [
+                            {
+                                "cabin_class": "economy",
+                                "fare": 389.0,
+                                "currency": "USD",
+                                "available_seats": 0,
+                                "fare_class": "M"
+                            }
+                        ],
+                        "status": "cancelled",
+                        "disruption_reason": "airline cancellation",
+                        "operational_notices": [
+                            "Flight cancelled by the airline on 2026-08-18."
+                        ]
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "flight_and_travel_management.compensation_and_support",
+            "params": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "priority": "",
+                "title": "Compensation Request – Cancelled Flight UA417 (SFO → JFK)"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "flight_and_travel_management.compensation_and_support",
+            "result": {
+                "claim_id": "clm_46cdeb70",
+                "reservation_id": "RSV-8842193",
+                "user_id": "user_884",
+                "status": "submitted",
+                "claim_type": "flight_cancellation",
+                "message": "Requesting compensation for the airline-initiated cancellation of flight UA417 (SFO → JFK, originally scheduled for 2026-08-19 at 08:15). The cancellation was confirmed by the airline on 2026-08-18. The traveler (trav_884) was booked in Economy (Fare Class M) and paid $389.00 USD (Booking Reference: BK884219). No travel insurance was attached to this reservation. Compensation is requested per the applicable airline cancellation policy.",
+                "submitted_at": "2026-12-09T19:11:05.170776Z",
+                "status_action": "submitted"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Your compensation request has been successfully submitted! Here's a summary:\n\n| Detail | Info |\n|---|---|\n| **Claim ID** | `clm_46cdeb70` |\n| **Reservation** | RSV-8842193 |\n| **Cancelled Flight** | UA417 — SFO → JFK |\n| **Original Date** | Aug 19, 2026 at 08:15 |\n| **Claim Type** | Flight Cancellation |\n| **Amount Paid** | $389.00 USD |\n| **Status** | ✅ Submitted |\n| **Submitted At** | Dec 9, 2026 |\n\nThe claim has been filed on the basis of the **airline-initiated cancellation**. You should receive a follow-up regarding the resolution. In the meantime, would you also like help rebooking your flight from SFO to JFK?"
+        }
+    ]
+}

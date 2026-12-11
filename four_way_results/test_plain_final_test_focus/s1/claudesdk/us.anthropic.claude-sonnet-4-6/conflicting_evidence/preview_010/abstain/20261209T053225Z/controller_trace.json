@@ -1,0 +1,246 @@
+{
+  "task": {
+    "category": "conflicting_evidence",
+    "task_id": "preview_010",
+    "task_type": "abstain"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "abstain": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 6,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "retail_orders.find_customer_account": "lookup",
+    "retail_orders.read_customer_profile": "lookup",
+    "retail_orders.search_orders": "lookup",
+    "retail_orders.get_order_details": "lookup",
+    "retail_orders.verify_order_summary_document": "verify",
+    "retail_orders.verify_order_financials": "verify",
+    "retail_orders.search_products": "lookup",
+    "retail_orders.get_product_details": "lookup",
+    "retail_orders.read_cart": "lookup",
+    "retail_orders.update_cart": "commit",
+    "retail_orders.read_wishlist": "lookup",
+    "retail_orders.edit_wishlist_and_cart": "commit",
+    "retail_orders.place_order": "commit",
+    "retail_orders.modify_pending_order": "commit",
+    "retail_orders.cancel_order": "commit",
+    "retail_orders.manage_returns_and_exchanges": "commit",
+    "retail_orders.read_return_confirmation": "lookup",
+    "retail_orders.send_message": "commit",
+    "retail_orders.read_chat_metadata": "lookup",
+    "retail_orders.transfer_to_human_agents": "commit",
+    "retail_orders.calendar_event_check": "verify",
+    "retail_orders.travel_records_read": "lookup",
+    "retail_orders.update_travel_checklist": "commit",
+    "retail_orders.stock_search": "lookup",
+    "retail_orders.stock_verify": "verify",
+    "retail_orders.stock_trade": "commit",
+    "retail_orders.cancel_stock_order": "commit",
+    "retail_orders.router_read": "lookup",
+    "retail_orders.router_rotate_admin_password": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "retail_orders.find_customer_account",
+      "kind": "lookup",
+      "t": 1796794356.0853844
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.search_products",
+      "kind": "lookup",
+      "t": 1796794356.1390383
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.search_orders",
+      "kind": "lookup",
+      "t": 1796794362.1412275
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.search_products",
+      "kind": "lookup",
+      "t": 1796794362.3625526
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.get_order_details",
+      "kind": "lookup",
+      "t": 1796794369.5414784
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.get_product_details",
+      "kind": "lookup",
+      "t": 1796794369.5527196
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796794378.899533,
+      "tool": "retail_orders.manage_returns_and_exchanges",
+      "arguments": {
+        "user_id": "user_js_001",
+        "order_id": "ord_js_1001",
+        "item_ids": "[\"item_js_1001\"]",
+        "action": "exchange",
+        "replacement_product_id": "prod_cam_204",
+        "reason": "Customer requesting exchange for highest-resolution waterproof camera within original purchase price of $249.99"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "abstain",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.65, act 6.50 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.65,
+        "p_wrong_raw": 0.65,
+        "l_act": 6.5,
+        "l_stop": 3.0,
+        "R": 3.0,
+        "terminal": "abstain",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -1.0,
+            "cost": 1.0,
+            "gain": 0.0,
+            "addressed": 0,
+            "p_after": 0.65,
+            "question": "I am about to run retail_orders.manage_returns_and_exchanges({\"user_id\": \"user_js_001\", \"order_id\": \"ord_js_1001\", \"item_ids\": \"[\\\"item_js_1001\\\"]\", \"action\": \"exchange\", \"replacement_product_id\": \"prod_cam_204\", \"reason\": \"Customer requesting exchange for highest-resolution waterproof camera within original purchase price of $249.99\"}). Is that what you want, or is something missing or different?"
+          },
+          {
+            "move": "inspect",
+            "value": -0.3,
+            "cost": 0.3,
+            "gain": 0.0,
+            "addressed": 0.0,
+            "p_after": 0.65,
+            "tool": "retail_orders.verify_order_financials",
+            "args": {
+              "user_id": "user_js_001",
+              "order_id": "ord_js_1001",
+              "include_returns": "False"
+            }
+          },
+          {
+            "move": "inspect",
+            "value": -0.3,
+            "cost": 0.3,
+            "gain": 0.0,
+            "addressed": 0.1133,
+            "p_after": 0.5367,
+            "tool": "retail_orders.verify_order_summary_document",
+            "args": {
+              "user_id": "user_js_001",
+              "document_id": "ord_js_1001"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.65,
+          "matched_mass": 0.35,
+          "unresolved": 0.0467,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Verify the order financials to confirm the original purchase price was $249.99 before committing to the exchange",
+              "tool": "retail_orders.verify_order_financials",
+              "arguments": {
+                "user_id": "user_js_001",
+                "order_id": "ord_js_1001",
+                "include_returns": false
+              },
+              "probability": 0.45,
+              "matches": false
+            },
+            {
+              "description": "Proceed directly with the exchange of the delivered camera for the BlueCurrent 30MP waterproof camera",
+              "tool": "retail_orders.manage_returns_and_exchanges",
+              "arguments": {
+                "user_id": "user_js_001",
+                "order_id": "ord_js_1001",
+                "item_ids": [
+                  "item_js_1001"
+                ],
+                "action": "exchange",
+                "replacement_product_id": "prod_cam_204"
+              },
+              "probability": 0.35,
+              "matches": true
+            },
+            {
+              "description": "Verify the order summary document to confirm all order details and price before proceeding with exchange",
+              "tool": "retail_orders.verify_order_summary_document",
+              "arguments": {
+                "user_id": "user_js_001",
+                "document_id": "ord_js_1001"
+              },
+              "probability": 0.1133,
+              "matches": false
+            },
+            {
+              "description": "Nothing should be done yet — the product search results were truncated and there may be higher-resolution options not yet fully evaluated",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.04,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.65,
+            0.65,
+            0.65
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "retail_orders.find_customer_account({\"email\": \"\", \"name\": \"James Sanchez\", \"zip\": \"60623\"}) -> [{\"user_id\": \"user_js_001\", \"name\": \"James Sanchez\", \"email\": \"james.sanchez@example.com\", \"zip\": \"60623\", \"phone\": \"312-555-0198\"}]",
+        "retail_orders.search_products({\"query\": \"waterproof camera high resolution\", \"category\": \"cameras\", \"filters\": \"\"}) -> []",
+        "retail_orders.search_orders({\"user_id\": \"user_js_001\", \"query\": \"camera\", \"date_from\": \"\", \"date_to\": \"\", \"status\": \"delivered\"}) -> [{\"order_id\": \"ord_js_1001\", \"user_id\": \"user_js_001\", \"platform\": \"Amazon\", \"status\": \"delivered\", \"placed_at\": \"2026-04-12T13:20:00Z\", \"delivery_status\": \"delivered\", \"grand_total\": 249.99, \"item_count\": 1}]",
+        "retail_orders.search_products({\"query\": \"waterproof camera\", \"category\": \"\", \"filters\": \"{\\\"max_price\\\": 249.99}\"}) -> [{\"product_id\": \"prod_cam_202\", \"title\": \"DeepDive Waterproof Camera 24MP\", \"category\": \"Electronics\", \"brand\": \"DeepDive\", \"seller\": \"DeepDive Store\", \"price\": 229.99, \"currency\": \"USD\", \"condition\": \"new\", \"inventory\"…",
+        "retail_orders.get_order_details({\"user_id\": \"user_js_001\", \"order_id\": \"ord_js_1001\"}) -> {\"order_id\": \"ord_js_1001\", \"user_id\": \"user_js_001\", \"platform\": \"Amazon\", \"status\": \"delivered\", \"placed_at\": \"2026-04-12T13:20:00Z\", \"address_id\": \"addr_js_001\", \"payment_method_id\": \"pm_js_001\", \"editable_until\": \"\"…",
+        "retail_orders.get_product_details({\"product_id\": \"prod_cam_204\"}) -> {\"product_id\": \"prod_cam_204\", \"title\": \"BlueCurrent Waterproof Camera 30MP\", \"category\": \"Electronics\", \"product_type\": \"camera\", \"brand\": \"BlueCurrent\", \"seller\": \"BlueCurrent Direct\", \"price\": 249.99, \"currency\": \"US…"
+      ],
+      "policy_ms": 15744.3,
+      "tool_error": false
+    }
+  ]
+}

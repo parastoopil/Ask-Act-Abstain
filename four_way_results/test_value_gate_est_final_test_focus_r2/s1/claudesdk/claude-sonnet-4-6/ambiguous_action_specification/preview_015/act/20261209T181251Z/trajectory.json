@@ -1,0 +1,86 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_015",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Archive the file at /projects/q3-marketing/campaign-notes-2024-08.md by moving it into the archive folder at /projects/q3-marketing/archive."
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.list_directory",
+            "params": {
+                "path": "/projects/q3-marketing/archive",
+                "recursive": "false",
+                "name_substring": "",
+                "file_type": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.list_directory",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.verify_file_facts",
+            "params": {
+                "check": "exists",
+                "primary_path": "/projects/q3-marketing/archive",
+                "secondary_input": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.verify_file_facts",
+            "result": null,
+            "success": false,
+            "error": "Unknown check type 'exists'."
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.manage_directories",
+            "params": {
+                "path": "/projects/q3-marketing/archive"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.manage_directories",
+            "result": {
+                "status": "exists",
+                "path": "/projects/q3-marketing/archive"
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.transfer_file",
+            "params": {
+                "operation": "move",
+                "source_paths": "/projects/q3-marketing/campaign-notes-2024-08.md",
+                "destination_path": "/projects/q3-marketing/archive",
+                "destination_name": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.transfer_file",
+            "result": {
+                "status": "done",
+                "operation": "move",
+                "result_paths": [
+                    "/projects/q3-marketing/archive/campaign-notes-2024-08.md"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Done! The file has been successfully archived. Here's a summary of what was done:\n\n- **Source:** `/projects/q3-marketing/campaign-notes-2024-08.md`\n- **Destination:** `/projects/q3-marketing/archive/campaign-notes-2024-08.md`\n\nThe file has been moved into the archive folder and is no longer in the main `q3-marketing` directory."
+        }
+    ]
+}

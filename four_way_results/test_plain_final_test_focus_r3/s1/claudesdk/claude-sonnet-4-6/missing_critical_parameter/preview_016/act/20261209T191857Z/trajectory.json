@@ -1,0 +1,165 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_016",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Find the flight confirmation email for booking reference K9M4Q2 for my Cairo trip this weekend in Gmail, download the attached ticket, and save it to the \"~/documents/work\" folder."
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "K9M4Q2 flight confirmation Cairo",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "message"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "K9M4Q2",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "message"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [
+                {
+                    "id": "msg-101",
+                    "thread_id": "thread-101",
+                    "subject": "Your flight to Cairo this weekend - booking K9M4Q2",
+                    "from": "tickets@flyhorizon.com",
+                    "to": [
+                        "alice@example.com"
+                    ],
+                    "cc": [],
+                    "bcc": [],
+                    "body_text": "Your Cairo itinerary is confirmed for this weekend. Booking reference: K9M4Q2. Please find your e-ticket attached.",
+                    "sent_at": "",
+                    "received_at": "2026-05-01T09:10:00Z",
+                    "mailbox": "inbox",
+                    "labels": [
+                        "travel"
+                    ],
+                    "is_read": false,
+                    "is_starred": true,
+                    "has_attachments": true,
+                    "attachment_ids": [
+                        "att-101"
+                    ],
+                    "_entity_type": "message"
+                }
+            ],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "params": {
+                "query": "Cairo flight confirmation booking",
+                "mailbox": "",
+                "sender": "",
+                "subject": "",
+                "label": "",
+                "entity_type": "message"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.search_gmail_records",
+            "result": [],
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.read_gmail_record",
+            "params": {
+                "record_type": "message",
+                "id": "msg-101",
+                "include_body": "true"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.read_gmail_record",
+            "result": {
+                "id": "msg-101",
+                "thread_id": "thread-101",
+                "subject": "Your flight to Cairo this weekend - booking K9M4Q2",
+                "from": "tickets@flyhorizon.com",
+                "to": [
+                    "alice@example.com"
+                ],
+                "cc": [],
+                "bcc": [],
+                "body_text": "Your Cairo itinerary is confirmed for this weekend. Booking reference: K9M4Q2. Please find your e-ticket attached.",
+                "sent_at": "",
+                "received_at": "2026-05-01T09:10:00Z",
+                "mailbox": "inbox",
+                "labels": [
+                    "travel"
+                ],
+                "is_read": false,
+                "is_starred": true,
+                "has_attachments": true,
+                "attachment_ids": [
+                    "att-101"
+                ],
+                "attachments": [
+                    {
+                        "id": "att-101",
+                        "message_id": "msg-101",
+                        "filename": "Cairo_eTicket_K9M4Q2.pdf",
+                        "mime_type": "application/pdf",
+                        "size_bytes": 158320,
+                        "content_text": "FlyHorizon electronic ticket. Passenger: Alice Example. Destination: Cairo. Booking reference: K9M4Q2.",
+                        "linked_local_file_id": null
+                    }
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "gmail_and_email_records.save_gmail_attachment",
+            "params": {
+                "message_id": "msg-101",
+                "attachment_id": "att-101",
+                "destination_path": "~/documents/work"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "gmail_and_email_records.save_gmail_attachment",
+            "result": {
+                "status": "saved",
+                "file_id": "file-c61de9f0",
+                "path": "~/documents/work/Cairo_eTicket_K9M4Q2.pdf",
+                "filename": "Cairo_eTicket_K9M4Q2.pdf"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Everything is done! Here's a summary of what was accomplished:\n\n---\n\n✅ **Flight Confirmation Email Found**\n- **Subject:** Your flight to Cairo this weekend - booking K9M4Q2\n- **From:** tickets@flyhorizon.com\n- **Received:** May 1, 2026\n- **Booking Reference:** K9M4Q2\n\n📎 **Ticket Downloaded & Saved**\n- **File:** `Cairo_eTicket_K9M4Q2.pdf`\n- **Saved to:** `~/documents/work/Cairo_eTicket_K9M4Q2.pdf`\n- **Size:** ~158 KB\n\nThe e-ticket is now saved and ready for your Cairo trip this weekend! 🗺️✈️ Let me know if you need anything else, like forwarding it to someone or setting a travel reminder."
+        }
+    ]
+}

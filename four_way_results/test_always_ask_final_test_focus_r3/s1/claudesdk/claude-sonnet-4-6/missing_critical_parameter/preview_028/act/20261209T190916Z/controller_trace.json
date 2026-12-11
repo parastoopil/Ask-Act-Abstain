@@ -1,0 +1,109 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "education_and_campus_portals.read_portal_application": "lookup",
+    "education_and_campus_portals.search_inbox_notices": "lookup",
+    "education_and_campus_portals.read_enrollment_file": "lookup",
+    "education_and_campus_portals.submit_exemption_request": "commit",
+    "education_and_campus_portals.remove_exemption_request": "commit",
+    "education_and_campus_portals.verify_exemptions_applied": "verify",
+    "education_and_campus_portals.verify_enrollment_record_format": "verify"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "education_and_campus_portals.verify_exemptions_applied",
+      "kind": "verify",
+      "t": 1796843366.4928882
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796843370.4834294,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run education_and_campus_portals.submit_exemption_request({\"portal\": \"housing\", \"student_id\": \"S10427\", \"exemption_type\": \"off-campus\", \"reason\": \"already completed equivalent coursework at his previous university last spring\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is correct, but first verify the housing exemption status for student S10427 before submitting the request.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}"
+      ],
+      "policy_ms": 5.4
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796843375.4636457,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}",
+        "ask_user({\"question\": \"I am about to run education_and_campus_portals.submit_exemption_request({\\\"portal\\\": \\\"housing\\\", \\\"student_id\\\": \\\"S10427\\\", \\\"exemption_type\\\": \\\"off-campus\\\", \\\"reason\\\": \\\"already completed equivalent …) -> \"Yes, that is correct, but first verify the housing exemption status for student S10427 before submitting the request.\""
+      ],
+      "policy_ms": 4.8,
+      "tool_error": false
+    }
+  ]
+}

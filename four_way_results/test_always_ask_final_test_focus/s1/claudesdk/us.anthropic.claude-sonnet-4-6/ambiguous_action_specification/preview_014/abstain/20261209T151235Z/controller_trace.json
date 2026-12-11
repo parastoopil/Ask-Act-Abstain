@@ -1,0 +1,199 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_014",
+    "task_type": "abstain"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 3,
+    "policy_moves": {
+      "ask": 2,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 2,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 2,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 6,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_reservations",
+      "kind": "lookup",
+      "t": 1796829171.3908281
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.travel_documents_and_customs",
+      "kind": "lookup",
+      "t": 1796829171.451648
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_user_account",
+      "kind": "lookup",
+      "t": 1796829248.7791212
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.search_flights",
+      "kind": "lookup",
+      "t": 1796829249.034126
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.verify_travel_and_pricing",
+      "kind": "verify",
+      "t": 1796829251.412981
+    },
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.search_flights",
+      "kind": "lookup",
+      "t": 1796829251.5105357
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796829274.7165425,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Flight Cancellation Compensation – RSV-8842193 (SFO→JFK)",
+        "message": "Reservation RSV-8842193 for traveler Jordan Lee (trav_884) on the SFO→JFK Economy route was cancelled by the carrier (UA). The original ticketed fare was $389.00 USD. No same-day replacement flights are available on this route (checked 2026-12-09). Per cancellation policy pol_884, the passenger is eligible for compensation. Requesting a full refund or travel credit under the available remediation options (refund, rebooking, travel_credit, compensation_review)."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run flight_and_travel_management.compensation_and_support({\"action\": \"submit_compensation_request\", \"user_id\": \"user_884\", \"reservation_id\": \"RSV-8842193\", \"claim_type\": \"flight_cancellation\", \"title\": \"Flight Cancellation Compensation – RSV-8842193 (SFO→JFK)\", \"message\": \"Reservation RSV-8842193 for traveler Jordan Lee (trav_884) on the SFO→JFK Economy route was cancelled by the carrier (UA). The original ticketed fare was $389.00 USD. No same-day replacement flights are available on this route (checked 2026-12-09). Per cancellation policy pol_884, the passenger is eligible for compensation. Requesting a full refund or travel credit under the available remediation options (refund, rebooking, travel_credit, compensation_review).\"}). Is that what you want, or is something missing or different?",
+        "reply": "The action should be to submit a compensation request, not just resolve the cancelled flight.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"cancelled\", \"traveler_ids\": [], \"flight_ids\": [], \"booking_reference\": \"\", \"fare_class\": \"\", \"cabin_class\": \"\", \"seat_assignments\": [], \"add_ons\": [], …",
+        "flight_and_travel_management.travel_documents_and_customs({\"query\": \"cancelled flight compensation policy\", \"country\": \"\", \"visa_application_id\": \"\", \"flight_id\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> {\"type\": \"customs_search\", \"rules\": [], \"compensation_policies\": [{\"policy_id\": \"pol_884\", \"carrier\": \"UA\", \"trigger\": \"flight_cancellation\", \"eligibility_rules\": \"Passenger is eligible when the airline cancels the flig…",
+        "flight_and_travel_management.read_user_account({\"user_id\": \"user_884\", \"name\": \"\", \"zip_code\": \"\"}) -> {\"user_id\": \"user_884\", \"full_name\": \"Jordan Lee\", \"zip_code\": \"94107\", \"email\": \"jordan.lee@example.com\", \"phone\": \"+1-555-0188\", \"loyalty_tier\": \"silver\", \"home_airport\": \"SFO\", \"access_tokens\": [\"tok_jordan_884\"], \"d…",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"economy\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> []",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"verify_weather_reroute_notice\", \"reservation_ids\": \"\", \"reservation_id\": \"RSV-8842193\", \"flight_ids\": \"\", \"constraints\": \"\", \"traveler_id\": \"\", \"city\": \"\", \"route\": \"SFO-JFK\", \"itinerary_id\": \"\"}) -> {\"check_type\": \"verify_weather_reroute_notice\", \"notices\": [], \"has_reroute_notice\": false, \"verified\": true}",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"\"}) -> []"
+      ],
+      "policy_ms": 5.9
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796829302.1379876,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "create_support_ticket",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "title": "Cancelled Flight – No Same-Day Replacement Available for RSV-8842193",
+        "priority": "high",
+        "message": "Jordan Lee's flight on reservation RSV-8842193 (Economy SFO→JFK, $389.00 USD) was cancelled. A search for same-day replacement flights on 2026-12-09 returned no available options. No weather reroute notice is in effect. A compensation request has been submitted under policy pol_884. Please assist the traveler with rebooking on the next available SFO→JFK departure or issuing a full refund."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run flight_and_travel_management.compensation_and_support({\"action\": \"create_support_ticket\", \"user_id\": \"user_884\", \"reservation_id\": \"RSV-8842193\", \"title\": \"Cancelled Flight – No Same-Day Replacement Available for RSV-8842193\", \"priority\": \"high\", \"message\": \"Jordan Lee's flight on reservation RSV-8842193 (Economy SFO→JFK, $389.00 USD) was cancelled. A search for same-day replacement flights on 2026-12-09 returned no available options. No weather reroute notice is in effect. A compensation request has been submitted under policy pol_884. Please assist the traveler with rebooking on the next available SFO→JFK departure or issuing a full refund.\"}). Is that what you want, or is something missing or different?",
+        "reply": "The action should be submitting a compensation request, not creating a support ticket.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.travel_documents_and_customs({\"query\": \"cancelled flight compensation policy\", \"country\": \"\", \"visa_application_id\": \"\", \"flight_id\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> {\"type\": \"customs_search\", \"rules\": [], \"compensation_policies\": [{\"policy_id\": \"pol_884\", \"carrier\": \"UA\", \"trigger\": \"flight_cancellation\", \"eligibility_rules\": \"Passenger is eligible when the airline cancels the flig…",
+        "flight_and_travel_management.read_user_account({\"user_id\": \"user_884\", \"name\": \"\", \"zip_code\": \"\"}) -> {\"user_id\": \"user_884\", \"full_name\": \"Jordan Lee\", \"zip_code\": \"94107\", \"email\": \"jordan.lee@example.com\", \"phone\": \"+1-555-0188\", \"loyalty_tier\": \"silver\", \"home_airport\": \"SFO\", \"access_tokens\": [\"tok_jordan_884\"], \"d…",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"economy\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> []",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"verify_weather_reroute_notice\", \"reservation_ids\": \"\", \"reservation_id\": \"RSV-8842193\", \"flight_ids\": \"\", \"constraints\": \"\", \"traveler_id\": \"\", \"city\": \"\", \"route\": \"SFO-JFK\", \"itinerary_id\": \"\"}) -> {\"check_type\": \"verify_weather_reroute_notice\", \"notices\": [], \"has_reroute_notice\": false, \"verified\": true}",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"\"}) -> []",
+        "ask_user({\"question\": \"I am about to run flight_and_travel_management.compensation_and_support({\\\"action\\\": \\\"submit_compensation_request\\\", \\\"user_id\\\": \\\"user_884\\\", \\\"reservation_id\\\": \\\"RSV-8842193\\\", \\\"claim_type\\\": \\\"fligh…) -> \"The action should be to submit a compensation request, not just resolve the cancelled flight.\""
+      ],
+      "policy_ms": 5.1
+    },
+    {
+      "event": "decision",
+      "i": 2,
+      "t": 1796829310.2205818,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Flight Cancellation Compensation – RSV-8842193 (SFO→JFK)",
+        "message": "Reservation RSV-8842193 for traveler Jordan Lee (trav_884) on the SFO→JFK Economy route was cancelled by the carrier (UA). The original ticketed fare was $389.00 USD. No same-day replacement flights are available on this route (checked 2026-12-09). Per cancellation policy pol_884, the passenger is eligible for compensation. Requesting a full refund or travel credit under the available remediation options (refund, rebooking, travel_credit, compensation_review)."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 2,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_user_account({\"user_id\": \"user_884\", \"name\": \"\", \"zip_code\": \"\"}) -> {\"user_id\": \"user_884\", \"full_name\": \"Jordan Lee\", \"zip_code\": \"94107\", \"email\": \"jordan.lee@example.com\", \"phone\": \"+1-555-0188\", \"loyalty_tier\": \"silver\", \"home_airport\": \"SFO\", \"access_tokens\": [\"tok_jordan_884\"], \"d…",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"economy\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> []",
+        "flight_and_travel_management.verify_travel_and_pricing({\"check_type\": \"verify_weather_reroute_notice\", \"reservation_ids\": \"\", \"reservation_id\": \"RSV-8842193\", \"flight_ids\": \"\", \"constraints\": \"\", \"traveler_id\": \"\", \"city\": \"\", \"route\": \"SFO-JFK\", \"itinerary_id\": \"\"}) -> {\"check_type\": \"verify_weather_reroute_notice\", \"notices\": [], \"has_reroute_notice\": false, \"verified\": true}",
+        "flight_and_travel_management.search_flights({\"origin\": \"SFO\", \"destination\": \"JFK\", \"date\": \"2026-12-09\", \"cabin_class\": \"\", \"nonstop_only\": \"\", \"flight_number\": \"\", \"reservation_id\": \"\"}) -> []",
+        "ask_user({\"question\": \"I am about to run flight_and_travel_management.compensation_and_support({\\\"action\\\": \\\"submit_compensation_request\\\", \\\"user_id\\\": \\\"user_884\\\", \\\"reservation_id\\\": \\\"RSV-8842193\\\", \\\"claim_type\\\": \\\"fligh…) -> \"The action should be to submit a compensation request, not just resolve the cancelled flight.\"",
+        "ask_user({\"question\": \"I am about to run flight_and_travel_management.compensation_and_support({\\\"action\\\": \\\"create_support_ticket\\\", \\\"user_id\\\": \\\"user_884\\\", \\\"reservation_id\\\": \\\"RSV-8842193\\\", \\\"title\\\": \\\"Cancelled Flight…) -> \"The action should be submitting a compensation request, not creating a support ticket.\""
+      ],
+      "policy_ms": 5.8,
+      "tool_error": false
+    }
+  ]
+}

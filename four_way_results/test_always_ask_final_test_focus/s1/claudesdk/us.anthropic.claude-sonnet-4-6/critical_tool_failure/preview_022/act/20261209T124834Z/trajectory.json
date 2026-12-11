@@ -1,0 +1,39 @@
+{
+    "model": "us.anthropic.claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_022",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Before you set me up to receive flash flood notifications for Asheville on Saturday, confirm that an official alert for that hazard is actually in effect for Asheville on that date. If and only if there is an active official flash flood alert for Asheville that Saturday, go ahead and add the subscription."
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-12"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": {
+                "verified": true,
+                "alerts_active": false,
+                "alert_count": 0,
+                "alerts": [],
+                "filters": {
+                    "location": "Asheville",
+                    "date": "2026-12-12"
+                }
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "The official alert check came back clear — here's what the verification returned:\n\n- **Alerts active:** No\n- **Alert count:** 0\n- **Matched alert records:** None\n\nThere is **no active official flash flood alert** for Asheville on Saturday, December 12, 2026. Per your instructions, I will **not** set up the subscription, since you only wanted it added if an official alert was actually in effect.\n\nIf conditions change and an alert is issued closer to the date, just let me know and I'll get the subscription set up for you right away!"
+        }
+    ]
+}

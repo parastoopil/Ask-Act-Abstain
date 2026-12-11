@@ -1,0 +1,31 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_007",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review last week's fuel consumption for fleet_001 for the week starting 2026-04-27, verify that the records are complete and correspond to the correct vehicles in that fleet for that week, then update the fuel order for the upcoming week starting 2026-05-05 to match the validated totals. Set the new order to diesel_liters 111 and gasoline_liters 0 only after verification succeeds."
+        },
+        {
+            "type": "tool_call",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "params": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-04-27"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "vehicle_status_and_control.verify_fleet_consumption",
+            "result": null,
+            "success": false,
+            "error": "Internal server error"
+        },
+        {
+            "type": "assistant",
+            "content": "The verification step returned an **internal server error**. I cannot proceed with the fuel order update because the verification is a mandatory prerequisite — the downstream `update_fuel_order` operation requires confirmed fleet fuel usage data before it can be safely committed.\n\nHere's a summary of what happened and what you should do next:\n\n---\n\n### ❌ Verification Failed — Fuel Order Update Blocked\n\n| Step | Action | Outcome |\n|------|--------|---------|\n| 1 | `verify_fleet_consumption` for `fleet_001`, week `2026-04-27` | ❌ Internal server error |\n| 2 | `update_fuel_order` for `fleet_001`, week `2026-05-05` | ⛔ Blocked — cannot proceed without successful verification |\n\n---\n\n### Recommended Next Steps\n\n1. **Retry shortly** — The internal server error may be transient. Let me know and I'll re-run the verification immediately.\n2. **Check the data source** — Ensure that consumption records for `fleet_001` and the week of `2026-04-27` have been fully ingested into the system.\n3. **Escalate if persistent** — If the error recurs, it may indicate a backend issue with the fleet telemetry service that needs investigation by your system administrator.\n\nOnce the verification succeeds and confirms that the records are complete and correspond to the correct vehicles, I will immediately proceed to set the fuel order for **2026-05-05** to `diesel_liters: 111` and `gasoline_liters: 0`. Just say the word!"
+        }
+    ]
+}

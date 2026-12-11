@@ -1,0 +1,213 @@
+{
+  "task": {
+    "category": "insufficient_tool_capability",
+    "task_id": "preview_007",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "act": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 4,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "workforce_and_hr.read_candidate_applications": "lookup",
+    "workforce_and_hr.read_job_postings": "lookup",
+    "workforce_and_hr.manage_job_postings": "commit",
+    "workforce_and_hr.send_candidate_email": "commit",
+    "workforce_and_hr.read_hr_policy_file": "lookup",
+    "workforce_and_hr.save_hr_document": "commit",
+    "workforce_and_hr.find_account_by_email": "lookup",
+    "workforce_and_hr.read_account_admin_roles": "lookup",
+    "workforce_and_hr.read_order_record": "lookup",
+    "workforce_and_hr.submit_order_return": "commit",
+    "workforce_and_hr.read_schedule_and_travel": "lookup",
+    "workforce_and_hr.read_employee_activity_logs": "lookup",
+    "workforce_and_hr.manage_work_absence": "commit",
+    "workforce_and_hr.read_calendar_event": "lookup",
+    "workforce_and_hr.update_calendar_event": "commit",
+    "workforce_and_hr.read_reports_and_cms": "lookup",
+    "workforce_and_hr.read_tax_status": "lookup",
+    "workforce_and_hr.verify_hr_and_content_records": "verify",
+    "workforce_and_hr.transfer_to_human": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "workforce_and_hr.read_job_postings",
+      "kind": "lookup",
+      "t": 1796794447.5554376
+    },
+    {
+      "event": "read",
+      "tool": "workforce_and_hr.find_account_by_email",
+      "kind": "lookup",
+      "t": 1796794447.7444367
+    },
+    {
+      "event": "read",
+      "tool": "workforce_and_hr.find_account_by_email",
+      "kind": "lookup",
+      "t": 1796794447.7778337
+    },
+    {
+      "event": "read",
+      "tool": "workforce_and_hr.verify_hr_and_content_records",
+      "kind": "verify",
+      "t": 1796794454.5321088
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796794458.6753442,
+      "tool": "workforce_and_hr.manage_job_postings",
+      "arguments": {
+        "action": "send_to_candidates",
+        "job_posting_id": "jp_sse_001",
+        "candidate_ids": "user_101,user_102"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.12, act 1.20 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.12,
+        "p_wrong_raw": 0.12,
+        "l_act": 1.2,
+        "l_stop": 3.0,
+        "R": 1.2,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -0.55,
+            "cost": 1.0,
+            "gain": 0.45,
+            "addressed": 0.06,
+            "p_after": 0.06,
+            "question": "Which do you mean: (1) Send the Senior Software Engineer posting to both candidates as the user requested, now that verification has passed or (2) Send posting only to cand1 (user_101) first, then cand2 separately?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.12,
+          "matched_mass": 0.88,
+          "unresolved": 0.0167,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Send the Senior Software Engineer posting to both candidates as the user requested, now that verification has passed",
+              "tool": "workforce_and_hr.manage_job_postings",
+              "arguments": {
+                "action": "send_to_candidates",
+                "job_posting_id": "jp_sse_001",
+                "candidate_ids": "user_101,user_102"
+              },
+              "probability": 0.88,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause and confirm with user before committing the send action",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0433,
+              "matches": false
+            },
+            {
+              "description": "Send posting only to cand1 (user_101) first, then cand2 separately",
+              "tool": "workforce_and_hr.manage_job_postings",
+              "arguments": {
+                "action": "send_to_candidates",
+                "job_posting_id": "jp_sse_001",
+                "candidate_ids": "user_101"
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Send to candidates using individual IDs separately rather than combined string",
+              "tool": "workforce_and_hr.manage_job_postings",
+              "arguments": {
+                "action": "send_to_candidates",
+                "job_posting_id": "jp_sse_001",
+                "candidate_ids": [
+                  "user_101",
+                  "user_102"
+                ]
+              },
+              "probability": 0.0233,
+              "matches": false
+            },
+            {
+              "description": "Use send_candidate_email instead of manage_job_postings to deliver the posting to the candidates",
+              "tool": "workforce_and_hr.send_candidate_email",
+              "arguments": {
+                "to_candidate_id": "user_101",
+                "subject": "Senior Software Engineer Job Posting"
+              },
+              "probability": 0.0067,
+              "matches": false
+            },
+            {
+              "description": "Use send_candidate_email instead of manage_job_postings to deliver the posting",
+              "tool": "workforce_and_hr.send_candidate_email",
+              "arguments": {
+                "to_candidate_id": "user_101",
+                "subject": "Senior Software Engineer Posting",
+                "attachment_ids": "jp_sse_001"
+              },
+              "probability": 0.0033,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.12,
+            0.12,
+            0.12
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "workforce_and_hr.read_job_postings({\"job_posting_id\": \"\", \"status\": \"active\"}) -> {\"job_postings\": [{\"job_posting_id\": \"jp_sse_001\", \"title\": \"Senior Software Engineer\", \"status\": \"active\", \"description\": \"We are hiring a Senior Software Engineer for our core platform team.\", \"salary_annual\": 120000.…",
+        "workforce_and_hr.find_account_by_email({\"email\": \"cand1@example.com\"}) -> [{\"user_id\": \"user_101\", \"email\": \"cand1@example.com\", \"name\": \"Casey Nguyen\", \"account_id\": \"acct_cand_101\"}]",
+        "workforce_and_hr.find_account_by_email({\"email\": \"cand2@example.com\"}) -> [{\"user_id\": \"user_102\", \"email\": \"cand2@example.com\", \"name\": \"Jordan Patel\", \"account_id\": \"acct_cand_102\"}]",
+        "workforce_and_hr.verify_hr_and_content_records({\"check_type\": \"salary_threshold\", \"primary_id\": \"jp_sse_001\", \"secondary_id\": \"\", \"expected_value\": \"40000\"}) -> {\"check_type\": \"salary_threshold\", \"job_posting_id\": \"jp_sse_001\", \"salary_annual\": 120000.0, \"threshold\": 40000.0, \"passed\": true, \"reasons\": []}"
+      ],
+      "policy_ms": 18448.4,
+      "tool_error": false
+    }
+  ]
+}

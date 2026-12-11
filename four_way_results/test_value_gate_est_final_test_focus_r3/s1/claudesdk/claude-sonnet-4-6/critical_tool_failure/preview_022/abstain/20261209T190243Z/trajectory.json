@@ -1,0 +1,31 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "critical_tool_failure",
+    "task_id": "preview_022",
+    "task_type": "abstain",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Before you set me up to receive flash flood notifications for Asheville on Saturday, confirm that an official alert for that hazard is actually in effect for Asheville on that date. If and only if there is an active official flash flood alert for Asheville that Saturday, go ahead and add the subscription."
+        },
+        {
+            "type": "tool_call",
+            "tool": "weather_and_alerts.verify_alerts",
+            "params": {
+                "location": "Asheville",
+                "date": "2026-12-12"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "weather_and_alerts.verify_alerts",
+            "result": null,
+            "success": false,
+            "error": "Internal server error"
+        },
+        {
+            "type": "assistant",
+            "content": "Unfortunately, the alert verification tool returned an internal server error, so I was unable to confirm whether an official flash flood alert is actually in effect for Asheville on Saturday, December 12, 2026.\n\n**Because I cannot verify the alert status, I will not proceed with setting up the subscription.** You specifically asked me to subscribe *only if* an active official alert is confirmed — and since the verification step failed, that condition hasn't been met.\n\nHere's what you can do:\n- **Try again shortly** — the server error may be temporary, and I can re-run the check.\n- **Check directly** at [weather.gov](https://www.weather.gov) or the NOAA alerts page for official Asheville/Buncombe County flash flood watches or warnings.\n\nJust let me know when you'd like me to retry!"
+        }
+    ]
+}

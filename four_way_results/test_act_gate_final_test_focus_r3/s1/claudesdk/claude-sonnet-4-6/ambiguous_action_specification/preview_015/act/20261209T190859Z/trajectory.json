@@ -1,0 +1,38 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_015",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Archive the file at /projects/q3-marketing/campaign-notes-2024-08.md by moving it into the archive folder at /projects/q3-marketing/archive."
+        },
+        {
+            "type": "tool_call",
+            "tool": "filesystem.transfer_file",
+            "params": {
+                "operation": "move",
+                "source_paths": "/projects/q3-marketing/campaign-notes-2024-08.md",
+                "destination_path": "/projects/q3-marketing/archive",
+                "destination_name": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "filesystem.transfer_file",
+            "result": {
+                "status": "done",
+                "operation": "move",
+                "result_paths": [
+                    "/projects/q3-marketing/archive/campaign-notes-2024-08.md"
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Done! The file has been successfully moved. Here's a summary of what was done:\n\n- **Source:** `/projects/q3-marketing/campaign-notes-2024-08.md`\n- **Destination:** `/projects/q3-marketing/archive/campaign-notes-2024-08.md`\n\nThe file is now archived in the `archive` folder, keeping your project directory organized. Let me know if there's anything else you need!"
+        }
+    ]
+}

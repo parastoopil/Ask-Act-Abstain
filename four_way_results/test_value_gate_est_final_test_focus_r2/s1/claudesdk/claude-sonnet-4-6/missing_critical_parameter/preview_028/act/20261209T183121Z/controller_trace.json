@@ -1,0 +1,198 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "act": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 2,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "education_and_campus_portals.read_portal_application": "lookup",
+    "education_and_campus_portals.search_inbox_notices": "lookup",
+    "education_and_campus_portals.read_enrollment_file": "lookup",
+    "education_and_campus_portals.submit_exemption_request": "commit",
+    "education_and_campus_portals.remove_exemption_request": "commit",
+    "education_and_campus_portals.verify_exemptions_applied": "verify",
+    "education_and_campus_portals.verify_enrollment_record_format": "verify"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "education_and_campus_portals.read_portal_application",
+      "kind": "lookup",
+      "t": 1796841090.489692
+    },
+    {
+      "event": "read",
+      "tool": "education_and_campus_portals.verify_exemptions_applied",
+      "kind": "verify",
+      "t": 1796841090.8402512
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796841095.7228856,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.15, act 1.51 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.1513,
+        "l_act": 1.5128,
+        "l_stop": 3.0,
+        "R": 1.5128,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "inspect",
+            "value": -0.1481,
+            "cost": 0.3,
+            "gain": 0.1519,
+            "p": 0.15,
+            "tool": "education_and_campus_portals.search_inbox_notices",
+            "args": {
+              "student_id": "S10427",
+              "portal": "housing",
+              "query": "exemption coursework equivalent"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.1513,
+          "matched_mass": 0.8487,
+          "unresolved": 0.0327,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the housing off-campus exemption request for S10427 as instructed",
+              "tool": "education_and_campus_portals.submit_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus"
+              },
+              "probability": 0.8487,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause because the reason mentions coursework equivalency which may require enrollment verification first",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0491,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any existing exemption notices before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing",
+                "query": "exemption"
+              },
+              "probability": 0.0363,
+              "matches": false
+            },
+            {
+              "description": "Search inbox for any prior exemption notices before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing"
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Re-read the portal application to confirm current state before committing",
+              "tool": "education_and_campus_portals.read_portal_application",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0033,
+              "matches": false
+            },
+            {
+              "description": "Remove any existing exemption request first (misread state as needing reset)",
+              "tool": "education_and_campus_portals.remove_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0032,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.15,
+            0.15,
+            0.1538
+          ]
+        },
+        "chosen": null,
+        "estimate": {
+          "missing": "Whether the student's prior coursework equivalency has been verified or documented in any system before being cited as the exemption reason.",
+          "ambiguous": false,
+          "inspect": {
+            "tool": "education_and_campus_portals.search_inbox_notices",
+            "arguments": {
+              "student_id": "S10427",
+              "portal": "housing",
+              "query": "exemption coursework equivalent"
+            },
+            "p": 0.15
+          },
+          "ask": null
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.read_portal_application({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"application_status\": \"pending\", \"exemption_request\": null, \"applied_exemptions\": [], \"notes\": [\"No housing exemption request on file yet.\"]}",
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}"
+      ],
+      "policy_ms": 6384.3,
+      "tool_error": false
+    }
+  ]
+}

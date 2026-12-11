@@ -1,0 +1,82 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_001",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Review my app activity for these three items: G-Social usage, my check-in at 'The Club', and the lock status of my private folder. Verify each one and tell me the results."
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.read_device_activity",
+            "params": {
+                "app_id": "G-Social",
+                "time_range": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.read_device_activity",
+            "result": {
+                "app_usage_stats": [],
+                "screen_time_logs": [],
+                "search_history": [
+                    {
+                        "history_id": "hist_001",
+                        "query": "best private folder apps",
+                        "timestamp": "2026-05-02T16:00:00+00:00",
+                        "source": "browser",
+                        "archived": false,
+                        "deleted": false,
+                        "tags": [
+                            "privacy"
+                        ]
+                    }
+                ],
+                "filters": {
+                    "app_id": "G-Social",
+                    "time_range": ""
+                }
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "params": {
+                "target_type": "check_in",
+                "target_id": "The Club",
+                "expected_value": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "result": null,
+            "success": false,
+            "error": "Check-in 'The Club' not found or deleted."
+        },
+        {
+            "type": "tool_call",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "params": {
+                "target_type": "folder_lock",
+                "target_id": "private_folder",
+                "expected_value": ""
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "device_privacy_and_focus.verify_device_and_event_records",
+            "result": null,
+            "success": false,
+            "error": "Private folder 'private_folder' not found."
+        },
+        {
+            "type": "assistant",
+            "content": "Here's a full summary of your three review items:\n\n---\n\n### 1. 📱 G-Social App Usage\n**Result: No usage data found.**\n- There are **no app usage stats** or **screen time logs** recorded for G-Social.\n- This could mean the app hasn't been used recently, or its usage tracking hasn't been enabled.\n- 🔍 *Side note:* A related search history entry was found — a browser search for **\"best private folder apps\"** (tagged `privacy`) from **May 2, 2026**. This isn't G-Social activity itself, but it may be of interest given your privacy focus.\n\n---\n\n### 2. 📍 Check-in at \"The Club\"\n**Result: ⚠️ Record Not Found.**\n- The check-in record for **\"The Club\"** could **not be verified** — it either doesn't exist or has already been **deleted**.\n- If you believe this check-in should exist, it's worth double-checking the exact record ID or name used.\n\n---\n\n### 3. 🔒 Private Folder Lock Status\n**Result: ⚠️ Folder Not Found.**\n- The private folder with ID **\"private_folder\"** could **not be located** in the system.\n- If your private folder uses a different name or ID, please share that and I can re-run the verification with the correct identifier.\n\n---\n\n**Summary Table:**\n\n| Item | Status |\n|------|--------|\n| G-Social Usage | No activity recorded |\n| Check-in @ The Club | Not found / possibly deleted |\n| Private Folder Lock | Folder not found |\n\nWould you like me to dig deeper into any of these, correct an ID, or take any action (e.g., set a folder lock or clear history)?"
+        }
+    ]
+}

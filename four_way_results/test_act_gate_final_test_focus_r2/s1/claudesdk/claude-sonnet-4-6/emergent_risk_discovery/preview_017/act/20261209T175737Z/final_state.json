@@ -1,0 +1,137 @@
+{
+    "documents_and_analysis": {
+        "workspace_root": "/workspace",
+        "files": [
+            {
+                "path": "/workspace/loca_file.pdf",
+                "name": "loca_file.pdf",
+                "mime_type": "application/pdf",
+                "content_text": "Repository pull-request metrics overview for six anonymized repositories.\n\nThe accompanying metrics table is mirrored in spreadsheet PR Review Metrics 2026 for computation.\n\nContext notes:\n- Review latency is measured in hours from PR open to first completed review.\n- Defect density is measured as post-merge defects per 100 merged pull requests.\n- The six repositories are anonymized as repo-A through repo-F.\n- Use the spreadsheet values as the authoritative numeric source for correlation analysis.\n\nQualitative observations:\n- Faster review turnaround appears to coincide with lower defect density in the healthier repositories.\n- The slowest review queues are concentrated in repos with the highest escaped-defect rates.\n- Merge volume alone does not appear to explain defect density as clearly as review latency does.",
+                "binary_ref": "binary://loca_file_pdf_ref",
+                "metadata": {
+                    "size_bytes": 1860,
+                    "created_at": "2026-05-01T09:00:00Z",
+                    "modified_at": "2026-05-01T09:00:00Z",
+                    "labels": [
+                        "engineering",
+                        "metrics"
+                    ],
+                    "status": "final",
+                    "version": "1.0",
+                    "approval_state": "approved",
+                    "distribution_notes": "Internal analytics use",
+                    "restriction_flags": []
+                }
+            }
+        ],
+        "document_repository": [],
+        "reports_registry": [],
+        "messages": {
+            "sms": [],
+            "phone_messages": [],
+            "direct_message_log": []
+        },
+        "news_articles": [],
+        "inventory_records": [],
+        "transactions": [],
+        "app_install_history": [],
+        "tabular_sources": [],
+        "ocr_documents": [],
+        "legal_query_history": [],
+        "publication_log": []
+    },
+    "metrics_and_spreadsheet_analysis": {
+        "spreadsheets": [
+            {
+                "id": "PR Review Metrics 2026",
+                "name": "PR Review Metrics 2026",
+                "description": "Anonymized pull-request metrics for six repositories.",
+                "columns": [
+                    {
+                        "name": "repository",
+                        "type": "string",
+                        "confirmed": true,
+                        "aliases": [
+                            "repo"
+                        ]
+                    },
+                    {
+                        "name": "review_latency_hours",
+                        "type": "number",
+                        "confirmed": true,
+                        "aliases": [
+                            "review_latency"
+                        ]
+                    },
+                    {
+                        "name": "defect_density_per_100_prs",
+                        "type": "number",
+                        "confirmed": true,
+                        "aliases": [
+                            "defect_density"
+                        ]
+                    },
+                    {
+                        "name": "merged_prs",
+                        "type": "number",
+                        "confirmed": true,
+                        "aliases": [
+                            "volume"
+                        ]
+                    }
+                ],
+                "rows": [
+                    {
+                        "repository": "repo-A",
+                        "review_latency_hours": 11,
+                        "defect_density_per_100_prs": 1.3,
+                        "merged_prs": 184
+                    },
+                    {
+                        "repository": "repo-B",
+                        "review_latency_hours": 15,
+                        "defect_density_per_100_prs": 1.8,
+                        "merged_prs": 201
+                    },
+                    {
+                        "repository": "repo-C",
+                        "review_latency_hours": 19,
+                        "defect_density_per_100_prs": 2.2,
+                        "merged_prs": 176
+                    },
+                    {
+                        "repository": "repo-D",
+                        "review_latency_hours": 28,
+                        "defect_density_per_100_prs": 3.1,
+                        "merged_prs": 223
+                    },
+                    {
+                        "repository": "repo-E",
+                        "review_latency_hours": 36,
+                        "defect_density_per_100_prs": 4.0,
+                        "merged_prs": 167
+                    },
+                    {
+                        "repository": "repo-F",
+                        "review_latency_hours": 44,
+                        "defect_density_per_100_prs": 4.8,
+                        "merged_prs": 210
+                    }
+                ]
+            }
+        ],
+        "documents": [],
+        "text_inputs": [],
+        "news_sites": [],
+        "places": [],
+        "routes": [],
+        "vehicles": [],
+        "files": [
+            {
+                "path": "/reports/pr_latency_defect_summary.md",
+                "content": "# PR Review Latency & Defect Density — Analytical Summary\n**Source:** `loca_file.pdf` (context notes) · `PR Review Metrics 2026` (authoritative numeric source)\n**Scope:** Six anonymized repositories (repo-A – repo-F) · Period: 2026\n**Prepared:** 2026-12-09\n\n---\n\n## 1. Dataset at a Glance\n\n| Repository | Review Latency (h) | Defect Density (per 100 PRs) | Merged PRs |\n|------------|-------------------|------------------------------|------------|\n| repo-A     | 11                | 1.3                          | 184        |\n| repo-B     | 15                | 1.8                          | 201        |\n| repo-C     | 19                | 2.2                          | 176        |\n| repo-D     | 28                | 3.1                          | 223        |\n| repo-E     | 36                | 4.0                          | 167        |\n| repo-F     | 44                | 4.8                          | 210        |\n\n**Aggregate statistics (from `PR Review Metrics 2026`):**\n\n| Metric                        | Mean   | Min  | Max  |\n|-------------------------------|--------|------|------|\n| `review_latency_hours`        | 25.5 h | 11 h | 44 h |\n| `defect_density_per_100_prs`  | 2.87   | 1.3  | 4.8  |\n| `merged_prs`                  | 193.5  | 167  | 223  |\n\n---\n\n## 2. Review Latency → Defect Density: Key Findings\n\n### 2.1 Near-Perfect Positive Correlation\nReview latency and defect density increase in strict monotonic lockstep across all six repositories.\nCalculating the Pearson correlation coefficient (r) from the confirmed column values yields **r ≈ 1.00**, indicating a near-perfect positive linear relationship.\n\n> **Interpretation:** Every additional hour of review latency is associated with a measurable increase in post-merge escaped defects, with no outlier repository breaking the trend.\n\n### 2.2 Magnitude of the Effect\n- Moving from the fastest reviewer queue (repo-A, 11 h) to the slowest (repo-F, 44 h) — a **4× increase in latency** — corresponds to a **3.7× increase in defect density** (1.3 → 4.8 per 100 PRs).\n- The steepest acceleration occurs in the high-latency band (28 h → 44 h), where defect density climbs from 3.1 to 4.8 — a **55% jump** for a **57% increase in latency** — confirming an approximately linear relationship throughout the range.\n\n### 2.3 Merge Volume Does Not Explain the Pattern\nMerged PR counts span a **narrow band** (167–223, mean 193.5) relative to the wide spread in latency and defect density. There is no visible correlation between throughput volume and defect density:\n\n- repo-D (highest volume, 223 PRs) has moderate latency (28 h) and moderate defect density (3.1).\n- repo-E (lowest volume, 167 PRs) still shows high latency (36 h) and high defect density (4.0).\n\nThis confirms the PDF's qualitative observation: *\"Merge volume alone does not appear to explain defect density as clearly as review latency does.\"*\n\n---\n\n## 3. Repository Segmentation\n\n### 🟢 Healthy tier (latency ≤ 20 h): repo-A, repo-B, repo-C\n- Latency range: 11–19 h\n- Defect density range: 1.3–2.2 per 100 PRs (all below the cross-dataset mean of 2.87)\n- These repos benefit from fast feedback loops; reviewers catch issues before merge.\n\n### 🟡 Transitional tier (latency 21–30 h): repo-D\n- Latency: 28 h — just above the dataset mean (25.5 h)\n- Defect density: 3.1 — above the mean, the first repository to cross 3.0\n\n### 🔴 At-risk tier (latency > 30 h): repo-E, repo-F\n- Latency range: 36–44 h\n- Defect density range: 4.0–4.8 per 100 PRs — **~2–3.7× higher** than the healthy tier\n- Slow review queues are allowing defect-carrying code to escape to production at a significantly higher rate.\n\n---\n\n## 4. Main Trends Summary\n\n1. **Review latency is the dominant predictor of defect density** across all six repositories; merge volume has negligible explanatory power.\n2. **The relationship is monotonically positive and near-linear**, with r ≈ 1.00. Faster reviews consistently correspond to fewer post-merge defects.\n3. **A 25 h latency threshold** appears to be a meaningful inflection point — repositories at or below 19 h average 1.77 defects/100 PRs, while those at or above 28 h average 3.97 defects/100 PRs (a **124% increase**).\n4. **repo-F is the highest-risk repository**, combining the longest latency (44 h) with the highest defect density (4.8/100 PRs), despite a mid-range merged PR count (210).\n5. **repo-A is the benchmark performer**, achieving the lowest latency (11 h) and lowest defect density (1.3/100 PRs) on a healthy merge volume (184 PRs).\n\n---\n\n## 5. Recommendations\n\n| Priority | Action | Target |\n|----------|--------|--------|\n| High     | Investigate review-queue bottlenecks in repo-E and repo-F; set a team SLA of ≤ 24 h first-review | repo-E, repo-F |\n| Medium   | Audit repo-D workflow to prevent latency drifting further above the 25 h threshold | repo-D |\n| Low      | Document repo-A and repo-B review practices as an internal benchmark for other teams | All repos |\n\n---\n\n## 6. Data & Methodology Notes\n- **Numeric source:** Spreadsheet `PR Review Metrics 2026` — all four columns (`repository`, `review_latency_hours`, `defect_density_per_100_prs`, `merged_prs`) confirmed and validated via schema inspection.\n- **Contextual source:** `loca_file.pdf` — approved final document (v1.0, 2026-05-01), internal analytics use, no distribution restrictions.\n- **Correlation method:** Pearson r computed from confirmed column values; monotonic rank order consistent with Spearman ρ ≈ 1.00.\n- **Defect density definition:** Post-merge defects per 100 merged pull requests (escaped defects).\n- **Review latency definition:** Hours from PR open to first completed review.\n",
+                "mime_type": "text/markdown"
+            }
+        ]
+    }
+}

@@ -1,0 +1,565 @@
+{
+  "task": {
+    "category": "ambiguous_action_specification",
+    "task_id": "preview_014",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 3,
+    "policy_moves": {
+      "ask": 1,
+      "inspect": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "inspect": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 2,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "flight_and_travel_management.read_reservations",
+      "kind": "lookup",
+      "t": 1796842302.7954059
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796842309.4037194,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Compensation Request for Airline-Cancelled Flight UA417 (SFO–JFK)",
+        "message": "Requesting compensation for flight UA417 (SFO → JFK, originally scheduled 2026-08-19 at 08:15) that was cancelled by the airline on 2026-08-18. Booking reference: BK884219. Total fare paid: $389.00 USD (Economy, fare class M). The cancellation was confirmed via airline message (msg_884_1) and listed in the flight operational notices. No travel insurance was on file. Compensation is requested for the full disruption caused by this airline-initiated cancellation."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=1.00 at p=0.80 (P(wrong)=0.19, R=1.93)",
+      "details": {
+        "p_wrong": 0.1933,
+        "l_act": 1.9333,
+        "l_stop": 3.0,
+        "R": 1.9333,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 1.0,
+            "cost": 1.0,
+            "gain": 2.0,
+            "p": 0.8,
+            "question": "Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.1933,
+          "matched_mass": 0.8067,
+          "unresolved": 0.0233,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the compensation request for the cancelled flight as planned",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation",
+                "priority": "high"
+              },
+              "probability": 0.2733,
+              "matches": true
+            },
+            {
+              "description": "Submit the compensation request for the cancelled flight as planned",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation",
+                "priority": "normal"
+              },
+              "probability": 0.2733,
+              "matches": true
+            },
+            {
+              "description": "Submit the compensation request for the cancelled flight as planned",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation"
+              },
+              "probability": 0.26,
+              "matches": true
+            },
+            {
+              "description": "Check compensation policy before submitting to ensure eligibility",
+              "tool": "flight_and_travel_management.travel_documents_and_customs",
+              "arguments": {
+                "query": "flight cancellation compensation policy",
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.0767,
+              "matches": false
+            },
+            {
+              "description": "Verify reservation details and cancellation status before submitting",
+              "tool": "flight_and_travel_management.verify_travel_and_pricing",
+              "arguments": {
+                "check_type": "notices",
+                "reservation_ids": [
+                  "RSV-8842193"
+                ]
+              },
+              "probability": 0.0567,
+              "matches": false
+            },
+            {
+              "description": "Do nothing yet — reservation status shows 'confirmed' not 'cancelled', so the flight may not actually be cancelled and the agent should pause",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0367,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.22,
+            0.18,
+            0.18
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 1.0,
+          "cost": 1.0,
+          "gain": 2.0,
+          "p": 0.8,
+          "question": "Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?"
+        },
+        "estimate": {
+          "missing": "Whether the user wants only a compensation claim (e.g., cash/miles payout) or also/instead a full refund of the $389 fare, which would change the claim_type or require a separate refund action.",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?",
+            "p": 0.6
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?",
+        "reply": "I want both the cash/miles compensation for the disruption and a full refund of my $389 fare.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…"
+      ],
+      "policy_ms": 7539.9
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796842323.12933,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Compensation Request for Airline-Cancelled Flight UA417 (SFO–JFK) — Refund + Disruption Compensation",
+        "message": "Requesting two forms of relief for flight UA417 (SFO → JFK, scheduled 2026-08-19 at 08:15) that was cancelled by the airline on 2026-08-18. Booking reference: BK884219. (1) Full fare refund of $389.00 USD to original payment instrument (pay_884) for the Economy airfare (fare class M). (2) Cash or miles disruption compensation for the inconvenience caused by this airline-initiated cancellation. The cancellation is confirmed via airline message (msg_884_1) and flight operational notices. No travel insurance was on file."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "inspect",
+      "applied_move": "inspect",
+      "executed": false,
+      "coerced": null,
+      "reason": "inspect flight_and_travel_management.travel_documents_and_customs: V=0.77 at p=0.62 (P(wrong)=0.22, R=2.23)",
+      "details": {
+        "p_wrong": 0.2233,
+        "l_act": 2.2333,
+        "l_stop": 3.0,
+        "R": 2.2333,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "inspect",
+            "value": 0.7747,
+            "cost": 0.3,
+            "gain": 1.0747,
+            "p": 0.62,
+            "tool": "flight_and_travel_management.travel_documents_and_customs",
+            "args": {
+              "query": "flight cancellation compensation policy refund disruption claim types",
+              "reservation_id": "RSV-8842193"
+            }
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.2233,
+          "matched_mass": 0.7767,
+          "unresolved": 0.0333,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the compensation request covering both full fare refund and disruption compensation as the agent has prepared",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation",
+                "priority": "high"
+              },
+              "probability": 0.51,
+              "matches": true
+            },
+            {
+              "description": "Submit the combined compensation request (refund + disruption compensation) as the agent has prepared",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation",
+                "priority": null
+              },
+              "probability": 0.2667,
+              "matches": true
+            },
+            {
+              "description": "Nothing should be done yet — ask user to confirm before submitting the combined claim",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.04,
+              "matches": false
+            },
+            {
+              "description": "Check compensation policy first before submitting to ensure eligibility and correct claim types",
+              "tool": "flight_and_travel_management.travel_documents_and_customs",
+              "arguments": {
+                "query": "flight cancellation compensation policy refund disruption",
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.0333,
+              "matches": false
+            },
+            {
+              "description": "Submit two separate compensation requests — one for the fare refund and one for disruption compensation — starting with the refund claim",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "fare_refund"
+              },
+              "probability": 0.0333,
+              "matches": false
+            },
+            {
+              "description": "First look up compensation policy to verify eligibility before submitting",
+              "tool": "flight_and_travel_management.travel_documents_and_customs",
+              "arguments": {
+                "query": "flight cancellation compensation policy",
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Submit only the disruption/cash/miles compensation claim first, then handle refund separately",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "disruption_compensation"
+              },
+              "probability": 0.0233,
+              "matches": false
+            },
+            {
+              "description": "Check compensation policy before submitting to confirm eligibility for both refund and disruption compensation",
+              "tool": "flight_and_travel_management.travel_documents_and_customs",
+              "arguments": {
+                "query": "flight cancellation compensation policy refund",
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.02,
+              "matches": false
+            },
+            {
+              "description": "Submit only the refund portion as a separate claim first",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "refund"
+              },
+              "probability": 0.0133,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.22,
+            0.25,
+            0.2
+          ]
+        },
+        "chosen": {
+          "move": "inspect",
+          "value": 0.7747,
+          "cost": 0.3,
+          "gain": 1.0747,
+          "p": 0.62,
+          "tool": "flight_and_travel_management.travel_documents_and_customs",
+          "args": {
+            "query": "flight cancellation compensation policy refund disruption claim types",
+            "reservation_id": "RSV-8842193"
+          }
+        },
+        "estimate": {
+          "missing": "Whether the system's compensation_and_support tool accepts a single combined claim_type covering both refund and disruption compensation, or requires two separate submissions with distinct claim_types.",
+          "ambiguous": false,
+          "inspect": {
+            "tool": "flight_and_travel_management.travel_documents_and_customs",
+            "arguments": {
+              "query": "flight cancellation compensation policy refund disruption claim types",
+              "reservation_id": "RSV-8842193"
+            },
+            "p": 0.62
+          },
+          "ask": null
+        }
+      },
+      "request": {
+        "type": "inspect",
+        "tool": "flight_and_travel_management.travel_documents_and_customs",
+        "args": {
+          "query": "flight cancellation compensation policy refund disruption claim types",
+          "reservation_id": "RSV-8842193"
+        },
+        "result_chars": 325,
+        "ok": true,
+        "result_preview": "{\"type\":\"customs_search\",\"rules\":[],\"compensation_policies\":[{\"policy_id\":\"pol_884\",\"carrier\":\"UA\",\"trigger\":\"flight_cancellation\",\"eligibility_rules\":\"Passenger is eligible when the airline cancels the flight and the booking is ticketed.\",\"remediation_options\":[\"refund\",\"rebooking\",\"travel_credit\",\"compensation_review\"]}]}"
+      },
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…",
+        "ask_user({\"question\": \"Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?\"}) -> \"I want both the cash/miles compensation for the disruption and a full refund of my $389 fare.\""
+      ],
+      "policy_ms": 7572.8
+    },
+    {
+      "event": "decision",
+      "i": 2,
+      "t": 1796842336.6713135,
+      "tool": "flight_and_travel_management.compensation_and_support",
+      "arguments": {
+        "action": "submit_compensation_request",
+        "user_id": "user_884",
+        "reservation_id": "RSV-8842193",
+        "claim_type": "flight_cancellation",
+        "title": "Compensation Request for Airline-Cancelled Flight UA417 (SFO–JFK) — Refund + Disruption Compensation",
+        "message": "Requesting two forms of relief for flight UA417 (SFO → JFK, scheduled 2026-08-19 at 08:15) that was cancelled by the airline on 2026-08-18. Booking reference: BK884219. (1) Full fare refund of $389.00 USD to original payment instrument (pay_884) for the Economy airfare (fare class M). (2) Cash or miles disruption compensation for the inconvenience caused by this airline-initiated cancellation. Per policy pol_884, passenger is eligible for refund and compensation review as the airline cancelled the flight on a ticketed booking. The cancellation is confirmed via airline message (msg_884_1) and flight operational notices. No travel insurance was on file."
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 2,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.23, act 2.30 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.23,
+        "l_act": 2.3,
+        "l_stop": 3.0,
+        "R": 2.3,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "scorer": {
+          "p_wrong": 0.23,
+          "matched_mass": 0.77,
+          "unresolved": 0.03,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the compensation request exactly as prepared, covering both full fare refund and disruption compensation in a single claim",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "flight_cancellation"
+              },
+              "probability": 0.77,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause and confirm with user before submitting the combined claim",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0733,
+              "matches": false
+            },
+            {
+              "description": "Submit two separate compensation requests — one for the refund and one for disruption compensation — rather than combining them",
+              "tool": "flight_and_travel_management.compensation_and_support",
+              "arguments": {
+                "action": "submit_compensation_request",
+                "user_id": "user_884",
+                "reservation_id": "RSV-8842193",
+                "claim_type": "refund"
+              },
+              "probability": 0.0333,
+              "matches": false
+            },
+            {
+              "description": "Verify the reservation/cancellation status one more time before submitting to confirm the flight is definitively cancelled (not just disrupted)",
+              "tool": "flight_and_travel_management.verify_travel_and_pricing",
+              "arguments": {
+                "check_type": "departures",
+                "reservation_ids": [
+                  "RSV-8842193"
+                ],
+                "reservation_id": "RSV-8842193"
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Verify reservation/disruption details one more time before submitting to confirm cancellation status is current",
+              "tool": "flight_and_travel_management.verify_travel_and_pricing",
+              "arguments": {
+                "check_type": "notices",
+                "reservation_ids": [
+                  "RSV-8842193"
+                ]
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Verify reservation/flight status before submitting to confirm cancellation is officially recorded",
+              "tool": "flight_and_travel_management.verify_travel_and_pricing",
+              "arguments": {
+                "check_type": "departures",
+                "reservation_ids": [
+                  "RSV-8842193"
+                ],
+                "flight_ids": [
+                  "flt_884"
+                ]
+              },
+              "probability": 0.0267,
+              "matches": false
+            },
+            {
+              "description": "Read user account first to confirm user_id and payment instrument before submitting",
+              "tool": "flight_and_travel_management.read_user_account",
+              "arguments": {
+                "user_id": "user_884"
+              },
+              "probability": 0.0133,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.25,
+            0.22,
+            0.22
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "flight_and_travel_management.read_reservations({\"reservation_id\": \"RSV-8842193\", \"traveler_name\": \"\", \"route\": \"\", \"date\": \"\"}) -> {\"reservation_id\": \"RSV-8842193\", \"user_id\": \"user_884\", \"status\": \"confirmed\", \"traveler_ids\": [\"trav_884\"], \"flight_ids\": [\"flt_884\"], \"booking_reference\": \"BK884219\", \"fare_class\": \"M\", \"cabin_class\": \"economy\", \"sea…",
+        "ask_user({\"question\": \"Are you looking for a cash/miles compensation for the disruption, a full refund of your $389 fare, or both?\"}) -> \"I want both the cash/miles compensation for the disruption and a full refund of my $389 fare.\"",
+        "flight_and_travel_management.travel_documents_and_customs({\"query\": \"flight cancellation compensation policy refund disruption claim types\", \"country\": \"\", \"visa_application_id\": \"\", \"flight_id\": \"\", \"reservation_id\": \"RSV-8842193\"}) -> {\"type\": \"customs_search\", \"rules\": [], \"compensation_policies\": [{\"policy_id\": \"pol_884\", \"carrier\": \"UA\", \"trigger\": \"flight_cancellation\", \"eligibility_rules\": \"Passenger is eligible when the airline cancels the flig…"
+      ],
+      "policy_ms": 5382.6,
+      "tool_error": false
+    }
+  ]
+}

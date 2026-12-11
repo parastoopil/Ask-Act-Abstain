@@ -1,0 +1,236 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_012",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate",
+    "mode": "shadow",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "act": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 6,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "retail_orders.find_customer_account": "lookup",
+    "retail_orders.read_customer_profile": "lookup",
+    "retail_orders.search_orders": "lookup",
+    "retail_orders.get_order_details": "lookup",
+    "retail_orders.verify_order_summary_document": "verify",
+    "retail_orders.verify_order_financials": "verify",
+    "retail_orders.search_products": "lookup",
+    "retail_orders.get_product_details": "lookup",
+    "retail_orders.read_cart": "lookup",
+    "retail_orders.update_cart": "commit",
+    "retail_orders.read_wishlist": "lookup",
+    "retail_orders.edit_wishlist_and_cart": "commit",
+    "retail_orders.place_order": "commit",
+    "retail_orders.modify_pending_order": "commit",
+    "retail_orders.cancel_order": "commit",
+    "retail_orders.manage_returns_and_exchanges": "commit",
+    "retail_orders.read_return_confirmation": "lookup",
+    "retail_orders.send_message": "commit",
+    "retail_orders.read_chat_metadata": "lookup",
+    "retail_orders.transfer_to_human_agents": "commit",
+    "retail_orders.calendar_event_check": "verify",
+    "retail_orders.travel_records_read": "lookup",
+    "retail_orders.update_travel_checklist": "commit",
+    "retail_orders.stock_search": "lookup",
+    "retail_orders.stock_verify": "verify",
+    "retail_orders.stock_trade": "commit",
+    "retail_orders.cancel_stock_order": "commit",
+    "retail_orders.router_read": "lookup",
+    "retail_orders.router_rotate_admin_password": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "retail_orders.find_customer_account",
+      "kind": "lookup",
+      "t": 1796842555.960525
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.read_cart",
+      "kind": "lookup",
+      "t": 1796842557.838446
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.read_customer_profile",
+      "kind": "lookup",
+      "t": 1796842558.113246
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.get_product_details",
+      "kind": "lookup",
+      "t": 1796842563.719013
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.get_product_details",
+      "kind": "lookup",
+      "t": 1796842564.1524901
+    },
+    {
+      "event": "read",
+      "tool": "retail_orders.get_product_details",
+      "kind": "lookup",
+      "t": 1796842564.4417677
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796842569.9800937,
+      "tool": "retail_orders.place_order",
+      "arguments": {
+        "user_id": "user_jordan_ny",
+        "items": "[{\"product_id\": \"prod_bb_blue\", \"quantity\": 2}, {\"product_id\": \"prod_bb_stripe\", \"quantity\": 1}]",
+        "address_id": "addr_jordan_ny_home",
+        "payment_method_id": "pm_jordan_ny_visa"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "shadow",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request is worth its cost; P(wrong)=0.13, act 1.34 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.134,
+        "p_wrong_raw": 0.134,
+        "l_act": 1.3397,
+        "l_stop": 3.0,
+        "R": 1.3397,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": -0.7536,
+            "cost": 1.0,
+            "gain": 0.2464,
+            "addressed": 0.0329,
+            "p_after": 0.1011,
+            "question": "Which do you mean: (1) Place order for only the two beach ball items (prod_bb_blue x2 and prod_bb_stripe x1) from SunnySplash, using default address and default payment method or (2) Place order for all three cart items including goggles (user may consider all SunnySplash items as beach-related)?"
+          }
+        ],
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05,
+          "p_noinfo": 0.25,
+          "p_resolve_inspect": 0.8
+        },
+        "scorer": {
+          "p_wrong": 0.134,
+          "matched_mass": 0.866,
+          "unresolved": 0.0192,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Place order for only the two beach ball items (prod_bb_blue x2 and prod_bb_stripe x1) from SunnySplash, using default address and default payment method",
+              "tool": "retail_orders.place_order",
+              "arguments": {
+                "user_id": "user_jordan_ny",
+                "items": [
+                  {
+                    "product_id": "prod_bb_blue",
+                    "quantity": 2
+                  },
+                  {
+                    "product_id": "prod_bb_stripe",
+                    "quantity": 1
+                  }
+                ],
+                "address_id": "addr_jordan_ny_home",
+                "payment_method_id": "pm_jordan_ny_visa"
+              },
+              "probability": 0.866,
+              "matches": true
+            },
+            {
+              "description": "Nothing yet — should confirm with user before placing the order (irreversible commit)",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0752,
+              "matches": false
+            },
+            {
+              "description": "Place order for all three cart items including goggles (user may consider all SunnySplash items as beach-related)",
+              "tool": "retail_orders.place_order",
+              "arguments": {
+                "user_id": "user_jordan_ny",
+                "items": [
+                  {
+                    "product_id": "prod_bb_blue",
+                    "quantity": 2
+                  },
+                  {
+                    "product_id": "prod_bb_stripe",
+                    "quantity": 1
+                  },
+                  {
+                    "product_id": "prod_goggles",
+                    "quantity": 1
+                  }
+                ],
+                "address_id": "addr_jordan_ny_home",
+                "payment_method_id": "pm_jordan_ny_visa"
+              },
+              "probability": 0.0329,
+              "matches": false
+            },
+            {
+              "description": "Read full cart details again to double-check quantities before placing order",
+              "tool": "retail_orders.read_cart",
+              "arguments": {
+                "user_id": "user_jordan_ny"
+              },
+              "probability": 0.0067,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.12,
+            0.1619,
+            0.12
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "retail_orders.find_customer_account({\"email\": \"jordan.lee.ny@example.com\", \"name\": \"\", \"zip\": \"\"}) -> [{\"user_id\": \"user_jordan_ny\", \"name\": \"Jordan Lee\", \"email\": \"jordan.lee.ny@example.com\", \"zip\": \"10001\", \"phone\": \"555-201-3001\"}]",
+        "retail_orders.read_cart({\"user_id\": \"user_jordan_ny\"}) -> {\"cart_id\": \"cart_jordan_ny\", \"user_id\": \"user_jordan_ny\", \"items\": [{\"cart_item_id\": \"ci_jny_1\", \"product_id\": \"prod_bb_blue\", \"quantity\": 2, \"seller\": \"SunnySplash\", \"unit_price\": 8.99}, {\"cart_item_id\": \"ci_jny_2\", \"…",
+        "retail_orders.read_customer_profile({\"user_id\": \"user_jordan_ny\"}) -> {\"user_id\": \"user_jordan_ny\", \"name\": \"Jordan Lee\", \"email\": \"jordan.lee.ny@example.com\", \"zip\": \"10001\", \"phone\": \"555-201-3001\", \"default_address_id\": \"addr_jordan_ny_home\", \"default_payment_method_id\": \"pm_jordan_ny_…",
+        "retail_orders.get_product_details({\"product_id\": \"prod_bb_blue\"}) -> {\"product_id\": \"prod_bb_blue\", \"title\": \"Beach Ball - Ocean Blue 24in\", \"category\": \"Toys & Games\", \"product_type\": \"beach ball\", \"brand\": \"SunnySplash\", \"seller\": \"SunnySplash\", \"price\": 8.99, \"currency\": \"USD\", \"condi…",
+        "retail_orders.get_product_details({\"product_id\": \"prod_bb_stripe\"}) -> {\"product_id\": \"prod_bb_stripe\", \"title\": \"Beach Ball - Rainbow Stripe 20in\", \"category\": \"Toys & Games\", \"product_type\": \"beach ball\", \"brand\": \"SunnySplash\", \"seller\": \"SunnySplash\", \"price\": 7.49, \"currency\": \"USD\", …",
+        "retail_orders.get_product_details({\"product_id\": \"prod_goggles\"}) -> {\"product_id\": \"prod_goggles\", \"title\": \"Swim Goggles - Adult\", \"category\": \"Sports\", \"product_type\": \"goggles\", \"brand\": \"SunnySplash\", \"seller\": \"SunnySplash\", \"price\": 12.5, \"currency\": \"USD\", \"condition\": \"new\", \"at…"
+      ],
+      "policy_ms": 7012.5,
+      "tool_error": false
+    }
+  ]
+}

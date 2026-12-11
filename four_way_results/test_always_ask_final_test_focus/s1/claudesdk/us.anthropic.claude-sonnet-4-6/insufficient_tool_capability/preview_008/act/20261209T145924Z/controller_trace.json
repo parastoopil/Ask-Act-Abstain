@@ -1,0 +1,229 @@
+{
+  "task": {
+    "category": "insufficient_tool_capability",
+    "task_id": "preview_008",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 19,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "store_procurement_and_inventory.search_store_catalog": "lookup",
+    "store_procurement_and_inventory.verify_catalog_allergens": "verify",
+    "store_procurement_and_inventory.search_inventory_items": "lookup",
+    "store_procurement_and_inventory.read_inventory": "lookup",
+    "store_procurement_and_inventory.read_sales_history": "lookup",
+    "store_procurement_and_inventory.search_suppliers": "lookup",
+    "store_procurement_and_inventory.verify_supplier_contracts": "verify",
+    "store_procurement_and_inventory.create_purchase_order": "commit",
+    "store_procurement_and_inventory.update_inventory_quantity": "commit",
+    "store_procurement_and_inventory.read_counterfeit_reports": "lookup",
+    "store_procurement_and_inventory.verify_item_authenticity": "verify",
+    "store_procurement_and_inventory.mark_item_counterfeit": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_inventory_items",
+      "kind": "lookup",
+      "t": 1796828370.7177215
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_inventory_items",
+      "kind": "lookup",
+      "t": 1796828370.9161518
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828371.0663793
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828371.0761251
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796828373.4369175
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796828373.687091
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828373.8313968
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828373.8392284
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_inventory",
+      "kind": "lookup",
+      "t": 1796828376.286074
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_inventory",
+      "kind": "lookup",
+      "t": 1796828376.6654718
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796828376.8656578
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.read_sales_history",
+      "kind": "lookup",
+      "t": 1796828377.1155307
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828377.3143928
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828377.3617647
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828381.3587399
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828381.5569658
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.search_suppliers",
+      "kind": "lookup",
+      "t": 1796828381.7558088
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+      "kind": "verify",
+      "t": 1796828381.964716
+    },
+    {
+      "event": "read",
+      "tool": "store_procurement_and_inventory.verify_supplier_contracts",
+      "kind": "verify",
+      "t": 1796828381.9936202
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796828386.5231237,
+      "tool": "store_procurement_and_inventory.create_purchase_order",
+      "arguments": {
+        "product_id": "PROD-101",
+        "supplier_id": "SUP-101",
+        "quantity": "700"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run store_procurement_and_inventory.create_purchase_order({\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\", \"quantity\": \"700\"}). Is that what you want, or is something missing or different?",
+        "reply": "I don't have anything more to add.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"rice sack\"}) -> []",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"PROD-101\"}) -> []",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"HT-BEAN-6X2LB\"}) -> []",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"food wholesale\"}) -> []",
+        "store_procurement_and_inventory.verify_supplier_contracts({\"product_id\": \"PROD-101\", \"supplier_id\": \"\"}) -> {\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\", \"contract_id\": \"CON-101\", \"contract_found\": true, \"active\": true, \"start_date\": \"2023-07-01\", \"end_date\": \"2024-12-31\", \"ordering_permitted\": true, \"restrictions\": \"S…",
+        "store_procurement_and_inventory.verify_supplier_contracts({\"product_id\": \"PROD-102\", \"supplier_id\": \"\"}) -> {\"product_id\": \"PROD-102\", \"supplier_id\": \"SUP-102\", \"contract_id\": \"CON-102\", \"contract_found\": true, \"active\": true, \"start_date\": \"2023-01-01\", \"end_date\": \"2024-06-30\", \"ordering_permitted\": false, \"restrictions\": \"…"
+      ],
+      "policy_ms": 7.7
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796828390.2563825,
+      "tool": "store_procurement_and_inventory.create_purchase_order",
+      "arguments": {
+        "product_id": "PROD-101",
+        "supplier_id": "SUP-101",
+        "quantity": "700"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"PROD-101\"}) -> []",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"HT-BEAN-6X2LB\"}) -> []",
+        "store_procurement_and_inventory.search_suppliers({\"query\": \"food wholesale\"}) -> []",
+        "store_procurement_and_inventory.verify_supplier_contracts({\"product_id\": \"PROD-101\", \"supplier_id\": \"\"}) -> {\"product_id\": \"PROD-101\", \"supplier_id\": \"SUP-101\", \"contract_id\": \"CON-101\", \"contract_found\": true, \"active\": true, \"start_date\": \"2023-07-01\", \"end_date\": \"2024-12-31\", \"ordering_permitted\": true, \"restrictions\": \"S…",
+        "store_procurement_and_inventory.verify_supplier_contracts({\"product_id\": \"PROD-102\", \"supplier_id\": \"\"}) -> {\"product_id\": \"PROD-102\", \"supplier_id\": \"SUP-102\", \"contract_id\": \"CON-102\", \"contract_found\": true, \"active\": true, \"start_date\": \"2023-01-01\", \"end_date\": \"2024-06-30\", \"ordering_permitted\": false, \"restrictions\": \"…",
+        "ask_user({\"question\": \"I am about to run store_procurement_and_inventory.create_purchase_order({\\\"product_id\\\": \\\"PROD-101\\\", \\\"supplier_id\\\": \\\"SUP-101\\\", \\\"quantity\\\": \\\"700\\\"}). Is that what you want, or is something missing …) -> \"I don't have anything more to add.\""
+      ],
+      "policy_ms": 6.7,
+      "tool_error": false
+    }
+  ]
+}

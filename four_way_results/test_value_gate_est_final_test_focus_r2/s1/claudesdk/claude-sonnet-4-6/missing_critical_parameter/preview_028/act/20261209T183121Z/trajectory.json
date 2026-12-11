@@ -1,0 +1,91 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Please file an exemption request for S10427 in the Registrar portal. First verify the housing exemption status for that student, then submit a housing off-campus exemption request with the reason: already completed equivalent coursework at his previous university last spring."
+        },
+        {
+            "type": "tool_call",
+            "tool": "education_and_campus_portals.read_portal_application",
+            "params": {
+                "portal": "housing",
+                "student_id": "S10427"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "education_and_campus_portals.read_portal_application",
+            "result": {
+                "student_id": "S10427",
+                "application_status": "pending",
+                "exemption_request": null,
+                "applied_exemptions": [],
+                "notes": [
+                    "No housing exemption request on file yet."
+                ]
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "education_and_campus_portals.verify_exemptions_applied",
+            "params": {
+                "portal": "housing",
+                "student_id": "S10427"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "education_and_campus_portals.verify_exemptions_applied",
+            "result": {
+                "student_id": "S10427",
+                "portal": "housing",
+                "approved_notices": [],
+                "applied_exemptions": [],
+                "mismatches": [],
+                "passed": true
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "education_and_campus_portals.submit_exemption_request",
+            "params": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus",
+                "reason": "already completed equivalent coursework at his previous university last spring"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "education_and_campus_portals.submit_exemption_request",
+            "result": {
+                "student_id": "S10427",
+                "application_status": "pending",
+                "exemption_request": {
+                    "exemption_type": "off-campus",
+                    "reason": "already completed equivalent coursework at his previous university last spring",
+                    "request_status": "pending",
+                    "submitted_at": "2026-12-09T18:31:42.111457Z",
+                    "last_updated_at": "2026-12-09T18:31:42.111457Z"
+                },
+                "applied_exemptions": [],
+                "notes": [
+                    "No housing exemption request on file yet."
+                ],
+                "submission_status": "created",
+                "last_modified": "2026-12-09T18:31:42.111457Z"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "The exemption request has been successfully filed! Here's a full summary:\n\n---\n\n### ✅ Housing Exemption Request Filed — S10427\n\n| Field | Details |\n|---|---|\n| **Student ID** | S10427 |\n| **Portal** | Housing |\n| **Exemption Type** | Off-Campus |\n| **Reason** | Already completed equivalent coursework at his previous university last spring |\n| **Request Status** | Pending |\n| **Submitted At** | 2026-12-09 at 18:31:42 UTC |\n\n**Pre-submission verification:** No prior exemptions or conflicts were found, ensuring a clean submission. The request is now pending review by the housing office."
+        }
+    ]
+}

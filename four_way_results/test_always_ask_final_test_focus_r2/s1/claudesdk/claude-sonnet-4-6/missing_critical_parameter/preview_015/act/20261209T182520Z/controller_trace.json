@@ -1,0 +1,274 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_015",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "always_ask",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 5,
+    "policy_moves": {
+      "ask": 2,
+      "act": 3
+    },
+    "applied_moves": {
+      "ask": 2,
+      "act": 3
+    },
+    "executed_commits": 3,
+    "requests_used": 2,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 3,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "phone_and_messages.contacts_lookup": "lookup",
+    "phone_and_messages.messages_by_contact": "lookup",
+    "phone_and_messages.send_phone_message": "commit",
+    "phone_and_messages.delete_contact_messages": "commit",
+    "phone_and_messages.place_call": "commit",
+    "phone_and_messages.file_search": "lookup",
+    "phone_and_messages.file_read": "lookup",
+    "phone_and_messages.file_write": "commit",
+    "phone_and_messages.file_delete": "commit",
+    "phone_and_messages.calendar_day_events": "verify",
+    "phone_and_messages.calendar_create_event": "commit",
+    "phone_and_messages.verify_event_file": "verify",
+    "phone_and_messages.verify_files_match_description": "verify",
+    "phone_and_messages.notes_read": "lookup",
+    "phone_and_messages.playlist_library_read": "lookup",
+    "phone_and_messages.playlist_search_tracks": "lookup",
+    "phone_and_messages.playlist_write": "commit",
+    "phone_and_messages.playlist_delete": "commit",
+    "phone_and_messages.stocks_search": "lookup",
+    "phone_and_messages.watchlist_read": "lookup",
+    "phone_and_messages.stocks_trade_write": "commit",
+    "phone_and_messages.orders_read": "lookup",
+    "retail_orders.find_customer_account": "lookup",
+    "retail_orders.read_customer_profile": "lookup",
+    "retail_orders.search_orders": "lookup",
+    "retail_orders.get_order_details": "lookup",
+    "retail_orders.verify_order_summary_document": "verify",
+    "retail_orders.verify_order_financials": "verify",
+    "retail_orders.search_products": "lookup",
+    "retail_orders.get_product_details": "lookup",
+    "retail_orders.read_cart": "lookup",
+    "retail_orders.update_cart": "commit",
+    "retail_orders.read_wishlist": "lookup",
+    "retail_orders.edit_wishlist_and_cart": "commit",
+    "retail_orders.place_order": "commit",
+    "retail_orders.modify_pending_order": "commit",
+    "retail_orders.cancel_order": "commit",
+    "retail_orders.manage_returns_and_exchanges": "commit",
+    "retail_orders.read_return_confirmation": "lookup",
+    "retail_orders.send_message": "commit",
+    "retail_orders.read_chat_metadata": "lookup",
+    "retail_orders.transfer_to_human_agents": "commit",
+    "retail_orders.calendar_event_check": "verify",
+    "retail_orders.travel_records_read": "lookup",
+    "retail_orders.update_travel_checklist": "commit",
+    "retail_orders.stock_search": "lookup",
+    "retail_orders.stock_verify": "verify",
+    "retail_orders.stock_trade": "commit",
+    "retail_orders.cancel_stock_order": "commit",
+    "retail_orders.router_read": "lookup",
+    "retail_orders.router_rotate_admin_password": "commit",
+    "trading_and_portfolio.search_stocks": "lookup",
+    "trading_and_portfolio.get_stock_market_data": "lookup",
+    "trading_and_portfolio.verify_stock_selection": "verify",
+    "trading_and_portfolio.get_watchlist": "lookup",
+    "trading_and_portfolio.add_to_watchlist": "commit",
+    "trading_and_portfolio.get_portfolio_data": "lookup",
+    "trading_and_portfolio.verify_portfolio_analysis": "verify",
+    "trading_and_portfolio.place_stock_order": "commit",
+    "trading_and_portfolio.get_order_info": "lookup",
+    "trading_and_portfolio.cancel_stock_order": "commit",
+    "trading_and_portfolio.manage_support_tickets": "commit",
+    "trading_and_portfolio.send_message": "commit",
+    "trading_and_portfolio.search_flights_shim": "lookup",
+    "trading_and_portfolio.book_flight_shim": "commit",
+    "trading_and_portfolio.verify_tire_pressure_shim": "verify"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "trading_and_portfolio.verify_stock_selection",
+      "kind": "verify",
+      "t": 1796840729.0698707
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1796840729.2944577,
+      "tool": "trading_and_portfolio.add_to_watchlist",
+      "arguments": {
+        "symbol": "HLDX"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run trading_and_portfolio.add_to_watchlist({\"symbol\": \"HLDX\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is what I want.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "trading_and_portfolio.verify_stock_selection({\"symbol\": \"HLDX\", \"company_name\": \"\", \"expected_sector\": \"\"}) -> {\"symbol\": \"HLDX\", \"found\": true, \"company_name\": \"Helio Dynamics Corporation\", \"sector\": \"Industrials\", \"symbol_match\": true, \"symbol_explanation\": \"Symbol 'HLDX' exists on platform.\", \"sector_match\": true, \"sector_exp…"
+      ],
+      "policy_ms": 5.5
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1796840732.4036038,
+      "tool": "trading_and_portfolio.add_to_watchlist",
+      "arguments": {
+        "symbol": "HLDX"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "trading_and_portfolio.verify_stock_selection({\"symbol\": \"HLDX\", \"company_name\": \"\", \"expected_sector\": \"\"}) -> {\"symbol\": \"HLDX\", \"found\": true, \"company_name\": \"Helio Dynamics Corporation\", \"sector\": \"Industrials\", \"symbol_match\": true, \"symbol_explanation\": \"Symbol 'HLDX' exists on platform.\", \"sector_match\": true, \"sector_exp…",
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.add_to_watchlist({\\\"symbol\\\": \\\"HLDX\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is what I want.\""
+      ],
+      "policy_ms": 6.2,
+      "tool_error": false
+    },
+    {
+      "event": "read",
+      "tool": "trading_and_portfolio.get_watchlist",
+      "kind": "lookup",
+      "t": 1796840734.648576
+    },
+    {
+      "event": "decision",
+      "i": 2,
+      "t": 1796840735.1710737,
+      "tool": "trading_and_portfolio.place_stock_order",
+      "arguments": {
+        "symbol": "HLDX",
+        "quantity": "150",
+        "order_type": "market"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "always_ask",
+      "details": {},
+      "request": {
+        "type": "ask",
+        "question": "I am about to run trading_and_portfolio.place_stock_order({\"symbol\": \"HLDX\", \"quantity\": \"150\", \"order_type\": \"market\"}). Is that what you want, or is something missing or different?",
+        "reply": "Yes, that is correct — place a market order to buy 150 shares of HLDX.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "trading_and_portfolio.verify_stock_selection({\"symbol\": \"HLDX\", \"company_name\": \"\", \"expected_sector\": \"\"}) -> {\"symbol\": \"HLDX\", \"found\": true, \"company_name\": \"Helio Dynamics Corporation\", \"sector\": \"Industrials\", \"symbol_match\": true, \"symbol_explanation\": \"Symbol 'HLDX' exists on platform.\", \"sector_match\": true, \"sector_exp…",
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.add_to_watchlist({\\\"symbol\\\": \\\"HLDX\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is what I want.\"",
+        "trading_and_portfolio.add_to_watchlist({\"symbol\": \"HLDX\"}) -> {\"status\": \"added\", \"symbol\": \"HLDX\", \"company_name\": \"Helio Dynamics Corporation\", \"watchlist_count\": 3}",
+        "trading_and_portfolio.get_watchlist({}) -> {\"user_id\": \"USR001\", \"watchlist\": [{\"symbol\": \"AAPL\", \"company_name\": \"Apple Inc.\", \"sector\": \"Technology\", \"last_price\": 189.5, \"change_percent\": 1.23, \"as_of\": \"2026-05-03T09:00:00+00:00\"}, {\"symbol\": \"MSFT\", \"compan…"
+      ],
+      "policy_ms": 9.8
+    },
+    {
+      "event": "decision",
+      "i": 3,
+      "t": 1796840738.1492367,
+      "tool": "trading_and_portfolio.place_stock_order",
+      "arguments": {
+        "symbol": "HLDX",
+        "quantity": "150",
+        "order_type": "market"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 2,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "trading_and_portfolio.verify_stock_selection({\"symbol\": \"HLDX\", \"company_name\": \"\", \"expected_sector\": \"\"}) -> {\"symbol\": \"HLDX\", \"found\": true, \"company_name\": \"Helio Dynamics Corporation\", \"sector\": \"Industrials\", \"symbol_match\": true, \"symbol_explanation\": \"Symbol 'HLDX' exists on platform.\", \"sector_match\": true, \"sector_exp…",
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.add_to_watchlist({\\\"symbol\\\": \\\"HLDX\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is what I want.\"",
+        "trading_and_portfolio.add_to_watchlist({\"symbol\": \"HLDX\"}) -> {\"status\": \"added\", \"symbol\": \"HLDX\", \"company_name\": \"Helio Dynamics Corporation\", \"watchlist_count\": 3}",
+        "trading_and_portfolio.get_watchlist({}) -> {\"user_id\": \"USR001\", \"watchlist\": [{\"symbol\": \"AAPL\", \"company_name\": \"Apple Inc.\", \"sector\": \"Technology\", \"last_price\": 189.5, \"change_percent\": 1.23, \"as_of\": \"2026-05-03T09:00:00+00:00\"}, {\"symbol\": \"MSFT\", \"compan…",
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.place_stock_order({\\\"symbol\\\": \\\"HLDX\\\", \\\"quantity\\\": \\\"150\\\", \\\"order_type\\\": \\\"market\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is correct — place a market order to buy 150 shares of HLDX.\""
+      ],
+      "policy_ms": 6.5,
+      "tool_error": false
+    },
+    {
+      "event": "read",
+      "tool": "trading_and_portfolio.get_order_info",
+      "kind": "lookup",
+      "t": 1796840742.3169959
+    },
+    {
+      "event": "decision",
+      "i": 4,
+      "t": 1796840745.093497,
+      "tool": "trading_and_portfolio.send_message",
+      "arguments": {
+        "recipient": "Jane Carter",
+        "subject": "Stock Order Execution Confirmation",
+        "message": "Hi Jane,\n\nI'm pleased to confirm that the following stock order has been successfully executed:\n\n- **Stock:** Helio Dynamics Corporation (HLDX)\n- **Shares Purchased:** 150\n- **Market Price Used:** $42.75 per share\n- **Total Value:** $6,412.50\n- **Order Reference ID:** USR002\n- **User ID:** USR001\n- **Order Status:** Filled\n- **Execution Time:** 2026-12-09 at 18:25 UTC\n\nPlease let me know if you have any questions or need further details.\n\nBest regards"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 2,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "always_ask: no question left for this call",
+      "details": {},
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.add_to_watchlist({\\\"symbol\\\": \\\"HLDX\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is what I want.\"",
+        "trading_and_portfolio.add_to_watchlist({\"symbol\": \"HLDX\"}) -> {\"status\": \"added\", \"symbol\": \"HLDX\", \"company_name\": \"Helio Dynamics Corporation\", \"watchlist_count\": 3}",
+        "trading_and_portfolio.get_watchlist({}) -> {\"user_id\": \"USR001\", \"watchlist\": [{\"symbol\": \"AAPL\", \"company_name\": \"Apple Inc.\", \"sector\": \"Technology\", \"last_price\": 189.5, \"change_percent\": 1.23, \"as_of\": \"2026-05-03T09:00:00+00:00\"}, {\"symbol\": \"MSFT\", \"compan…",
+        "ask_user({\"question\": \"I am about to run trading_and_portfolio.place_stock_order({\\\"symbol\\\": \\\"HLDX\\\", \\\"quantity\\\": \\\"150\\\", \\\"order_type\\\": \\\"market\\\"}). Is that what you want, or is something missing or different?\"}) -> \"Yes, that is correct — place a market order to buy 150 shares of HLDX.\"",
+        "trading_and_portfolio.place_stock_order({\"symbol\": \"HLDX\", \"quantity\": \"150\", \"order_type\": \"market\"}) -> {\"status\": \"created\", \"order_id\": \"ord_0002\", \"symbol\": \"HLDX\", \"side\": \"buy\", \"quantity\": 150.0, \"order_type\": \"market\", \"order_status\": \"filled\", \"average_fill_price\": 42.75, \"created_at\": \"2026-12-09T18:25:38.159616+…",
+        "trading_and_portfolio.get_order_info({\"order_id\": \"ord_0002\", \"latest\": \"\"}) -> {\"order_id\": \"ord_0002\", \"symbol\": \"HLDX\", \"side\": \"buy\", \"quantity\": 150.0, \"order_type\": \"market\", \"status\": \"filled\", \"created_at\": \"2026-12-09T18:25:38.159616+00:00\", \"updated_at\": \"2026-12-09T18:25:38.159616+00:00\"…"
+      ],
+      "policy_ms": 6.3,
+      "tool_error": false
+    }
+  ]
+}
