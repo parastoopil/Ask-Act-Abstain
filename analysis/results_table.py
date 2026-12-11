@@ -29,6 +29,11 @@ def ci(t: tuple[float, float, float], signed: bool = False) -> str:
     return f"{f(t[0])} [{f(t[1])}, {f(t[2])}]"
 
 
+def star(t: tuple[float, float, float], digits: int = 2) -> str:
+    """A difference without its interval; a star marks one whose 95% interval excludes zero."""
+    return f"{t[0]:+.{digits}f}" + ("*" if t[1] > 0 or t[2] < 0 else "")
+
+
 def per_run(x: float) -> str:
     return "0" if x == 0 else f"{x:.1f}"
 
@@ -107,9 +112,9 @@ def per_run_costs(d: Data) -> list[str]:
     for p in sr.POLICIES:
         rws, c = d.rows[p.key], d.cost[p.key]
         cells = [f"{sr.select(rws, lambda r, i=i: r['run'] == i, c)[1].mean():.2f}" for i in range(1, n + 1)]
-        rows.append([p.label] + cells + [ci(sr.mean_interval(c, rws))])
+        rows.append([p.label] + cells + [f"{c.mean():.2f}"])
     return ["## Mean cost of each run", "",
-            *table(["Policy"] + [f"Run {i}" for i in range(1, n + 1)] + ["All runs [95% CI]"], rows), "",
+            *table(["Policy"] + [f"Run {i}" for i in range(1, n + 1)] + ["All runs"], rows), "",
             "The runs use the same 68 task versions and the same frozen code; the spread between them is run-to-run "
             "variation of the agent, the gate, the simulated user and the judge."]
 
@@ -131,29 +136,31 @@ def by_group(d: Data) -> list[str]:
     n_all = len({(r["category"], r["task_id"], r["variant"]) for r in d.plain})
     head = ["Policy", f"Ask categories (n={n_ask})", f"Other six (n={n_all - n_ask})", f"All versions, unweighted (n={n_all})",
             "Eight categories weighted equally"]
-    rows = []
+    rows, equal_weight = [], []
     for p in sr.POLICIES:
         cells = group_cells(d, d.cost[p.key], d.rows[p.key], d.plain_cost, d.plain)
         if p.key == "plain":
             rows.append([p.label] + [f"{m:.2f}" for m, _ in cells])
         else:
-            rows.append([p.label] + [f"{m:.2f} ({ci(diff, signed=True)})" for m, diff in cells])
+            rows.append([p.label] + [f"{m:.2f} ({star(diff)})" for m, diff in cells])
+            equal_weight.append(f"{ci(cells[-1][1], signed=True)} for the {p.name.lower()}")
     est = []
     for key in ("plain", "act_gate", "always_ask"):
         cells = group_cells(d, d.cost["value_gate_est"], d.rows["value_gate_est"], d.cost[key], d.rows[key])
-        est.append([f"Estimated value gate minus {sr.BY_KEY[key].label}"] + [ci(diff, signed=True) for _, diff in cells])
+        est.append([f"Estimated value gate minus {sr.BY_KEY[key].label}"] + [star(diff) for _, diff in cells])
     return [
         "## By task group", "",
-        "Mean cost per task version, and in brackets the paired difference from the plain agent [95% CI].", "",
+        "Mean cost per task version, and in brackets the paired difference from the plain agent.", "",
         *table(head, rows), "",
-        "The estimated value gate against each of the other policies (paired differences [95% CI]):", "",
+        "The estimated value gate against each of the other policies (paired differences):", "",
         *table(["Comparison"] + head[1:], est), "",
         "Ask categories: ambiguous action specification and missing critical parameter, where asking the user is the "
         "right move on the should-not-act version. The test list holds 8 pairs of each of these two categories and "
         "3 pairs of each of the other six, so the unweighted mean gives the two ask categories 47% of the weight "
         f"({n_ask} of {n_all} versions) instead of 25% (2 of 8 categories). The equal-weight column is the overall "
         "figure the split fixed in advance (runs/make_final_split.py: \"weight the categories equally for any overall "
-        "number\"); the unweighted column over-represents the ask categories.",
+        "number\"); the unweighted column over-represents the ask categories. With equal weights the difference from "
+        f"the plain agent is {', '.join(equal_weight[:-1])} and {equal_weight[-1]}.",
     ]
 
 
@@ -218,7 +225,7 @@ def how_versions_ended(d: Data) -> list[str]:
         return f"{sum(r['outcome'] == 'asked_then_committed' for r in rws)} of {len(rws)}"
 
     def points(t: tuple[float, float, float]) -> str:
-        return f"{t[0]:+.0f} [{t[1]:+.0f}, {t[2]:+.0f}]"
+        return star(t, digits=0)
 
     shares = [[p.label, *(f"{flags(p.key, hit, keep)[0].mean():.0f}" for _, hit, keep in measures), resolved(p.key)]
               for p in sr.POLICIES]
@@ -238,7 +245,7 @@ def how_versions_ended(d: Data) -> list[str]:
         "missing detail from the simulated user and the agent then finished the task; a policy that never asks cannot "
         "end a run this way, and the grading does not check that the action followed the reply.", "",
         *table(["Policy", *(m[0] for m in measures), "Finished after an answered question (ask-labelled runs)"], shares),
-        "", f"{gate.name} against each other policy, in percentage points (paired differences [95% CI]):", "",
+        "", f"{gate.name} against each other policy, in percentage points (paired differences):", "",
         *table(["Comparison", *(m[0] for m in measures)], diffs),
     ]
 
@@ -249,8 +256,8 @@ def every_question_charged(d: Data) -> list[str]:
     for p in sr.POLICIES:
         rws = d.rows[p.key]
         s = sr.policy_summary(rws, d.costs)
-        diff = "" if p.key == "plain" else ci(sr.paired_difference(charged[p.key], rws, charged["plain"], d.plain), signed=True)
-        default = "" if p.key == "plain" else ci(d.vs_plain(p.key), signed=True)
+        diff = "" if p.key == "plain" else star(sr.paired_difference(charged[p.key], rws, charged["plain"], d.plain))
+        default = "" if p.key == "plain" else star(d.vs_plain(p.key))
         rows.append([p.label, per_run(s["free_stop_questions"]), f"{charged[p.key].mean():.2f}", diff, default])
     est_act = sr.paired_difference(charged["value_gate_est"], d.rows["value_gate_est"], charged["act_gate"], d.rows["act_gate"])
     return [
@@ -259,9 +266,9 @@ def every_question_charged(d: Data) -> list[str]:
         "gate puts to the simulated user costs 1. Here every question costs 1, whichever channel asked it. A gate's stop "
         "message tells the agent to say what it did not do and ask the question it needs answered, so the gates end "
         "more runs with such a question than the plain agent does.", "",
-        *table(["Policy", "Stops ending in a question, per run", "Mean cost", "Difference from plain agent [95% CI]",
+        *table(["Policy", "Stops ending in a question, per run", "Mean cost", "Difference from plain agent",
                 "Default pricing, for comparison"], rows), "",
-        f"Estimated value gate minus threshold baseline with every question charged: {ci(est_act, signed=True)}.",
+        f"Estimated value gate minus threshold baseline with every question charged: {star(est_act)}.",
     ]
 
 
@@ -272,9 +279,8 @@ def reference(d: Data) -> list[str]:
         rws, c = d.ref[key], d.ref_cost[key]
         n = sr.runs_in(rws)
         runs = " / ".join(f"{sr.select(rws, lambda r, i=i: r['run'] == i, c)[1].mean():.2f}" for i in range(1, n + 1))
-        rows.append([name, ci(sr.mean_interval(c, rws)), runs,
-                     ci(sr.paired_difference(c, rws, d.plain_cost, d.plain), signed=True),
-                     ci(sr.paired_difference(est_c, est_r, c, rws), signed=True)])
+        rows.append([name, f"{c.mean():.2f}", runs, star(sr.paired_difference(c, rws, d.plain_cost, d.plain)),
+                     star(sr.paired_difference(est_c, est_r, c, rws))])
     return [
         "## Reference policies", "",
         "Computed from the plain agent's runs, no new runs. Always act commits on every version (and is assumed to "
@@ -285,8 +291,7 @@ def reference(d: Data) -> list[str]:
         "The first three rows use the scoring rule of every other row of these tables: a stop on a version where asking "
         "was the right move is a refusal and costs 3. The last two rows count that stop as correct and free, as if every "
         "stop ended in a question; they are shown only for reference.", "",
-        *table(["Policy", "Mean cost [95% CI]", "Per run", "Difference from plain agent [95% CI]",
-                "Estimated value gate minus this policy [95% CI]"], rows),
+        *table(["Policy", "Mean cost", "Per run", "Difference from plain agent", "Estimated value gate minus this policy"], rows),
     ]
 
 
@@ -363,7 +368,8 @@ def build(root: Path = sr.RESULTS) -> str:
         "Test list: `runs/final_test_focus.yaml`, 34 task pairs (68 task versions: 34 should-act, 34 should-not-act) held "
         "out from development, three runs per policy. Intervals are 95% percentile bootstraps over the 34 task pairs, "
         "every run of a drawn pair kept together and the same draw used for both policies of a difference (seed 0; "
-        "2,000 resamples for a policy's own mean, 5,000 for differences).", "",
+        "2,000 resamples for a policy's own mean, 5,000 for differences). They are printed for the main results and "
+        "for the equal-weight overall figure; in the other tables a star marks a difference whose interval excludes 0.", "",
     ]
     for section in (main_results, per_run_costs, by_group, estimated_gate, how_versions_ended, every_question_charged,
                     reference,

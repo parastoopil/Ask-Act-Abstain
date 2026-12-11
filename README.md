@@ -66,7 +66,7 @@ The benchmark's task pairs make this measurable: in each pair one version of a t
 
 ## Results
 
-34 held-out task pairs (68 task versions), three runs per policy. Lower cost is better. A star marks a difference from the plain agent that the test establishes (its 95% interval excludes zero). Every number here, with its interval, is in [RESULTS.md](RESULTS.md), which `python analysis/results_table.py` rebuilds from the saved runs.
+34 held-out task pairs (68 task versions), three runs per policy. Lower cost is better. A star marks a difference from the plain agent that the test establishes (its 95% interval excludes zero). The numbers come from [RESULTS.md](RESULTS.md), which `python analysis/results_table.py` rebuilds from the saved runs; it also gives the intervals of the main results.
 
 | Policy | Completed (%) | Correct stop (%) | Wrong actions | Needless stops | Questions | Look-ups | Mean cost | Difference from plain agent |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -123,7 +123,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -c constraints.txt   # a few seconds: numpy, PyYAML, pytest
 
 python analysis/results_table.py      # prints RESULTS.md, rebuilt from the saved runs (--write rewrites the file)
-python -m pytest                      # 16 passed, 10 skipped: the skipped tests need the harness
+python -m pytest                      # 17 passed, 10 skipped: the skipped tests need the harness
 ```
 
 Further analyses of the saved runs, about a second each:
@@ -140,7 +140,7 @@ python dev_evidence/check_rates.py                 # the development counts behi
 ```bash
 git submodule update --init --recursive                      # the harness at test-freeze, with the benchmark fork inside it
 pip install -r requirements-harness.txt -c constraints.txt   # about a minute
-python -m pytest                                             # 45 passed
+python -m pytest                                             # 46 passed
 
 python third_party/gate_harness/runs/show_trace.py four_way_results/test_value_gate_est_final_test_focus/s1/claudesdk/*/ambiguous_action_specification/preview_014/abstain/*
 ```

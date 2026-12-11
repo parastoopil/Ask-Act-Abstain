@@ -46,12 +46,24 @@ def test_the_main_table_reproduces_the_headline_numbers(built):
 
 
 def test_headline_group_and_reference_numbers(built):
-    for text in ("| 1.44 (-1.32 [-2.32, -0.40]) | 1.31 (+0.04 [-0.55, +0.53]) |", "1.34 (-0.30 [-0.74, +0.10])",
-                 "1.45 (-0.20 [-0.64, +0.22])", "| 2.08 [1.48, 2.68] | 1.99 / 2.24 / 2.03 | +0.11 [-0.42, +0.59] |",
-                 "| 1.50 [1.50, 1.50] | 1.50 | -0.47 [-1.24, +0.25] |", "| -0.40 [-0.96, +0.11] |",
-                 "+0.07 [-0.24, +0.33]", "35 questions, 26 of them on should-not-act versions, 24 answered",
+    for text in ("| 1.44 (-1.32*) | 1.31 (+0.04) | 1.37 (-0.60*) | 1.34 (-0.30) |",
+                 "| 1.43 (-1.33*) | 1.45 (+0.18) | 1.44 (-0.53) | 1.45 (-0.20) |",
+                 "-0.30 [-0.74, +0.10] for the threshold baseline, -0.20 [-0.64, +0.22] for the estimated value gate",
+                 "| Confidence threshold (computed) | 2.08 | 1.99 / 2.24 / 2.03 | +0.11 | -0.64* |",
+                 "| Always abstain, a refusal (computed) | 2.21 | 2.21 | +0.24 | -0.76* |",
+                 "| 1.50 | 1.50 | -0.47 | -0.06 |", "| 30.3 | 1.81 | -0.40 | -0.60* |",
+                 "| Estimated value gate minus Threshold baseline (act_gate) | -0.01 | +0.15 | +0.07 | +0.11 |",
+                 "| Estimated value gate minus Plain agent (plain) | -22* | +24* | -25* |",
+                 "35 questions, 26 of them on should-not-act versions, 24 answered",
                  "40 look-ups, 14 of which failed", "34 of the 75 requests"):
         assert text in built, text
+
+
+def test_a_star_marks_only_a_difference_whose_interval_excludes_zero():
+    assert results_table.star((-0.60, -1.21, -0.06)) == "-0.60*"
+    assert results_table.star((+0.54, +0.30, +0.80)) == "+0.54*"
+    assert results_table.star((-0.53, -1.18, +0.06)) == "-0.53"
+    assert results_table.star((-8.3, -22.9, 0.0), digits=0) == "-8"  # an interval that ends at zero does not exclude it
 
 
 def test_there_are_816_graded_task_runs(built):
