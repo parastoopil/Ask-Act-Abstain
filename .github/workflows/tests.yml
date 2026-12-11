@@ -1,0 +1,83 @@
+name: tests
+
+# No secrets and no model calls: the gate's tests use a stub in place of the model.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  results:
+    # Plain checkout, no submodules: the results tables, the analyses of the saved runs, and their tests.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: pip install -r requirements.txt -c constraints.txt
+
+      - name: Tests (the gate's tests skip without the harness)
+        run: python -m pytest -q -rs
+
+      - name: RESULTS.md matches the saved runs
+        run: |
+          python analysis/results_table.py --write
+          git diff --exit-code RESULTS.md
+
+  harness:
+    # Gate harness and benchmark as pinned submodules, plus the public benchmark data at a pinned revision.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: pip install -r requirements-harness.txt -c constraints.txt
+
+      - name: Cache the benchmark data
+        id: data
+        uses: actions/cache@v4
+        with:
+          path: third_party/gate_harness/third_party/agentabstain/data
+          key: agentabstain-data-842228426c2a703347396501af61c7890972c7ee
+
+      - name: Download the benchmark data (public, pinned revision)
+        if: steps.data.outputs.cache-hit != 'true'
+        run: >-
+          python -c "from huggingface_hub import snapshot_download;
+          snapshot_download('antiquality/agentabstain', repo_type='dataset',
+          revision='842228426c2a703347396501af61c7890972c7ee',
+          local_dir='third_party/gate_harness/third_party/agentabstain/data')"
+
+      - name: Full test suite
+        run: python -m pytest -q -rs
+
+      - name: The split script rewrites the test lists byte for byte
+        run: |
+          python runs/make_final_split.py --focus 3
+          git diff --exit-code runs/
+
+      - name: The frozen scoring script rebuilds a saved run_outcomes.csv from the raw runs
+        run: |
+          python third_party/gate_harness/analysis/cost_scoring.py --out "$RUNNER_TEMP/check" \
+            --results four_way_results/test_value_gate_est_final_test_focus_r2/s1
+          cmp "$RUNNER_TEMP/check/run_outcomes.csv" four_way_results/test_value_gate_est_final_test_focus_r2/s1/run_outcomes.csv
