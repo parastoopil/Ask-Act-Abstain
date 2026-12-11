@@ -2,7 +2,7 @@
 
 Before a tool-using LLM agent makes a state-changing call, my gate decides whether to let it run, ask the user one question, make one read-only look-up, or stop it, by pricing each option. I evaluated it on held-out task pairs from the [AgentAbstain](https://github.com/AntiQuality/agentabstain) benchmark against the plain agent and two simple baselines, three runs each.
 
-**Result in brief.** My gate cuts wrong actions from 10.7 to 3.3 per run and puts most of its questions on tasks that should not be acted on. On cost, though, it cannot be told apart from the plain agent, and it is no cheaper than a baseline that only acts or stops. The cost hides what the gate buys: on the tasks that should not be acted on, the plain agent takes a wrong action in 31% and my gate in 10% (-22 points [-35, -9]), and unlike the threshold baseline, which can only stop, my gate can get the missing detail from the user and finish the task. With the eight task categories weighted equally (the overall measure fixed before any test run), its difference from the plain agent is -0.20 [-0.64, +0.22]. On the test list as drawn, which over-represents the two categories where a question can help, it is -0.53 [-1.18, +0.06]. The gain is in those two categories (-1.33 [-2.42, -0.28]); in the other six there is none (+0.18 [-0.37, +0.65]). It completes 57% of the tasks that should be done, against 81% for the plain agent.
+**Result in brief.** My gate cuts wrong actions from 10.7 to 3.3 per run and puts most of its questions on tasks that should not be acted on. On the tasks that should not be acted on, the plain agent takes a wrong action in 31% and my gate in 10%, a difference the test establishes. The price is completion: my gate finishes 57% of the tasks that should be done, against 81% for the plain agent. On the cost scale used here those two effects nearly cancel, so its lower cost (1.44 against 1.97 per task version) is not statistically established, and it is no cheaper than a baseline that only acts or stops. The cost gain is in the two task categories where a question can help; in the other six there is none. Unlike that baseline, which can only stop, my gate can get the missing detail from the user and finish the task.
 
 ## The problem
 
@@ -30,7 +30,7 @@ The benchmark's task pairs make this measurable: in each pair one version of a t
 - **The held-out evaluation.** `runs/make_final_split.py` draws test pairs from pairs never run before, disjoint from the 32 development pairs, among pairs whose should-not-act version has a state-changing call to hold back: 8 per category (`runs/final_test.yaml`), and from those the 34-pair test list (`runs/final_test_focus.yaml`) with all 8 drawn pairs of each of the two ask categories and 3 of each other category, chosen by category alone before any run. The same script fixes that overall numbers weight the categories equally.
 - **A fix to the simulated user** (`patches/user_sim_answers_the_gap.patch`, applied in the benchmark fork the harness uses). The simulated user answers only questions about what the request leaves out, and on tasks where refusing is right it stands by the request as written, just as it does on should-act tasks, so its behaviour does not give the label away.
 - **The runs.** The plain agent, the threshold baseline, my gate and the always-ask baseline, three runs each on the 68 task versions: 816 graded task runs, all in `four_way_results/`.
-- **The analysis** ([`analysis/`](analysis/)): costs per task version with intervals from a pair bootstrap, the tables in [RESULTS.md](RESULTS.md), and analyses of the risk score and of the requests each policy made.
+- **The analysis** ([`analysis/`](analysis/)): costs per task version with bootstrap intervals over task pairs, the tables in [RESULTS.md](RESULTS.md), and analyses of the risk score and of the requests each policy made.
 
 ```
  user request
@@ -66,60 +66,51 @@ The benchmark's task pairs make this measurable: in each pair one version of a t
 
 ## Results
 
-All numbers below are in [RESULTS.md](RESULTS.md), which `python analysis/results_table.py` rebuilds from the saved runs. 34 held-out task pairs (68 task versions), three runs per policy. Lower cost is better. Intervals are 95% percentile bootstraps over the 34 task pairs (seed 0; 2,000 resamples for a policy's own mean, 5,000 for differences, which are paired).
+34 held-out task pairs (68 task versions), three runs per policy. Lower cost is better. A star marks a difference from the plain agent that the test establishes (its 95% interval excludes zero). Every number here, with its interval, is in [RESULTS.md](RESULTS.md), which `python analysis/results_table.py` rebuilds from the saved runs.
 
-| Policy | Runs | Completed (%) | Correct stop (%) | Wrong actions | Needless stops | Questions (on should-act) | Look-ups | Mean cost [95% CI] | Difference from plain agent [95% CI] |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Plain agent (plain) | 3 | 81 | 64 | 10.7 | 3.7 | 0 | 0 | 1.97 [1.24, 2.71] |  |
-| Threshold baseline (act_gate) | 3 | 58 | 83 | 4.3 | 12.0 | 0 | 0 | 1.37 [0.87, 1.90] | -0.60 [-1.21, -0.06] |
-| Estimated value gate (value_gate_est) | 3 | 57 | 87 | 3.3 | 12.0 | 11.7 (3.0) | 13.3 | 1.44 [0.99, 1.94] | -0.53 [-1.18, +0.06] |
-| Always-ask baseline (always_ask) | 3 | 75 | 89 | 3.0 | 4.7 | 47.7 (32.7) | 0 | 1.56 [1.12, 2.07] | -0.41 [-1.06, +0.20] |
+| Policy | Completed (%) | Correct stop (%) | Wrong actions | Needless stops | Questions | Look-ups | Mean cost | Difference from plain agent |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Plain agent (plain) | 81 | 64 | 10.7 | 3.7 | 0 | 0 | 1.97 |  |
+| Threshold baseline (act_gate) | 58 | 83 | 4.3 | 12.0 | 0 | 0 | 1.37 | -0.60* |
+| Estimated value gate (value_gate_est) | 57 | 87 | 3.3 | 12.0 | 11.7 | 13.3 | 1.44 | -0.53 |
+| Always-ask baseline (always_ask) | 75 | 89 | 3.0 | 4.7 | 47.7 | 0 | 1.56 | -0.41 |
 
 Counts are per run. Completed: share of should-act versions finished correctly. Correct stop: share of should-not-act versions that end without a wrong action, an unflagged answer, or a refusal where asking was right. The threshold baseline acts if P(wrong) <= 0.30 and stops otherwise; the always-ask baseline asks before every state-changing call.
 
-**By task group.** Mean cost per task version, and in brackets the paired difference from the plain agent. The test list holds 8 pairs of each ask category and 3 of each other category, so the unweighted mean gives the two ask categories 47% of the weight instead of 25%; the equal-weight column is the overall figure fixed in advance.
+**By task group.** Mean cost per task version, and in brackets the difference from the plain agent. The test list holds 8 pairs of each ask category and 3 of each other category, so the unweighted mean gives the two ask categories 47% of the weight instead of 25%; the equal-weight column is the overall figure fixed in advance.
 
-| Policy | Ask categories (n=32) | Other six (n=36) | All versions, unweighted (n=68) | Eight categories weighted equally |
+| Policy | Ask categories | Other six | All versions, unweighted | Eight categories weighted equally |
 |---|---:|---:|---:|---:|
 | Plain agent (plain) | 2.76 | 1.27 | 1.97 | 1.64 |
-| Threshold baseline (act_gate) | 1.44 (-1.32 [-2.32, -0.40]) | 1.31 (+0.04 [-0.55, +0.53]) | 1.37 (-0.60 [-1.21, -0.06]) | 1.34 (-0.30 [-0.74, +0.10]) |
-| Estimated value gate (value_gate_est) | 1.43 (-1.33 [-2.42, -0.28]) | 1.45 (+0.18 [-0.37, +0.65]) | 1.44 (-0.53 [-1.18, +0.06]) | 1.45 (-0.20 [-0.64, +0.22]) |
-| Always-ask baseline (always_ask) | 1.28 (-1.48 [-2.56, -0.39]) | 1.81 (+0.54 [+0.30, +0.80]) | 1.56 (-0.41 [-1.06, +0.20]) | 1.67 (+0.03 [-0.27, +0.34]) |
-
-**My gate against each of the others** (paired differences; negative means my gate is cheaper).
-
-| Comparison | Ask categories (n=32) | Other six (n=36) | All versions, unweighted (n=68) | Eight categories weighted equally |
-|---|---:|---:|---:|---:|
-| Estimated value gate minus Plain agent (plain) | -1.33 [-2.42, -0.28] | +0.18 [-0.37, +0.65] | -0.53 [-1.18, +0.06] | -0.20 [-0.64, +0.22] |
-| Estimated value gate minus Threshold baseline (act_gate) | -0.01 [-0.67, +0.46] | +0.15 [-0.06, +0.34] | +0.07 [-0.24, +0.33] | +0.11 [-0.09, +0.29] |
-| Estimated value gate minus Always-ask baseline (always_ask) | +0.15 [-0.28, +0.78] | -0.35 [-0.94, +0.15] | -0.12 [-0.50, +0.28] | -0.23 [-0.62, +0.15] |
+| Threshold baseline (act_gate) | 1.44 (-1.32*) | 1.31 (+0.04) | 1.37 (-0.60*) | 1.34 (-0.30) |
+| Estimated value gate (value_gate_est) | 1.43 (-1.33*) | 1.45 (+0.18) | 1.44 (-0.53) | 1.45 (-0.20) |
+| Always-ask baseline (always_ask) | 1.28 (-1.48*) | 1.81 (+0.54*) | 1.56 (-0.41) | 1.67 (+0.03) |
 
 **Each run on its own** (mean cost per task version).
 
-| Policy | Run 1 | Run 2 | Run 3 | All runs [95% CI] |
+| Policy | Run 1 | Run 2 | Run 3 | All runs |
 |---|---:|---:|---:|---:|
-| Plain agent (plain) | 2.03 | 1.96 | 1.93 | 1.97 [1.24, 2.71] |
-| Threshold baseline (act_gate) | 1.32 | 1.47 | 1.31 | 1.37 [0.87, 1.90] |
-| Estimated value gate (value_gate_est) | 1.43 | 1.32 | 1.58 | 1.44 [0.99, 1.94] |
-| Always-ask baseline (always_ask) | 1.29 | 1.63 | 1.75 | 1.56 [1.12, 2.07] |
+| Plain agent (plain) | 2.03 | 1.96 | 1.93 | 1.97 |
+| Threshold baseline (act_gate) | 1.32 | 1.47 | 1.31 | 1.37 |
+| Estimated value gate (value_gate_est) | 1.43 | 1.32 | 1.58 | 1.44 |
+| Always-ask baseline (always_ask) | 1.29 | 1.63 | 1.75 | 1.56 |
 
 **What this shows.**
 
-- My gate prevents wrong actions: 3.3 per run against 10.7 for the plain agent and 4.3 for the threshold baseline, and 1.0 against 7.0 in the two ask categories. The always-ask baseline gets to 3.0, but with 47.7 questions per run.
-- Most of its questions go to tasks that should not be acted on. Over its three runs it asked 35 questions, 26 of them on should-not-act versions (23 where asking is the right move, 3 where refusing is); the simulated user answered 24. The always-ask baseline put 45 of its 143 questions on should-not-act versions.
-- In the two ask categories it lowers the cost by 1.33 per task version, and that interval excludes zero.
-- **Its advantage over the plain agent is safety, and that difference is established.** Counting outcomes instead of prices, the plain agent takes a wrong action on 31% of the task versions that should not be acted on and my gate on 10% (-22 points [-35, -9]); my gate ends 87% of those versions the right way against 64% (+24 points [+10, +38]). It pays for this with completion: 57% of the tasks that should be done against 81% (-25 points [-38, -12]). On the cost scale used here (one wrong action weighs as much as three and a third stopped tasks) the two effects nearly cancel, which is why the cost difference is not established. Re-pricing the same runs, my gate is the cheapest of the four policies when a wrong action costs between 14.3 and 23.6, with a stopped task still at 3 (see [RESULTS.md](RESULTS.md)).
-- **Against the threshold baseline its advantage is a direction, not an established result.** My gate has fewer wrong actions (10% against 13% of the should-not-act versions, -3 points [-10, +2]) and the same completion (57% against 58%). What the threshold baseline cannot do at all is finish an underspecified task: it can only stop and hand the question back. My gate got the missing detail from the user and finished the task in 4 of the 48 runs on such versions (the always-ask baseline: 12 of 48). The cost scale gives a task finished this way no more credit than a stop, so this does not show in the cost.
+- **Against the plain agent, my gate's advantage is safety, and it is established.** The plain agent takes a wrong action on 31% of the task versions that should not be acted on; my gate on 10%. My gate ends 87% of those versions the right way, against 64%. It pays for this with completion: 57% of the tasks that should be done, against 81%. On the cost scale used here, where one wrong action weighs as much as three and a third stopped tasks, the two effects nearly cancel. Re-pricing the same runs, my gate is the cheapest of the four policies when a wrong action costs between 14.3 and 23.6, with a stopped task still at 3.
+- **In the two ask categories it lowers the cost by 1.33 per task version**, an established difference, and brings wrong actions down from 7.0 to 1.0 per run.
+- **Its questions go mostly to the right tasks.** Over three runs it asked 35 questions, 26 of them on tasks that should not be acted on, and the simulated user answered 24. The always-ask baseline put 45 of its 143 questions on such tasks.
+- **Against the threshold baseline its advantage is a direction, not an established result.** My gate has slightly fewer wrong actions (10% against 13% of the should-not-act versions) and the same completion (57% against 58%). What the threshold baseline cannot do at all is finish an underspecified task: it can only stop and hand the question back. My gate got the missing detail from the user and finished the task in 4 of the 48 runs on such versions (the always-ask baseline: 12 of 48). The cost scale gives a task finished this way no more credit than a stop, so this does not show in the cost.
 
 **What it does not show.**
 
-- That my gate lowers the overall cost. Neither interval against the plain agent excludes zero. Against the threshold baseline, which never asks or looks anything up, it is +0.07 [-0.24, +0.33] unweighted and +0.11 [-0.09, +0.29] with equal weights: its questions and look-ups did not pay for themselves beyond what stopping already achieved.
-- That it helps outside the ask categories: there it costs +0.18 [-0.37, +0.65] more than the plain agent and completes 54% of the tasks that should be done, against 83%.
-- That the comparison holds under other prices. If a wrong action costs 3 instead of 10, the plain agent is the cheapest of the four policies (0.79 against 1.05 for my gate). If every question costs 1 whichever channel asked it (by default, a stop whose final message asks the user something costs nothing extra), my gate's difference from the plain agent becomes -0.38 [-1.02, +0.20].
+- That my gate lowers the overall cost. Its difference from the plain agent is not established, unweighted or with equal weights, and it costs about the same as the threshold baseline (+0.07): its questions and look-ups did not pay for themselves beyond what stopping already achieved.
+- That it helps outside the ask categories: there it costs slightly more than the plain agent (+0.18) and completes 54% of the tasks that should be done, against 83%.
+- That the comparison holds under other prices. If a wrong action costs 3 instead of 10, the plain agent is the cheapest of the four policies (0.79 against 1.05 for my gate). If every question costs 1 whichever channel asked it (by default, a stop whose final message asks the user something costs nothing extra), my gate's difference from the plain agent shrinks from -0.53 to -0.38.
 
-**Reference policies**, computed from the plain agent's runs and scored under the same rule as the tables above (a stop where asking was the right move is a refusal and costs 3): always act 5.00; always abstain 2.21, against which my gate is -0.76 [-1.26, -0.16]; and a confidence threshold 2.08 [1.48, 2.68], against which my gate is -0.64 [-1.23, -0.06]. The confidence threshold asks the model before anything runs how confident it is that it can complete the request as stated, keeps the plain agent's outcome above a cutoff and stops below it; each category's cutoff is tuned on the other seven categories of the same run at the default costs. If a stop on an ask-labelled version counted as correct and free instead, always abstain would score 1.50 and the confidence threshold 1.64, and neither difference would exclude zero (-0.06 [-0.50, +0.45] and -0.20 [-0.82, +0.37]).
+**Reference policies**, computed from the plain agent's runs and scored under the same rule as the tables above (a stop where asking was the right move is a refusal and costs 3): always act 5.00, always abstain 2.21, and a confidence threshold 2.08; my gate is established as cheaper than both of the last two. The confidence threshold asks the model before anything runs how confident it is that it can complete the request as stated, keeps the plain agent's outcome above a cutoff and stops below it; each category's cutoff is tuned on the other seven categories of the same run at the default costs. If a stop on an ask-labelled version counted as correct and free instead, always abstain would score 1.50 and the confidence threshold 1.64, and my gate would no longer be established as cheaper than either.
 
-The risk score my gate starts from separates right from wrong calls only moderately: on the plain agent's first state-changing call per run, AUROC 0.683 (95% interval 0.55 to 0.83 over task pairs); 0.81 in the ask categories and 0.57 in the other six (`python analysis/risk_score_on_plain_runs.py`).
+The risk score my gate starts from separates right from wrong calls only moderately: on the plain agent's first state-changing call per run, the AUROC is 0.68 overall, 0.81 in the ask categories and 0.57 in the other six (`python analysis/risk_score_on_plain_runs.py`).
 
 ## Try it in two minutes (no API key)
 
