@@ -1,0 +1,12 @@
+# Full install: everything in requirements.txt, plus what the gate harness and the benchmark need to run the
+# estimated value gate, its tests, and new experiments. Needs the submodules checked out first:
+#
+#   git submodule update --init --recursive
+#   pip install -r requirements-harness.txt -c constraints.txt
+#
+# The harness pins no packages of its own; the benchmark's list is used, plus the version limits it needs
+# (newer mcp and anthropic releases break its tool bridge and its judge).
+-r requirements.txt
+-r third_party/gate_harness/third_party/agentabstain/requirements.txt
+mcp<2
+anthropic<1

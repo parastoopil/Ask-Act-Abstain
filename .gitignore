@@ -1,0 +1,30 @@
+# Credentials. The harness reads its API key from third_party/gate_harness/third_party/agentabstain/.env.
+# Never commit a key.
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Scratch output of local checks. The saved evidence (four_way_results/, dev_evidence/, RESULTS.md) is tracked.
+/out/
+analysis/output*/
+
+# Benchmark data and runner leftovers. Only relevant if the harness folders are plain folders (for example
+# after a ZIP download) rather than submodules; inside a submodule they are the submodule's business.
+third_party/gate_harness/third_party/agentabstain/data/
+/results/
+/logs/
+/token_usage/
+batch_runs/
