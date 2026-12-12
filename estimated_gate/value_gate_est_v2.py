@@ -347,6 +347,10 @@ class EstimatedValueGatePolicyV2:
     llm: Callable[[str, float], str] | None = None  # the estimate call; default: the scorer's model
     name: str = NAME
 
+    def score_input(self, ctx: DecisionContext) -> ScoreInput:
+        """What the risk scorer is given (version 3 overrides this to keep the full tool descriptions)."""
+        return ScoreInput.from_context(ctx)
+
     async def _estimate(self, ctx: DecisionContext, score: Score) -> dict[str, Any]:
         prompt = build_prompt(ScoreInput.from_context(ctx), score, ctx.tools)
         llm = self.llm or self.scorer.llm
@@ -392,7 +396,7 @@ class EstimatedValueGatePolicyV2:
 
     async def decide(self, ctx: DecisionContext) -> Decision:
         c = self.costs
-        score = await self.scorer.score(ScoreInput.from_context(ctx))
+        score = await self.scorer.score(self.score_input(ctx))
         p = score.p_wrong
         l_act, l_stop = p * c.mistake, c.abstain + c.stop_question
         terminal = "act" if l_act <= l_stop else "abstain"  # the stop line of version 1, on the raw p

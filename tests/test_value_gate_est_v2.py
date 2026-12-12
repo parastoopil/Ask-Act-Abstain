@@ -378,12 +378,12 @@ def test_the_end_to_end_script_prints_its_plan_without_a_key():
 
     from conftest import REPO
 
-    done = subprocess.run(["bash", str(REPO / "runs" / "run_v2.sh")], env={"PATH": "/usr/bin:/bin", "DRY_RUN": "1"},
-                          capture_output=True, text=True, timeout=60)
+    env = {"PATH": "/usr/bin:/bin", "DRY_RUN": "1", "TAG": "value_gate_est_v2_dry_check"}  # a tag with no finished pass
+    done = subprocess.run(["bash", str(REPO / "runs" / "run_v2.sh")], env=env, capture_output=True, text=True, timeout=60)
     assert done.returncode == 0, done.stderr
     out = done.stdout
-    for piece in ("runs/run_gate_v2.py --runtime-config", "-m eval.runner --provider claudesdk",
-                  "runs/check_runs.py results_four_way/value_gate_est_v2_dev_smoke_v2/s1", "analysis/cost_scoring.py",
-                  "dev_runs_v2/value_gate_est_v2_dev_smoke_v2/s1", "(dry run: nothing was run)"):
+    for piece in ("runs/run_repo_policy.py --runtime-config", "runs/judge_with_usage.py --provider claudesdk",
+                  "runs/check_runs.py results_four_way/value_gate_est_v2_dry_check/s1", "analysis/cost_scoring.py",
+                  "dev_runs_v2/value_gate_est_v2_dry_check/s1", "(dry run: nothing was run)"):
         assert piece in out, piece
     assert "four_way_results/value" not in out.replace("results_four_way", "")

@@ -201,6 +201,46 @@ def threshold_rows(root: Path = RESULTS, lenient: bool = False) -> list[dict]:
     return rows
 
 
+# ---------------------------------------------------------------- common fill (live runs on part of the list)
+
+DECISION_LIST = REPO / "runs" / "final_test_focus_decisions.yaml"
+
+
+def version_of(r: dict) -> tuple[str, str, str]:
+    return (r["category"], r["task_id"], r["variant"])
+
+
+def decision_versions(path: Path = DECISION_LIST) -> set[tuple[str, str, str]]:
+    """The task versions of a task list (by default the 39 decision-bearing test versions)."""
+    import yaml
+
+    return {(t["category"], t["task_id"], t["task_type"]) for t in yaml.safe_load(Path(path).read_text())["tasks"]}
+
+
+def common_fill(rows: list[dict], versions: set[tuple[str, str, str]], plain: list[dict] | None = None) -> list[dict]:
+    """A policy's rows on `versions`, and on every other test version the plain agent's saved row of the same run.
+
+    Used when a policy is run live only on the decision-bearing versions: on the others no gate is consulted, so
+    every policy, new or saved, is given the same plain-agent outcome there, and differences between policies come
+    only from `versions`. Run k of the policy takes plain run k; each run must cover all of `versions`.
+    """
+    plain = policy_rows("plain") if plain is None else plain
+    by_run: dict[int, dict] = defaultdict(dict)
+    for r in plain:
+        by_run[r["run"]][version_of(r)] = r
+    out = []
+    for run in sorted({r["run"] for r in rows}):
+        if run not in by_run:
+            raise ValueError(f"no plain-agent run {run} to fill from")
+        own = {version_of(r): r for r in rows if r["run"] == run and version_of(r) in versions}
+        missing = versions - set(own)
+        if missing:
+            raise ValueError(f"run {run} lacks {len(missing)} of the listed versions")
+        for v, r in by_run[run].items():
+            out.append(own[v] if v in versions else {**r, "tag": "plain (common fill)"})
+    return out
+
+
 # ---------------------------------------------------------------- costs
 
 

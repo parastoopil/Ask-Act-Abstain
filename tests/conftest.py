@@ -25,6 +25,20 @@ HAVE_FORK = (FORK / "agent" / "claudesdk" / "mcp_bridge.py").exists()
 NO_HARNESS = "the gate harness is not checked out (git submodule update --init --recursive)"
 NO_FORK = "the benchmark fork is not checked out inside the gate harness (git submodule update --init --recursive)"
 
+# No test needs a key. The benchmark's model client and task server call python-dotenv's load_dotenv() when they
+# are imported, which would read the benchmark checkout's .env and (override=True) put its key into the test
+# process. Turned off for the test session, so a model call a stub misses fails instead of spending.
+try:
+    import dotenv
+    import dotenv.main
+except ImportError:
+    pass
+else:
+    def _no_key_file(*args, **kwargs):
+        return False
+
+    dotenv.load_dotenv = dotenv.main.load_dotenv = _no_key_file
+
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 if HAVE_HARNESS and str(HARNESS) not in sys.path:

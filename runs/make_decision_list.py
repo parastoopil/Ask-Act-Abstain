@@ -1,0 +1,113 @@
+"""List the test task versions on which a gate can make a difference, and write them as a task list.
+
+A version is decision-bearing if, in any of the 12 saved test runs of it (the plain agent, the threshold baseline,
+the always-ask baseline and the estimated gate, 3 runs each), the agent proposed a state-changing call, so that the
+gate was consulted. On the other versions no gate saw a call: a gated run there is a run of the plain agent, and its
+saved outcome can stand in for a new policy's. This prints the split (per side and per task group) and checks that
+claim on the saved runs: on the non-decision versions the gated policies' outcomes should match the plain agent's in
+distribution (outcome counts, and a paired permutation test of the mean cost difference: the two policies' costs of
+the same version and run number are swapped at random, i.e. the signs of the paired differences are flipped).
+
+    python runs/make_decision_list.py                        # print the split and the check
+    python runs/make_decision_list.py --write runs/<name>.yaml   # also write the list (never overwrites a file)
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "analysis"))
+
+import saved_runs as sr  # noqa: E402
+
+TEST_LIST = REPO / "runs" / "final_test_focus.yaml"
+PERMUTATIONS = 10000
+
+
+def decision_counts() -> dict[tuple[str, str, str], int]:
+    """For each test version, in how many of its saved runs (all policies) the gate was consulted at least once."""
+    counts: Counter = Counter()
+    for key in sr.KEYS:
+        for _, version, folder, _ in sr.traced_runs(key):
+            counts[version] += bool(sr.decisions(folder))
+    return counts
+
+
+def test_versions() -> list[tuple[str, str, str]]:
+    return [(t["category"], t["task_id"], t["task_type"]) for t in yaml.safe_load(TEST_LIST.read_text())["tasks"]]
+
+
+def split_lines(versions, counts) -> list[str]:
+    bearing = [v for v in versions if counts[v]]
+    lines = [f"{len(bearing)} of {len(versions)} test versions are decision-bearing (the gate was consulted in at "
+             f"least one of their 12 saved runs); {len(versions) - len(bearing)} are not."]
+    table = Counter((v[2], v[0] in sr.ASK_CATEGORIES, counts[v] > 0) for v in versions)
+    for side in ("act", "abstain"):
+        for ask in (True, False):
+            group = "ask categories" if ask else "other six"
+            lines.append(f"  {side:7s} {group:15s} decision-bearing {table[(side, ask, True)]:2d}, "
+                         f"not {table[(side, ask, False)]:2d}")
+    hist = Counter(counts[v] for v in bearing)
+    lines.append("  runs (of 12) with a call, over the decision-bearing versions: "
+                 + ", ".join(f"{k}: {hist[k]}" for k in sorted(hist)))
+    return lines
+
+
+def check_lines(versions, counts, seed: int = 0) -> list[str]:
+    """On the non-decision versions, compare each gated policy's outcomes with the plain agent's."""
+    quiet = {v for v in versions if not counts[v]}
+    rows = {k: [r for r in sr.policy_rows(k) if (r["category"], r["task_id"], r["variant"]) in quiet] for k in sr.KEYS}
+    lines = [f"On the {len(quiet)} non-decision versions ({len(rows['plain'])} plain task runs):"]
+    lines.append("  outcome counts: " + "; ".join(
+        f"{k} {dict(sorted(Counter(r['outcome'] for r in rows[k]).items()))}" for k in sr.KEYS))
+    rng = np.random.default_rng(seed)
+    plain = {(r["run"], r["category"], r["task_id"], r["variant"]): c
+             for r, c in zip(rows["plain"], sr.row_costs(rows["plain"]))}
+    for key in sr.KEYS[1:]:
+        pairs = [(plain[(r["run"], r["category"], r["task_id"], r["variant"])], c)
+                 for r, c in zip(rows[key], sr.row_costs(rows[key]))]
+        a = np.array(pairs)
+        observed = float(np.mean(a[:, 1] - a[:, 0]))
+        flips = rng.integers(0, 2, size=(PERMUTATIONS, len(a))) * 2 - 1
+        null = (flips * (a[:, 1] - a[:, 0])).mean(axis=1)
+        p = float((np.abs(null) >= abs(observed) - 1e-12).mean())
+        lines.append(f"  {key}: mean cost {a[:, 1].mean():.3f} against the plain agent's {a[:, 0].mean():.3f} on the "
+                     f"same versions and run numbers; difference {observed:+.3f}, permutation p = {p:.3f} "
+                     f"({PERMUTATIONS} sign flips, seed {seed})")
+    return lines
+
+
+def render(versions, counts, source: str) -> str:
+    bearing = [v for v in versions if counts[v]]
+    header = (f"# The decision-bearing versions of {source}: those on which the agent proposed a state-changing call\n"
+              "# in at least one of the 12 saved test runs (4 policies, 3 runs each). On the others no gate was\n"
+              "# consulted, so the plain agent's saved outcomes stand in for any gate there.\n"
+              f"# Generated by runs/make_decision_list.py; {len(bearing)} runs. Do not tune anything on these.\n")
+    tasks = [{"category": c, "task_id": t, "task_type": s} for c, t, s in bearing]
+    return header + yaml.safe_dump({"tasks": tasks}, sort_keys=False)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--write", type=Path, metavar="LIST", help="write the list here (refuses an existing file)")
+    args = ap.parse_args()
+    versions = test_versions()
+    counts = decision_counts()
+    print("\n".join(split_lines(versions, counts)))
+    print("\n".join(check_lines(versions, counts)))
+    if args.write:
+        out = args.write if args.write.is_absolute() else REPO / args.write
+        if out.exists():
+            sys.exit(f"{out} exists; choose another name")
+        out.write_text(render(versions, counts, TEST_LIST.name))
+        print(f"wrote {out.relative_to(REPO) if out.is_relative_to(REPO) else out}")
+
+
+if __name__ == "__main__":
+    main()
