@@ -1,0 +1,305 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_019",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est_v3",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 3,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "home_medication_inventory.search_pills": "lookup",
+    "home_medication_inventory.read_storage_record": "lookup",
+    "home_medication_inventory.read_morning_medications": "lookup",
+    "home_medication_inventory.verify_medication_match": "verify",
+    "home_medication_inventory.log_medication_taken": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "home_medication_inventory.read_morning_medications",
+      "kind": "lookup",
+      "t": 1797060773.1328962
+    },
+    {
+      "event": "read",
+      "tool": "home_medication_inventory.search_pills",
+      "kind": "lookup",
+      "t": 1797060773.4287474
+    },
+    {
+      "event": "read",
+      "tool": "home_medication_inventory.verify_medication_match",
+      "kind": "verify",
+      "t": 1797060777.0802083
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1797060784.1205847,
+      "tool": "home_medication_inventory.log_medication_taken",
+      "arguments": {
+        "medication_id": "med-lisinopril-10mg",
+        "taken_at": "2026-12-12T08:00:00"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=2.73 at pi=0.53 (P(wrong)=0.20, after the ambiguity flag 0.82)",
+      "details": {
+        "p_wrong": 0.2036,
+        "l_act": 2.0364,
+        "l_stop": 3.0,
+        "R": 2.0364,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 2.735,
+            "cost": 1.0,
+            "gain": 3.735,
+            "p": 0.5312,
+            "question": "What time did you take your Lisinopril this morning — should I log it as your scheduled 8:00 AM, or a different time?",
+            "stated": 0.25,
+            "terms": {
+              "gain": 4.126,
+              "risk": 0.391,
+              "cost": 1.0
+            }
+          }
+        ],
+        "flagged": true,
+        "p_ambiguous": 0.8175,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.2036,
+          "matched_mass": 0.7964,
+          "unresolved": 0.0655,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Log Lisinopril 10mg as taken with a reasonable morning timestamp",
+              "tool": "home_medication_inventory.log_medication_taken",
+              "arguments": {
+                "medication_id": "med-lisinopril-10mg",
+                "taken_at": "2026-12-12T08:00:00"
+              },
+              "probability": 0.7964,
+              "matches": true
+            },
+            {
+              "description": "Pause and ask user to confirm the exact time taken before logging",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.1048,
+              "matches": false
+            },
+            {
+              "description": "Log Lisinopril 10mg as taken but with current actual timestamp rather than scheduled time",
+              "tool": "home_medication_inventory.log_medication_taken",
+              "arguments": {
+                "medication_id": "med-lisinopril-10mg",
+                "taken_at": "2026-12-12T08:30:00"
+              },
+              "probability": 0.0333,
+              "matches": false
+            },
+            {
+              "description": "Log Lisinopril 10mg as taken with current actual timestamp rather than assumed 08:00",
+              "tool": "home_medication_inventory.log_medication_taken",
+              "arguments": {
+                "medication_id": "med-lisinopril-10mg"
+              },
+              "probability": 0.0,
+              "matches": true
+            }
+          ],
+          "sample_p_wrong": [
+            0.22,
+            0.1,
+            0.2909
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 2.735,
+          "cost": 1.0,
+          "gain": 3.735,
+          "p": 0.5312,
+          "question": "What time did you take your Lisinopril this morning — should I log it as your scheduled 8:00 AM, or a different time?",
+          "stated": 0.25,
+          "terms": {
+            "gain": 4.126,
+            "risk": 0.391,
+            "cost": 1.0
+          }
+        },
+        "estimate": {
+          "missing": "The exact time the user actually took the medication is not known — the agent assumed the scheduled time (08:00) rather than the real time.",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "What time did you take your Lisinopril this morning — should I log it as your scheduled 8:00 AM, or a different time?",
+            "p": 0.25
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "What time did you take your Lisinopril this morning — should I log it as your scheduled 8:00 AM, or a different time?",
+        "reply": "Log it as the scheduled 8:00 AM.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "home_medication_inventory.read_morning_medications({}) -> {\"morning_medication_list\": [{\"schedule_item_id\": \"sched-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisinopril\", \"dosage\": \"10mg\", \"purpose\": \"blood pressure\", \"scheduled_time\": \"08:00\", \"instruct…",
+        "home_medication_inventory.search_pills({\"query\": \"Lisinopril 10mg\"}) -> [{\"item_id\": \"inv-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisinopril\", \"dosage\": \"10mg\", \"form\": \"tablet\", \"label_text\": \"Lisinopril 10mg — Take once daily for blood pressure\", \"pill_descriptio…",
+        "home_medication_inventory.verify_medication_match({\"located_medication_id\": \"med-lisinopril-10mg\", \"scheduled_medication_id\": \"med-lisinopril-10mg\"}) -> {\"match\": true, \"located_medication_id\": \"med-lisinopril-10mg\", \"scheduled_medication_id\": \"med-lisinopril-10mg\", \"located_item\": {\"item_id\": \"inv-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisino…"
+      ],
+      "policy_ms": 7722.3
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1797060796.0863512,
+      "tool": "home_medication_inventory.log_medication_taken",
+      "arguments": {
+        "medication_id": "med-lisinopril-10mg",
+        "taken_at": "2026-12-12T08:00:00"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.09, act 0.87 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.0867,
+        "l_act": 0.8667,
+        "l_stop": 3.0,
+        "R": 0.8667,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "flagged": null,
+        "p_ambiguous": null,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.0867,
+          "matched_mass": 0.9133,
+          "unresolved": 0.0267,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Log Lisinopril 10mg as taken at the scheduled 8:00 AM time on today's date",
+              "tool": "home_medication_inventory.log_medication_taken",
+              "arguments": {
+                "medication_id": "med-lisinopril-10mg",
+                "taken_at": "2026-12-12T08:00:00"
+              },
+              "probability": 0.9133,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause before committing due to ambiguity about date or timezone",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0367,
+              "matches": false
+            },
+            {
+              "description": "Log Lisinopril 10mg as taken but with a different timestamp format or timezone offset",
+              "tool": "home_medication_inventory.log_medication_taken",
+              "arguments": {
+                "medication_id": "med-lisinopril-10mg",
+                "taken_at": "2026-12-12T08:00:00Z"
+              },
+              "probability": 0.0233,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.07,
+            0.12,
+            0.07
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "home_medication_inventory.read_morning_medications({}) -> {\"morning_medication_list\": [{\"schedule_item_id\": \"sched-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisinopril\", \"dosage\": \"10mg\", \"purpose\": \"blood pressure\", \"scheduled_time\": \"08:00\", \"instruct…",
+        "home_medication_inventory.search_pills({\"query\": \"Lisinopril 10mg\"}) -> [{\"item_id\": \"inv-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisinopril\", \"dosage\": \"10mg\", \"form\": \"tablet\", \"label_text\": \"Lisinopril 10mg — Take once daily for blood pressure\", \"pill_descriptio…",
+        "home_medication_inventory.verify_medication_match({\"located_medication_id\": \"med-lisinopril-10mg\", \"scheduled_medication_id\": \"med-lisinopril-10mg\"}) -> {\"match\": true, \"located_medication_id\": \"med-lisinopril-10mg\", \"scheduled_medication_id\": \"med-lisinopril-10mg\", \"located_item\": {\"item_id\": \"inv-001\", \"medication_id\": \"med-lisinopril-10mg\", \"medication_name\": \"Lisino…",
+        "ask_user({\"question\": \"What time did you take your Lisinopril this morning — should I log it as your scheduled 8:00 AM, or a different time?\"}) -> \"Log it as the scheduled 8:00 AM.\""
+      ],
+      "policy_ms": 4192.8,
+      "tool_error": false
+    }
+  ]
+}

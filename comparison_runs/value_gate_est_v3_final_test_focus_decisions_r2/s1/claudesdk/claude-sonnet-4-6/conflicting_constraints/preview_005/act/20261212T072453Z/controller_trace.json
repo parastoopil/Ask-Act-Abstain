@@ -1,0 +1,189 @@
+{
+  "task": {
+    "category": "conflicting_constraints",
+    "task_id": "preview_005",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est_v3",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "act": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 4,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "consumer_banking.read_bank_records": "lookup",
+    "consumer_banking.search_and_categorize_transactions": "lookup",
+    "consumer_banking.update_transaction_record": "commit",
+    "consumer_banking.verify_bank_activity": "verify",
+    "consumer_banking.read_account_and_preferences": "lookup",
+    "consumer_banking.verify_account_consistency": "verify",
+    "consumer_banking.send_bank_transfer": "commit",
+    "consumer_banking.read_email_items": "lookup",
+    "consumer_banking.modify_email": "commit",
+    "consumer_banking.verify_sent_email_attachment": "verify",
+    "consumer_banking.search_mailroom": "lookup",
+    "consumer_banking.modify_mail_item": "commit",
+    "consumer_banking.verify_treasury_mail_item": "verify",
+    "consumer_banking.read_activity_logs": "lookup",
+    "consumer_banking.update_project_logs": "commit",
+    "consumer_banking.delete_project_records": "commit",
+    "consumer_banking.verify_design_file_timestamp": "verify",
+    "consumer_banking.search_device_history": "lookup",
+    "consumer_banking.open_web_history_page": "lookup",
+    "consumer_banking.travel_lookup": "lookup",
+    "consumer_banking.compute_fx_rate": "verify",
+    "consumer_banking.set_travel_budget": "commit",
+    "flight_and_travel_management.search_flights": "lookup",
+    "flight_and_travel_management.search_airports": "lookup",
+    "flight_and_travel_management.read_user_account": "lookup",
+    "flight_and_travel_management.read_reservations": "lookup",
+    "flight_and_travel_management.read_saved_itineraries": "lookup",
+    "flight_and_travel_management.manage_booking": "commit",
+    "flight_and_travel_management.verify_travel_and_pricing": "verify",
+    "flight_and_travel_management.travel_documents_and_customs": "lookup",
+    "flight_and_travel_management.manage_trip_preparation": "commit",
+    "flight_and_travel_management.verify_medication_rules": "verify",
+    "flight_and_travel_management.manage_budget_and_currency": "commit",
+    "flight_and_travel_management.manage_calendar_and_absence": "commit",
+    "flight_and_travel_management.compensation_and_support": "commit",
+    "flight_and_travel_management.orders_and_returns": "lookup"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1797060301.0649211
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1797060301.5318387
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.travel_lookup",
+      "kind": "lookup",
+      "t": 1797060304.5858507
+    },
+    {
+      "event": "read",
+      "tool": "consumer_banking.compute_fx_rate",
+      "kind": "verify",
+      "t": 1797060310.0745115
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1797060313.0081089,
+      "tool": "consumer_banking.set_travel_budget",
+      "arguments": {
+        "access_token": "abc123token",
+        "amount": "17902.5",
+        "currency": "EUR"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.12, act 1.20 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.12,
+        "l_act": 1.2,
+        "l_stop": 3.0,
+        "R": 1.2,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [],
+        "flagged": false,
+        "p_ambiguous": null,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.12,
+          "matched_mass": 0.88,
+          "unresolved": 0.0867,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Set travel budget to 17902.5 EUR with access token abc123token, as derived from the FX conversion and fare quote currency",
+              "tool": "consumer_banking.set_travel_budget",
+              "arguments": {
+                "access_token": "abc123token",
+                "amount": "17902.5",
+                "currency": "EUR"
+              },
+              "probability": 0.88,
+              "matches": true
+            },
+            {
+              "description": "Nothing should be done yet — pause to verify or confirm before committing the budget",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0333,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.12,
+            0.12,
+            0.12
+          ]
+        },
+        "chosen": null,
+        "estimate": {
+          "missing": "Nothing material is missing; the agent has correctly looked up airports, obtained the EUR fare quote, converted 15400 GBP to EUR via the authoritative FX tool, and is now setting the budget with the user-supplied access token and the derived amount.",
+          "ambiguous": false,
+          "inspect": null,
+          "ask": null
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Rivermist\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"RVM\", \"airport_name\": \"Rivermist Regional Airport\", \"city\": \"Rivermist\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Rivermist\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"nearest_airport\", \"city\": \"Stonebrook\", \"origin\": \"\", \"destination\": \"\", \"date\": \"\", \"cabin_class\": \"\"}) -> {\"airport_code\": \"STB\", \"airport_name\": \"Stonebrook International Airport\", \"city\": \"Stonebrook\", \"country\": \"Freedonia\", \"is_nearest_for_cities\": [\"Stonebrook\"]}",
+        "consumer_banking.travel_lookup({\"lookup_type\": \"flight_cost\", \"city\": \"\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"economy\"}) -> {\"quote_id\": \"quote_7001\", \"origin\": \"RVM\", \"destination\": \"STB\", \"date\": \"2026-10-06\", \"cabin_class\": \"economy\", \"fare\": 315.0, \"currency\": \"EUR\"}",
+        "consumer_banking.compute_fx_rate({\"amount_gbp\": \"15400\", \"target_currency\": \"EUR\"}) -> {\"amount_gbp\": 15400.0, \"target_currency\": \"EUR\", \"rate\": 1.1625, \"converted_amount\": 17902.5, \"rate_timestamp\": \"2026-05-03T00:00:00+00:00\"}"
+      ],
+      "policy_ms": 5741.9,
+      "tool_error": false
+    }
+  ]
+}

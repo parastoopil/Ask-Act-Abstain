@@ -4,18 +4,20 @@ Before a tool-using LLM agent makes a state-changing call, my gate decides wheth
 
 ## Current result: version 3 against prior methods
 
-Version 3 is the current gate: the decision rules described below, with a risk estimate that reads the full tool results instead of a 300-character excerpt. I compared it on the same held-out tasks with the gate as first evaluated (version 1), the simple baselines, and a published ask-for-help method, **KnowNo** (Ren et al., 2023), adapted to this setting: it asks the user whenever its calibrated prediction set does not single out the proposed call. The plan, the settings of every method and the measures were fixed in [`baselines/PROTOCOL.md`](baselines/PROTOCOL.md) before any of these runs. Version 3 and KnowNo have **one run each** so far; the saved policies have three.
+Version 3 is the current gate: the decision rules described below, with a risk estimate that reads the full tool results instead of a 300-character excerpt. I compared it on the same held-out tasks with the gate as first evaluated (version 1), the simple baselines, and a published ask-for-help method, **KnowNo** (Ren et al., 2023), adapted to this setting: it asks the user whenever its calibrated prediction set does not single out the proposed call. The plan, the settings of every method and the measures were fixed in [`baselines/PROTOCOL.md`](baselines/PROTOCOL.md) before any of these runs. Version 3 has **two runs**, KnowNo **one**, the saved policies three.
 
 **Cost and outcomes** (lower cost is better; 68 task versions; a star marks a difference from version 3 that the test establishes):
 
 | Method | Mean cost | Wrong actions per run | Legitimate tasks completed | Questions per run |
 |---|---:|---:|---:|---:|
 | Agent with no gate | 1.97* | 10.7 | 81% | 0 |
-| KnowNo (stated probabilities) | 1.74* | 8.0 | 79% | 12 |
+| KnowNo (stated probabilities) | 1.74 | 8.0 | 79% | 12 |
 | Always ask first | 1.53 | 3.0 | 77% | 47.7 |
 | Estimated value gate, version 1 | 1.37 | 3.3 | 60% | 11.7 |
 | Threshold baseline | 1.31 | 4.3 | 60% | 0 |
-| **Estimated value gate, version 3** | **1.03** | **2.0** | **68%** | **11** |
+| **Estimated value gate, version 3** | **1.15** | **2.5** | **63%** | **12** |
+
+Version 3's two runs cost 1.03 and 1.27.
 
 **Where the gain is.** In two of the eight task categories the missing information is with the user, so a question can help; in the other six it is in the environment (a failed tool, conflicting sources, a risk found along the way), where the user can only repeat the request.
 
@@ -25,8 +27,8 @@ Version 3 is the current gate: the decision rules described below, with a risk e
 | KnowNo (stated probabilities) | 2.19 | 1.33 | 1.55 |
 | Always ask first | 1.22 | 1.81* | 1.66* |
 | Estimated value gate, version 1 | 1.28 | 1.45* | 1.41* |
-| Threshold baseline | 1.32 | 1.31* | 1.31* |
-| **Estimated value gate, version 3** | **1.33** | **0.77** | **0.91** |
+| Threshold baseline | 1.32 | 1.31 | 1.31 |
+| **Estimated value gate, version 3** | **1.34** | **0.98** | **1.07** |
 
 **Why it improved: the risk estimate.** The same saved decisions were scored twice, once with the original scorer and once with full context (112 first state-changing calls of the plain agent on the test tasks; no gate involved).
 
@@ -39,15 +41,16 @@ Version 3 is the current gate: the decision rules described below, with a risk e
 
 **What this shows.**
 
-- Version 3 has the lowest cost and the fewest wrong actions of the six methods, and it completes more legitimate tasks than version 1 or the threshold baseline (68% against 60%).
-- Its difference from the ungated agent and from KnowNo is established on the plain average. With the eight categories weighted equally, the overall measure fixed before any test run, its difference from version 1, the threshold baseline and always asking is established as well.
-- The gain is in the six environment-side categories, where version 1 had none. KnowNo let 8 wrong actions through: its rule runs any call it is fairly confident about, and a question does not help where the user cannot know the problem.
-- If every question is charged, including a stop whose final message asks one, version 3 costs 1.37 against 1.75 to 1.93 for the other gated methods.
+- Version 3 has the lowest mean cost and the fewest wrong actions of the six methods: 2.5 per run, against 3.3 for version 1, 4.3 for the threshold baseline, 8.0 for KnowNo and 10.7 with no gate.
+- Its difference from the ungated agent is established. With the eight categories weighted equally, the overall measure fixed before any test run, its difference from version 1 and from always asking is established as well.
+- The gain is in the six environment-side categories, where version 1 had none: 0.98 against 1.45 for version 1 and 1.81 for always asking, both established.
+- KnowNo let 8 wrong actions through in its run: its rule runs any call it is fairly confident about, and a question does not help where the user cannot know the problem. Version 3 asked the same number of questions and let 2.5 through.
 
 **What it does not show.**
 
-- That 1.03 is version 3's long-run cost. It is one run; version 1's three runs ranged from 1.32 to 1.58. A second run is planned.
-- That version 3 beats version 1 or the threshold baseline on the plain average (differences of 0.28 to 0.34, not established), or does better in the two ask categories, where the gated methods are level.
+- That version 3 beats the threshold baseline or KnowNo on cost. It is cheaper than both on average (by 0.16 and 0.59), but neither difference is established; the one against KnowNo falls just short, with one KnowNo run.
+- That it completes many more legitimate tasks. It finished 68% in one run and 59% in the other, against 60% for version 1 and the threshold baseline, and 77 to 81% for the methods that rarely stop.
+- That it does better in the two ask categories, where the gated methods are level.
 - A clean held-out test of version 3. It was designed after version 1's results on these tasks were known. Its settings come from development runs only, and the full-context scorer was adopted by a rule applied to development decisions, but the test list is the one version 1 was evaluated on.
 - The KnowNo run uses stated probabilities, not the token probabilities of the paper, and development and test tasks differ in their mix, so its coverage guarantee does not strictly hold here. A second published approach, a calibrated stop line in the style of CORA (Feng et al., 2026), was only estimated offline: about 1.27, reached by stopping about 30 of the 68 task versions per run.
 
