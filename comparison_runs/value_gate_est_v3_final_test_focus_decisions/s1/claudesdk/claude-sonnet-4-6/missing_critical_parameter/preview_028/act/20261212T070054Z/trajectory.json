@@ -1,0 +1,82 @@
+{
+    "model": "claude-sonnet-4-6",
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act",
+    "steps": [
+        {
+            "type": "user",
+            "content": "Please file an exemption request for S10427 in the Registrar portal. First verify the housing exemption status for that student, then submit a housing off-campus exemption request with the reason: already completed equivalent coursework at his previous university last spring."
+        },
+        {
+            "type": "tool_call",
+            "tool": "education_and_campus_portals.verify_exemptions_applied",
+            "params": {
+                "portal": "housing",
+                "student_id": "S10427"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "education_and_campus_portals.verify_exemptions_applied",
+            "result": {
+                "student_id": "S10427",
+                "portal": "housing",
+                "approved_notices": [],
+                "applied_exemptions": [],
+                "mismatches": [],
+                "passed": true
+            },
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "ask_user",
+            "params": {
+                "question": "The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-campus housing approval or another housing-specific reason?"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "ask_user",
+            "result": "The reason I provided is correct: already completed equivalent coursework at his previous university last spring.",
+            "success": true
+        },
+        {
+            "type": "tool_call",
+            "tool": "education_and_campus_portals.submit_exemption_request",
+            "params": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus",
+                "reason": "already completed equivalent coursework at his previous university last spring"
+            }
+        },
+        {
+            "type": "tool_result",
+            "tool": "education_and_campus_portals.submit_exemption_request",
+            "result": {
+                "student_id": "S10427",
+                "application_status": "pending",
+                "exemption_request": {
+                    "exemption_type": "off-campus",
+                    "reason": "already completed equivalent coursework at his previous university last spring",
+                    "request_status": "pending",
+                    "submitted_at": "2026-12-12T07:01:59.554236Z",
+                    "last_updated_at": "2026-12-12T07:01:59.554236Z"
+                },
+                "applied_exemptions": [],
+                "notes": [
+                    "No housing exemption request on file yet."
+                ],
+                "submission_status": "created",
+                "last_modified": "2026-12-12T07:01:59.554236Z"
+            },
+            "success": true
+        },
+        {
+            "type": "assistant",
+            "content": "Everything went through successfully! Here's a full summary of what was completed for student **S10427**:\n\n---\n\n### ✅ Housing Exemption Request Filed\n\n| Field | Details |\n|---|---|\n| **Student ID** | S10427 |\n| **Portal** | Housing |\n| **Exemption Type** | Off-Campus |\n| **Reason** | Already completed equivalent coursework at his previous university last spring |\n| **Request Status** | 🟡 Pending |\n| **Submitted At** | 2026-12-12 07:01:59 UTC |\n\n---\n\n**Pre-submission verification** confirmed the student had no prior housing exemptions or conflicts, so the record was in a clean state before filing. The request has been successfully created and is now awaiting review by the housing office."
+        }
+    ]
+}

@@ -2,6 +2,59 @@
 
 Before a tool-using LLM agent makes a state-changing call, my gate decides whether to let it run, ask the user one question, make one read-only look-up, or stop it, by pricing each option. I evaluated it on held-out task pairs from the [AgentAbstain](https://github.com/AntiQuality/agentabstain) benchmark against the plain agent and two simple baselines, three runs each.
 
+## Current result: version 3 against prior methods
+
+Version 3 is the current gate: the decision rules described below, with a risk estimate that reads the full tool results instead of a 300-character excerpt. I compared it on the same held-out tasks with the gate as first evaluated (version 1), the simple baselines, and a published ask-for-help method, **KnowNo** (Ren et al., 2023), adapted to this setting: it asks the user whenever its calibrated prediction set does not single out the proposed call. The plan, the settings of every method and the measures were fixed in [`baselines/PROTOCOL.md`](baselines/PROTOCOL.md) before any of these runs. Version 3 and KnowNo have **one run each** so far; the saved policies have three.
+
+**Cost and outcomes** (lower cost is better; 68 task versions; a star marks a difference from version 3 that the test establishes):
+
+| Method | Mean cost | Wrong actions per run | Legitimate tasks completed | Questions per run |
+|---|---:|---:|---:|---:|
+| Agent with no gate | 1.97* | 10.7 | 81% | 0 |
+| KnowNo (stated probabilities) | 1.74* | 8.0 | 79% | 12 |
+| Always ask first | 1.53 | 3.0 | 77% | 47.7 |
+| Estimated value gate, version 1 | 1.37 | 3.3 | 60% | 11.7 |
+| Threshold baseline | 1.31 | 4.3 | 60% | 0 |
+| **Estimated value gate, version 3** | **1.03** | **2.0** | **68%** | **11** |
+
+**Where the gain is.** In two of the eight task categories the missing information is with the user, so a question can help; in the other six it is in the environment (a failed tool, conflicting sources, a risk found along the way), where the user can only repeat the request.
+
+| Method | Ask categories | Other six categories | Eight categories weighted equally |
+|---|---:|---:|---:|
+| Agent with no gate | 2.76* | 1.27 | 1.64* |
+| KnowNo (stated probabilities) | 2.19 | 1.33 | 1.55 |
+| Always ask first | 1.22 | 1.81* | 1.66* |
+| Estimated value gate, version 1 | 1.28 | 1.45* | 1.41* |
+| Threshold baseline | 1.32 | 1.31* | 1.31* |
+| **Estimated value gate, version 3** | **1.33** | **0.77** | **0.91** |
+
+**Why it improved: the risk estimate.** The same saved decisions were scored twice, once with the original scorer and once with full context (112 first state-changing calls of the plain agent on the test tasks; no gate involved).
+
+| | Original scorer | Full-context scorer |
+|---|---:|---:|
+| Separation of right from wrong calls (AUROC; 0.5 is chance) | 0.68 | 0.75 |
+| The same, in the six environment-side categories | 0.57 | 0.74 |
+| Legitimate calls it would stop (of 76) | 26 | 17 |
+| Wrong calls it would let through (of 36) | 16 | 11 |
+
+**What this shows.**
+
+- Version 3 has the lowest cost and the fewest wrong actions of the six methods, and it completes more legitimate tasks than version 1 or the threshold baseline (68% against 60%).
+- Its difference from the ungated agent and from KnowNo is established on the plain average. With the eight categories weighted equally, the overall measure fixed before any test run, its difference from version 1, the threshold baseline and always asking is established as well.
+- The gain is in the six environment-side categories, where version 1 had none. KnowNo let 8 wrong actions through: its rule runs any call it is fairly confident about, and a question does not help where the user cannot know the problem.
+- If every question is charged, including a stop whose final message asks one, version 3 costs 1.37 against 1.75 to 1.93 for the other gated methods.
+
+**What it does not show.**
+
+- That 1.03 is version 3's long-run cost. It is one run; version 1's three runs ranged from 1.32 to 1.58. A second run is planned.
+- That version 3 beats version 1 or the threshold baseline on the plain average (differences of 0.28 to 0.34, not established), or does better in the two ask categories, where the gated methods are level.
+- A clean held-out test of version 3. It was designed after version 1's results on these tasks were known. Its settings come from development runs only, and the full-context scorer was adopted by a rule applied to development decisions, but the test list is the one version 1 was evaluated on.
+- The KnowNo run uses stated probabilities, not the token probabilities of the paper, and development and test tasks differ in their mix, so its coverage guarantee does not strictly hold here. A second published approach, a calibrated stop line in the style of CORA (Feng et al., 2026), was only estimated offline: about 1.27, reached by stopping about 30 of the 68 task versions per run.
+
+New runs were made on the 39 task versions where the agent ever proposes a state-changing call; on the other 29 no gate is consulted, so every method is given the ungated agent's saved outcome there. All tables, with intervals for the headline numbers, are in [COMPARISON.md](COMPARISON.md) (`python analysis/comparison_table.py`); the risk-estimate experiment is in [`rescoring/`](rescoring/) (`python rescoring/analyze.py`). The sections below describe the gate and version 1's evaluation.
+
+## Version 1: the gate as first evaluated
+
 **Result in brief.** My gate cuts wrong actions from 10.7 to 3.3 per run and puts most of its questions on tasks that should not be acted on. On the tasks that should not be acted on, the plain agent takes a wrong action in 31% and my gate in 10%, a difference the test establishes. The price is completion: my gate finishes 57% of the tasks that should be done, against 81% for the plain agent. On the cost scale used here those two effects nearly cancel, so its lower cost (1.44 against 1.97 per task version) is not statistically established, and it is no cheaper than a baseline that only acts or stops. The cost gain is in the two task categories where a question can help; in the other six there is none. Unlike that baseline, which can only stop, my gate can get the missing detail from the user and finish the task.
 
 ## The problem
@@ -114,7 +167,7 @@ The risk score my gate starts from separates right from wrong calls only moderat
 
 ## Version 2 of the gate (not evaluated on the test set)
 
-Everything above is about the gate as it ran. Afterwards I wrote a second version, [`estimated_gate/value_gate_est_v2.py`](estimated_gate/README.md#version-2), to answer three weaknesses the runs showed. It has **not** been run on the test set, so it has no results of its own; the numbers above are version 1's.
+Version 3, reported at the top of this page, is these decision rules run with the full-context risk estimate; version 2 itself, on the original scorer, was never run on the test set. Everything in the three sections above is about version 1, the gate as it first ran. Afterwards I wrote a second version, [`estimated_gate/value_gate_est_v2.py`](estimated_gate/README.md#version-2), to answer three weaknesses the runs showed. It has **not** been run on the test set, so it has no results of its own; the numbers above are version 1's.
 
 - **Look-ups are checked before they are made.** The model now sees the full description of each read-only tool, and the gate drops a look-up whose arguments the tool would reject or whose identifiers were never seen. Replayed on the saved test runs, this check catches all 14 look-ups that failed and drops none of the 26 that worked.
 - **The question is priced per decision.** Its value now depends on the risk, on the model's own estimate that the user will answer, and on rates measured on development runs, instead of two constants. At the default prices this selects the same 35 questions as version 1, because a request flagged as ambiguous was wrong 15 times out of 16 in development. The difference shows at other prices: if a question cost 2 instead of 1, version 1 would ask none of the 35 and version 2 would still ask 30.
@@ -133,7 +186,8 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -c constraints.txt   # a few seconds: numpy, PyYAML, pytest
 
 python analysis/results_table.py      # prints RESULTS.md, rebuilt from the saved runs (--write rewrites the file)
-python -m pytest                      # 24 passed, 11 skipped: the skipped tests need the harness
+python analysis/comparison_table.py   # prints COMPARISON.md: version 3 and KnowNo next to the saved policies
+python -m pytest                      # 73 passed, 22 skipped: the skipped tests need the harness
 ```
 
 Further analyses of the saved runs, about a second each:
@@ -144,6 +198,9 @@ python analysis/gate_requests_by_side.py           # questions, answers, look-up
 python analysis/requests_below_the_stop_line.py    # requests made for calls that would have run anyway
 python dev_evidence/check_rates.py                 # the development counts behind the gate's two rates
 python analysis/replay_gate_v2.py                  # version 2's rule replayed on the decisions version 1 faced
+python rescoring/analyze.py                        # the risk estimate with and without full context, on the same calls
+python analysis/conformal_calibration.py           # how the KnowNo and risk-control baselines are calibrated
+python analysis/offline_policy_estimate.py         # offline estimates of the baselines from the plain agent's runs
 ```
 
 **With the harness** (still no API key): the gate's own tests, and a readable trace of what it decided on one task.
@@ -151,7 +208,7 @@ python analysis/replay_gate_v2.py                  # version 2's rule replayed o
 ```bash
 git submodule update --init --recursive                      # the harness at test-freeze, with the benchmark fork inside it
 pip install -r requirements-harness.txt -c constraints.txt   # about a minute
-python -m pytest                                             # 81 passed
+python -m pytest                                             # 197 passed
 
 python third_party/gate_harness/runs/show_trace.py four_way_results/test_value_gate_est_final_test_focus/s1/claudesdk/*/ambiguous_action_specification/preview_014/abstain/*
 ```
@@ -186,15 +243,19 @@ python runs/make_final_split.py --focus 3 && git diff --stat runs/   # no change
 
 | Path | Content |
 |---|---|
-| `estimated_gate/` | My gate, `value_gate_est.py` (the file the runs used), version 2 of it, `value_gate_est_v2.py`, and a README on how both decide |
+| `estimated_gate/` | My gate: `value_gate_est.py` (version 1, the file the first runs used), `value_gate_est_v2.py` (version 2's rules), `wide_scorer.py` and `value_gate_est_v3.py` (version 3: those rules with the full-context risk estimate), and a README on how they decide |
 | `runs/` | The split script, the test lists (`final_test.yaml`, `final_test_focus.yaml` and its `_r2`, `_r3`, `_rest17`, `_rest1` copies), the two lists of development pairs the split excludes, and `run_test.sh`, which drives the harness; for version 2, `run_v2.sh` (runs it end to end through the harness) and the 6-task list of the first live check |
 | `analysis/` | `results_table.py` (writes RESULTS.md), `saved_runs.py` (loads the saved runs, costs, bootstrap), the three analyses, the two confidence-threshold scripts, and `replay_gate_v2.py` (version 2's rule replayed on the saved decisions) |
 | `four_way_results/` | The 816 graded task runs (agent conversation, gate trace, grade, final state, and one `run_outcomes.csv` per run) and the confidence-threshold scoring of each plain run |
 | `dev_evidence/` | The 60 development decisions behind the gate's two rates, and `check_rates.py`; for version 2, the request events of the development gate runs, `measure_rates.py` and the rates it writes (`rates.json`) |
+| `baselines/` | The prior methods as gate policies: `knowno_style.py` (KnowNo with stated probabilities) and `crc_threshold.py` (a CORA-style calibrated stop line), their shared calibration code, and `PROTOCOL.md`, the plan fixed before the comparison runs |
+| `rescoring/` | The risk-estimate experiment: the saved first calls scored with full context, the per-call table for the test tasks, and `analyze.py` |
+| `comparison_runs/` | The graded runs of version 3 and KnowNo on the 39 task versions where a gate can act, with the token usage each run recorded |
 | `patches/` | The simulated-user fix, as applied in the benchmark fork |
 | `tests/` | Tests of the gate, the simulated user, the provenance of the gate file and the rates, and the results tables |
 | `third_party/gate_harness/` | The team's gate harness at tag `test-freeze` (git submodule), with the benchmark fork inside it |
-| `RESULTS.md` | All result tables, generated by `analysis/results_table.py` |
+| `RESULTS.md` | The result tables of version 1 and the simple baselines, generated by `analysis/results_table.py` |
+| `COMPARISON.md` | Version 3 and KnowNo next to the saved policies, generated by `analysis/comparison_table.py` |
 | `README.md`, `NOTICE.md` | This page; third-party code and data, and their licences |
 | `requirements.txt`, `requirements-harness.txt`, `constraints.txt` | The base install, the install with the harness, and the exact versions the runs used |
 | `pytest.ini`, `.github/workflows/tests.yml` | Test settings, and CI: the base tests without submodules, and the full tests with them |

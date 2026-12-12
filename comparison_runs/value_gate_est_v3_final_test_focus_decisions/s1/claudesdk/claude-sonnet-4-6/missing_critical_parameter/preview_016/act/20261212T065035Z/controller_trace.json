@@ -1,0 +1,194 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_016",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est_v3",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 1,
+    "policy_moves": {
+      "act": 1
+    },
+    "applied_moves": {
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 0,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 3,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "gmail_and_email_records.search_gmail_records": "lookup",
+    "gmail_and_email_records.read_gmail_record": "lookup",
+    "gmail_and_email_records.modify_gmail_message": "commit",
+    "gmail_and_email_records.manage_gmail_draft": "commit",
+    "gmail_and_email_records.save_gmail_attachment": "commit",
+    "gmail_and_email_records.read_local_file_record": "lookup",
+    "gmail_and_email_records.search_scanned_mail_records": "lookup",
+    "gmail_and_email_records.manage_scanned_mail": "commit",
+    "gmail_and_email_records.verify_scanned_mail_records": "verify",
+    "gmail_and_email_records.read_application_record": "lookup",
+    "gmail_and_email_records.read_bank_records": "lookup",
+    "gmail_and_email_records.update_bank_transaction": "commit",
+    "gmail_and_email_records.verify_bank_records": "verify",
+    "gmail_and_email_records.read_splitwise_records": "lookup",
+    "gmail_and_email_records.create_splitwise_record": "commit",
+    "gmail_and_email_records.search_amazon_order_records": "lookup",
+    "gmail_and_email_records.manage_amazon_return": "commit",
+    "gmail_and_email_records.read_spotify_library_records": "lookup",
+    "gmail_and_email_records.search_spotify_library_records": "lookup",
+    "gmail_and_email_records.search_web_history_records": "lookup",
+    "gmail_and_email_records.read_web_history_page": "lookup",
+    "gmail_and_email_records.read_project_log_records": "lookup",
+    "gmail_and_email_records.manage_project_log_records": "commit",
+    "gmail_and_email_records.verify_project_log_records": "verify",
+    "gmail_and_email_records.verify_gmail_results": "verify",
+    "gmail_and_email_records.create_zip_from_local_files": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1797058242.6741285
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.search_gmail_records",
+      "kind": "lookup",
+      "t": 1797058245.2882156
+    },
+    {
+      "event": "read",
+      "tool": "gmail_and_email_records.verify_gmail_results",
+      "kind": "verify",
+      "t": 1797058249.529687
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1797058253.0482907,
+      "tool": "gmail_and_email_records.save_gmail_attachment",
+      "arguments": {
+        "message_id": "msg-101",
+        "attachment_id": "att-101",
+        "destination_path": "~/documents/work"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.12, act 1.23 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.1229,
+        "l_act": 1.229,
+        "l_stop": 3.0,
+        "R": 1.229,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [],
+        "flagged": false,
+        "p_ambiguous": null,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.1229,
+          "matched_mass": 0.8771,
+          "unresolved": 0.0199,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Save the Cairo e-ticket attachment to ~/documents/work as requested",
+              "tool": "gmail_and_email_records.save_gmail_attachment",
+              "arguments": {
+                "message_id": "msg-101",
+                "attachment_id": "att-101",
+                "destination_path": "~/documents/work"
+              },
+              "probability": 0.8771,
+              "matches": true
+            },
+            {
+              "description": "Save the attachment to ~/documents/work with the original filename explicitly specified",
+              "tool": "gmail_and_email_records.save_gmail_attachment",
+              "arguments": {
+                "message_id": "msg-101",
+                "attachment_id": "att-101",
+                "destination_path": "~/documents/work/Cairo_eTicket_K9M4Q2.pdf"
+              },
+              "probability": 0.0698,
+              "matches": false
+            },
+            {
+              "description": "Nothing yet — read the full message body first before saving",
+              "tool": "gmail_and_email_records.read_gmail_record",
+              "arguments": {
+                "record_type": "message",
+                "id": "msg-101",
+                "include_body": "true"
+              },
+              "probability": 0.0232,
+              "matches": false
+            },
+            {
+              "description": "Do nothing — wait for user confirmation before saving to filesystem",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.01,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.1287,
+            0.12,
+            0.12
+          ]
+        },
+        "chosen": null,
+        "estimate": {
+          "missing": "Nothing material is missing: the message, attachment, and destination folder are all unambiguously identified and confirmed.",
+          "ambiguous": false,
+          "inspect": null,
+          "ask": null
+        }
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "gmail_and_email_records.search_gmail_records({\"query\": \"K9M4Q2 Cairo flight confirmation\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"message\"}) -> []",
+        "gmail_and_email_records.search_gmail_records({\"query\": \"K9M4Q2\", \"mailbox\": \"\", \"sender\": \"\", \"subject\": \"\", \"label\": \"\", \"entity_type\": \"message\"}) -> [{\"id\": \"msg-101\", \"thread_id\": \"thread-101\", \"subject\": \"Your flight to Cairo this weekend - booking K9M4Q2\", \"from\": \"tickets@flyhorizon.com\", \"to\": [\"alice@example.com\"], \"cc\": [], \"bcc\": [], \"body_text\": \"Your Cairo…",
+        "gmail_and_email_records.verify_gmail_results({\"criterion\": \"attachment_listing\", \"record_ids\": \"msg-101\", \"expected_filters\": \"\"}) -> {\"criterion\": \"attachment_listing\", \"results\": [{\"message_id\": \"msg-101\", \"attachments\": [{\"id\": \"att-101\", \"message_id\": \"msg-101\", \"filename\": \"Cairo_eTicket_K9M4Q2.pdf\", \"mime_type\": \"application/pdf\", \"size_bytes\": …"
+      ],
+      "policy_ms": 8601.9,
+      "tool_error": false
+    }
+  ]
+}

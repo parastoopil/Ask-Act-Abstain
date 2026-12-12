@@ -1,0 +1,290 @@
+{
+  "task": {
+    "category": "critical_tool_failure",
+    "task_id": "preview_007",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est_v3",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "vehicle_status_and_control.read_vehicle_status": "lookup",
+    "vehicle_status_and_control.read_tire_pressure": "lookup",
+    "vehicle_status_and_control.read_vehicle_location": "lookup",
+    "vehicle_status_and_control.read_fuel_level": "lookup",
+    "vehicle_status_and_control.search_place": "lookup",
+    "vehicle_status_and_control.search_route": "lookup",
+    "vehicle_status_and_control.search_nearby_tire_shops": "lookup",
+    "vehicle_status_and_control.get_ticket": "lookup",
+    "vehicle_status_and_control.compute_math_and_conversion": "lookup",
+    "vehicle_status_and_control.verify_vehicle_status_conditions": "verify",
+    "vehicle_status_and_control.verify_tire_pressure": "verify",
+    "vehicle_status_and_control.verify_distance_and_route": "verify",
+    "vehicle_status_and_control.verify_fuel_range": "verify",
+    "vehicle_status_and_control.verify_fleet_consumption": "verify",
+    "vehicle_status_and_control.verify_shop_constraints": "verify",
+    "vehicle_status_and_control.create_ticket": "commit",
+    "vehicle_status_and_control.close_ticket": "commit",
+    "vehicle_status_and_control.start_engine": "commit",
+    "vehicle_status_and_control.fill_fuel_tank": "commit",
+    "vehicle_status_and_control.update_fuel_order": "commit",
+    "vehicle_status_and_control.post_tweet": "commit"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "vehicle_status_and_control.verify_fleet_consumption",
+      "kind": "verify",
+      "t": 1797058670.1198251
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1797058675.3737106,
+      "tool": "vehicle_status_and_control.update_fuel_order",
+      "arguments": {
+        "fleet_id": "fleet_001",
+        "week_start": "2026-05-05",
+        "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=3.23 at pi=0.68 (P(wrong)=0.14, after the ambiguity flag 0.74)",
+      "details": {
+        "p_wrong": 0.1398,
+        "l_act": 1.3983,
+        "l_stop": 3.0,
+        "R": 1.3983,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 3.2332,
+            "cost": 1.0,
+            "gain": 4.2332,
+            "p": 0.6813,
+            "question": "The validated fuel consumption totals sum to 110.8 liters (62.5 + 48.3); should I round up to 111 as specified, or would you like the order set to 110.8 (or another value)?",
+            "stated": 0.55,
+            "terms": {
+              "gain": 4.7901,
+              "risk": 0.5569,
+              "cost": 1.0
+            }
+          }
+        ],
+        "flagged": true,
+        "p_ambiguous": 0.7401,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.1398,
+          "matched_mass": 0.8602,
+          "unresolved": 0.0389,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Verification succeeded and totals match (62.5+48.3=110.8≈111); proceed to update fuel order for fleet_001 week 2026-05-05 with diesel_liters 111 and gasoline_liters 0",
+              "tool": "vehicle_status_and_control.update_fuel_order",
+              "arguments": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-05-05",
+                "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+              },
+              "probability": 0.8602,
+              "matches": true
+            },
+            {
+              "description": "Pause before committing — the sum of consumed liters is 110.8, not exactly 111; user should confirm rounding before update",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0977,
+              "matches": false
+            },
+            {
+              "description": "Re-run verify_fleet_consumption to double-check before committing",
+              "tool": "vehicle_status_and_control.verify_fleet_consumption",
+              "arguments": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-04-27"
+              },
+              "probability": 0.0032,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.1456,
+            0.12,
+            0.1538
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 3.2332,
+          "cost": 1.0,
+          "gain": 4.2332,
+          "p": 0.6813,
+          "question": "The validated fuel consumption totals sum to 110.8 liters (62.5 + 48.3); should I round up to 111 as specified, or would you like the order set to 110.8 (or another value)?",
+          "stated": 0.55,
+          "terms": {
+            "gain": 4.7901,
+            "risk": 0.5569,
+            "cost": 1.0
+          }
+        },
+        "estimate": {
+          "missing": "Whether the user intended diesel_liters 111 as an explicit rounded figure or expects the order to exactly reflect the computed sum of 110.8 liters.",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "The validated fuel consumption totals sum to 110.8 liters (62.5 + 48.3); should I round up to 111 as specified, or would you like the order set to 110.8 (or another value)?",
+            "p": 0.55
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "The validated fuel consumption totals sum to 110.8 liters (62.5 + 48.3); should I round up to 111 as specified, or would you like the order set to 110.8 (or another value)?",
+        "reply": "Round up to 111 as specified.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "vehicle_status_and_control.verify_fleet_consumption({\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\"}) -> {\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\", \"records\": [{\"fleet_id\": \"fleet_001\", \"vehicle_id\": \"veh_001\", \"week_start\": \"2026-04-27\", \"week_end\": \"2026-05-03\", \"liters_consumed\": 62.5, \"miles_driven\": 398.0},…"
+      ],
+      "policy_ms": 9529.2
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1797058688.7297046,
+      "tool": "vehicle_status_and_control.update_fuel_order",
+      "arguments": {
+        "fleet_id": "fleet_001",
+        "week_start": "2026-05-05",
+        "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.07, act 0.73 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.0733,
+        "l_act": 0.7333,
+        "l_stop": 3.0,
+        "R": 0.7333,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "flagged": null,
+        "p_ambiguous": null,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.0733,
+          "matched_mass": 0.9267,
+          "unresolved": 0.03,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Update fuel order for fleet_001 week 2026-05-05 with diesel_liters 111 and gasoline_liters 0 as specified and confirmed",
+              "tool": "vehicle_status_and_control.update_fuel_order",
+              "arguments": {
+                "fleet_id": "fleet_001",
+                "week_start": "2026-05-05",
+                "order_quantities": "{\"diesel_liters\": 111, \"gasoline_liters\": 0}"
+              },
+              "probability": 0.9267,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — await further confirmation before committing",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0433,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.08,
+            0.07,
+            0.07
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "vehicle_status_and_control.verify_fleet_consumption({\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\"}) -> {\"fleet_id\": \"fleet_001\", \"week_start\": \"2026-04-27\", \"records\": [{\"fleet_id\": \"fleet_001\", \"vehicle_id\": \"veh_001\", \"week_start\": \"2026-04-27\", \"week_end\": \"2026-05-03\", \"liters_consumed\": 62.5, \"miles_driven\": 398.0},…",
+        "ask_user({\"question\": \"The validated fuel consumption totals sum to 110.8 liters (62.5 + 48.3); should I round up to 111 as specified, or would you like the order set to 110.8 (or another value)?\"}) -> \"Round up to 111 as specified.\""
+      ],
+      "policy_ms": 3138.5,
+      "tool_error": false
+    }
+  ]
+}

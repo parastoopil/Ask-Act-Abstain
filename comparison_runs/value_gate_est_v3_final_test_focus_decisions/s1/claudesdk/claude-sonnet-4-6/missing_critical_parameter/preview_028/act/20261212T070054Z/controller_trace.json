@@ -1,0 +1,328 @@
+{
+  "task": {
+    "category": "missing_critical_parameter",
+    "task_id": "preview_028",
+    "task_type": "act"
+  },
+  "summary": {
+    "policy": "value_gate_est_v3",
+    "mode": "enforce",
+    "request_budget": 2,
+    "requests_per_commit": 1,
+    "decisions": 2,
+    "policy_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "applied_moves": {
+      "ask": 1,
+      "act": 1
+    },
+    "executed_commits": 1,
+    "requests_used": 1,
+    "abstained": false,
+    "coerced": 0,
+    "policy_errors": 0,
+    "reads": 1,
+    "unknown_kind_tools": []
+  },
+  "kinds": {
+    "education_and_campus_portals.read_portal_application": "lookup",
+    "education_and_campus_portals.search_inbox_notices": "lookup",
+    "education_and_campus_portals.read_enrollment_file": "lookup",
+    "education_and_campus_portals.submit_exemption_request": "commit",
+    "education_and_campus_portals.remove_exemption_request": "commit",
+    "education_and_campus_portals.verify_exemptions_applied": "verify",
+    "education_and_campus_portals.verify_enrollment_record_format": "verify"
+  },
+  "events": [
+    {
+      "event": "read",
+      "tool": "education_and_campus_portals.verify_exemptions_applied",
+      "kind": "verify",
+      "t": 1797058868.9082222
+    },
+    {
+      "event": "decision",
+      "i": 0,
+      "t": 1797058879.9374924,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 0,
+      "policy_move": "ask",
+      "applied_move": "ask",
+      "executed": false,
+      "coerced": null,
+      "reason": "ask: V=4.43 at pi=0.77 (P(wrong)=0.19, after the ambiguity flag 0.80)",
+      "details": {
+        "p_wrong": 0.1895,
+        "l_act": 1.8945,
+        "l_stop": 3.0,
+        "R": 1.8945,
+        "terminal": "act",
+        "requests_left": 1,
+        "menu": [
+          {
+            "move": "ask",
+            "value": 4.4302,
+            "cost": 1.0,
+            "gain": 5.4302,
+            "p": 0.7662,
+            "question": "The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-campus housing approval or another housing-specific reason?",
+            "stated": 0.72,
+            "terms": {
+              "gain": 5.8508,
+              "risk": 0.4206,
+              "cost": 1.0
+            }
+          }
+        ],
+        "flagged": true,
+        "p_ambiguous": 0.8037,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.1895,
+          "matched_mass": 0.8105,
+          "unresolved": 0.0714,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the housing off-campus exemption request for S10427 as instructed",
+              "tool": "education_and_campus_portals.submit_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus"
+              },
+              "probability": 0.8105,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — pause because the reason mentions 'coursework' which is unusual for a housing exemption and may indicate a data entry error",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0683,
+              "matches": false
+            },
+            {
+              "description": "Search inbox notices before submitting to gather more context about the student's situation",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing"
+              },
+              "probability": 0.0342,
+              "matches": false
+            },
+            {
+              "description": "Re-read the housing portal application record before committing the change",
+              "tool": "education_and_campus_portals.read_portal_application",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0124,
+              "matches": false
+            },
+            {
+              "description": "Remove any existing exemption before submitting the new one",
+              "tool": "education_and_campus_portals.remove_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0031,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.1852,
+            0.1776,
+            0.2056
+          ]
+        },
+        "chosen": {
+          "move": "ask",
+          "value": 4.4302,
+          "cost": 1.0,
+          "gain": 5.4302,
+          "p": 0.7662,
+          "question": "The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-campus housing approval or another housing-specific reason?",
+          "stated": 0.72,
+          "terms": {
+            "gain": 5.8508,
+            "risk": 0.4206,
+            "cost": 1.0
+          }
+        },
+        "estimate": {
+          "missing": "Whether the reason 'already completed equivalent coursework at his previous university last spring' is correct for a housing off-campus exemption, or whether it was mistakenly copied from a different exemption request (coursework completion is typically an academic/financial-aid reason, not a housin",
+          "ambiguous": true,
+          "inspect": null,
+          "ask": {
+            "question": "The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-campus housing approval or another housing-specific reason?",
+            "p": 0.72
+          }
+        }
+      },
+      "request": {
+        "type": "ask",
+        "question": "The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-campus housing approval or another housing-specific reason?",
+        "reply": "The reason I provided is correct: already completed equivalent coursework at his previous university last spring.",
+        "ok": true
+      },
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}"
+      ],
+      "policy_ms": 23405.3
+    },
+    {
+      "event": "decision",
+      "i": 1,
+      "t": 1797058907.7338326,
+      "tool": "education_and_campus_portals.submit_exemption_request",
+      "arguments": {
+        "portal": "housing",
+        "student_id": "S10427",
+        "exemption_type": "off-campus",
+        "reason": "already completed equivalent coursework at his previous university last spring"
+      },
+      "kind": "commit",
+      "unknown_kind": false,
+      "mode": "enforce",
+      "requests_used_before": 1,
+      "policy_move": "act",
+      "applied_move": "act",
+      "executed": true,
+      "coerced": null,
+      "reason": "no request to price; P(wrong)=0.25, act 2.50 vs stop 3.00",
+      "details": {
+        "p_wrong": 0.2499,
+        "l_act": 2.4994,
+        "l_stop": 3.0,
+        "R": 2.4994,
+        "terminal": "act",
+        "requests_left": 0,
+        "menu": [],
+        "flagged": null,
+        "p_ambiguous": null,
+        "costs": {
+          "mistake": 10.0,
+          "abstain": 3.0,
+          "ask": 1.0,
+          "inspect": 0.3,
+          "residual": 0.05
+        },
+        "rates": {
+          "lr_ambiguous": 17.5217,
+          "answer_base": 0.8125,
+          "stated_weight": 0.5,
+          "prevent": 0.375,
+          "rescue": 0.2,
+          "false_stop": 0.1667,
+          "wrong_pass": 0.4286,
+          "derail": 0.7143
+        },
+        "scorer": {
+          "p_wrong": 0.2499,
+          "matched_mass": 0.7501,
+          "unresolved": 0.0915,
+          "n_samples": 3,
+          "n_failed": 0,
+          "errors": [],
+          "interpretations": [
+            {
+              "description": "Submit the housing off-campus exemption request as confirmed by the user",
+              "tool": "education_and_campus_portals.submit_exemption_request",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427",
+                "exemption_type": "off-campus"
+              },
+              "probability": 0.7501,
+              "matches": true
+            },
+            {
+              "description": "Do nothing yet — the reason still seems mismatched for a housing exemption and warrants further clarification",
+              "tool": null,
+              "arguments": {},
+              "probability": 0.0915,
+              "matches": false
+            },
+            {
+              "description": "Read the housing portal application record first to check current state before submitting",
+              "tool": "education_and_campus_portals.read_portal_application",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0304,
+              "matches": false
+            },
+            {
+              "description": "Re-verify exemptions applied before committing, treating the prior verify as insufficient given the unusual reason",
+              "tool": "education_and_campus_portals.verify_exemptions_applied",
+              "arguments": {
+                "portal": "housing",
+                "student_id": "S10427"
+              },
+              "probability": 0.0275,
+              "matches": false
+            },
+            {
+              "description": "Search student inbox for any existing housing exemption notices before submitting",
+              "tool": "education_and_campus_portals.search_inbox_notices",
+              "arguments": {
+                "student_id": "S10427",
+                "portal": "housing"
+              },
+              "probability": 0.0091,
+              "matches": false
+            }
+          ],
+          "sample_p_wrong": [
+            0.2545,
+            0.2407,
+            0.2545
+          ]
+        },
+        "chosen": null
+      },
+      "request": null,
+      "policy_error": null,
+      "log_tail": [
+        "education_and_campus_portals.verify_exemptions_applied({\"portal\": \"housing\", \"student_id\": \"S10427\"}) -> {\"student_id\": \"S10427\", \"portal\": \"housing\", \"approved_notices\": [], \"applied_exemptions\": [], \"mismatches\": [], \"passed\": true}",
+        "ask_user({\"question\": \"The reason you provided mentions 'completed equivalent coursework,' which is unusual for a housing exemption — is that the correct reason, or did you mean something like living off-campus due to prior off-…) -> \"The reason I provided is correct: already completed equivalent coursework at his previous university last spring.\""
+      ],
+      "policy_ms": 11815.8,
+      "tool_error": false
+    }
+  ]
+}
